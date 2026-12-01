@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>CASNHub 2026 — Katalog Formasi, Kuota &amp; Penempatan</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23155E4B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='white'%3ECN%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
@@ -166,7 +166,17 @@
         </div>
       </div>
 
-      <div class="filter-controls-casn">
+      <div class="mobile-filter-bar">
+        <button id="toggleAdvFiltersBtn" class="btn mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="advancedFiltersWrap">
+          <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span id="toggleAdvFiltersLabel">Filter Lanjutan (8)</span>
+          <span id="advFilterActiveBadge" class="popup-count-badge hidden">0</span>
+        </button>
+        <button id="mobileResetFilterBtn" class="btn btn-ghost mobile-reset-btn" type="button" title="Bersihkan seluruh filter ke kondisi awal">Reset</button>
+      </div>
+
+      <div id="advancedFiltersWrap" class="advanced-filters-wrap is-collapsed">
+        <div class="filter-controls-casn">
         <div class="field-group">
           <label class="field-label" for="instansiSelect">Instansi Pusat</label>
           <select id="instansiSelect" class="select-input">
@@ -251,6 +261,7 @@
           <div class="field-micro-hint">Semua pilihan langsung otomatis memfilter tabel</div>
         </div>
       </div>
+      </div>
     </section>
 
     <div id="activeChipsBar" class="active-chips-bar hidden" aria-label="Filter Aktif"></div>
@@ -279,7 +290,7 @@
             <span id="instansiPopupBtnCount" class="popup-count-badge">-</span>
           </button>
           <label class="results-sub" for="limitSelect">Baris/hal</label>
-          <select id="limitSelect" class="select-input" style="width:auto; min-height:34px;">
+          <select id="limitSelect" class="select-input results-limit-select">
             <option value="20">20</option>
             <option value="40">40</option>
             <option value="80">80</option>

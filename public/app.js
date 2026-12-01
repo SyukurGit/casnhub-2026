@@ -68,6 +68,11 @@
     quickJenjangGroup: document.getElementById('quickJenjangGroup'),
     placementGroup: document.getElementById('placementGroup'),
     placementExplainText: document.getElementById('placementExplainText'),
+    toggleAdvFiltersBtn: document.getElementById('toggleAdvFiltersBtn'),
+    toggleAdvFiltersLabel: document.getElementById('toggleAdvFiltersLabel'),
+    advFilterActiveBadge: document.getElementById('advFilterActiveBadge'),
+    advancedFiltersWrap: document.getElementById('advancedFiltersWrap'),
+    mobileResetFilterBtn: document.getElementById('mobileResetFilterBtn'),
     instansiSelect: document.getElementById('instansiSelect'),
     jenjangSelect: document.getElementById('jenjangSelect'),
     prodiCombobox: document.getElementById('prodiCombobox'),
@@ -232,7 +237,32 @@
       btn.classList.toggle('active', (btn.dataset.placement || '') === state.placement);
     }
 
+    updateAdvFiltersBadge();
     updatePlacementExplainer();
+  }
+
+  function setAdvFiltersOpen(isOpen) {
+    if (!els.advancedFiltersWrap || !els.toggleAdvFiltersBtn) return;
+    els.advancedFiltersWrap.classList.toggle('is-collapsed', !isOpen);
+    els.toggleAdvFiltersBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (els.toggleAdvFiltersLabel) {
+      els.toggleAdvFiltersLabel.textContent = isOpen ? 'Sembunyikan Filter Lanjutan' : 'Filter Lanjutan (8)';
+    }
+  }
+
+  function updateAdvFiltersBadge() {
+    if (!els.advFilterActiveBadge) return;
+    let activeCount = 0;
+    if (state.instansi) activeCount += 1;
+    if (state.jenjang) activeCount += 1;
+    if (state.prodi.trim()) activeCount += 1;
+    if (state.provinsi) activeCount += 1;
+    if (state.jenis_formasi) activeCount += 1;
+    if (state.syaratFilter) activeCount += 1;
+    if (state.event !== DEFAULT_EVENT) activeCount += 1;
+    if (state.sort !== 'kuota_desc') activeCount += 1;
+    els.advFilterActiveBadge.textContent = `${activeCount} aktif`;
+    els.advFilterActiveBadge.classList.toggle('hidden', activeCount === 0);
   }
 
   async function loadAuditAndStatus() {
@@ -627,15 +657,15 @@
 
   function renderSkeletonRows() {
     const row = `
-      <tr>
-        <td><div class="skeleton-line" style="width:24px;"></div></td>
-        <td><div class="skeleton-line" style="width:210px;margin-bottom:6px;"></div><div class="skeleton-line" style="width:160px;height:11px;"></div></td>
-        <td><div class="skeleton-line" style="width:160px;"></div></td>
-        <td><div class="skeleton-line" style="width:170px;margin-bottom:6px;"></div><div class="skeleton-line" style="width:110px;height:11px;"></div></td>
-        <td><div class="skeleton-line" style="width:46px;"></div></td>
-        <td><div class="skeleton-line" style="width:86px;"></div></td>
-        <td><div class="skeleton-line" style="width:90px;"></div></td>
-        <td><div class="skeleton-line" style="width:52px;"></div></td>
+      <tr class="vacancy-row skeleton-row">
+        <td class="col-no"><div class="skeleton-line" style="width:24px;"></div></td>
+        <td class="col-pos"><div class="skeleton-line" style="width:82%;max-width:220px;margin-bottom:6px;"></div><div class="skeleton-line" style="width:60%;max-width:160px;height:11px;"></div></td>
+        <td class="col-instansi"><div class="skeleton-line" style="width:72%;max-width:160px;"></div></td>
+        <td class="col-loc"><div class="skeleton-line" style="width:76%;max-width:170px;margin-bottom:6px;"></div><div class="skeleton-line" style="width:48%;max-width:110px;height:11px;"></div></td>
+        <td class="col-kuota"><div class="skeleton-line" style="width:46px;"></div></td>
+        <td class="col-gaji"><div class="skeleton-line" style="width:86px;"></div></td>
+        <td class="col-syarat"><div class="skeleton-line" style="width:90px;"></div></td>
+        <td class="col-action"><div class="skeleton-line" style="width:52px;"></div></td>
       </tr>
     `;
     els.emptyState.classList.add('hidden');
@@ -645,6 +675,7 @@
   async function fetchFormasi() {
     writeStateToUrl();
     renderActiveChips();
+    updateAdvFiltersBadge();
 
     if (activeFetchController) {
       activeFetchController.abort();
@@ -739,8 +770,8 @@
 
         return `
           <tr class="vacancy-row" data-id="${S.escapeHtml(row.id)}">
-            <td class="num-cell" style="color:var(--text-muted); font-weight:600;">${no}</td>
-            <td>
+            <td class="num-cell col-no" style="color:var(--text-muted); font-weight:600;"><span class="mobile-only-inline">#</span>${no}</td>
+            <td class="col-pos">
               <a class="pos-title" href="${S.formasiDetailUrl(row.id)}">${S.escapeHtml(row.nama_jabatan)}</a>
               <div class="pos-prodi" title="${S.escapeHtml(row.nama_pendidikan)}">${S.escapeHtml(prodiSummary)}</div>
               <div class="badge-list" style="margin-top:5px;">
@@ -749,7 +780,7 @@
                 ${usiaBadge}
               </div>
             </td>
-            <td>
+            <td class="col-instansi">
               <div class="company-cell">
                 ${logoHtml}
                 <div>
@@ -758,18 +789,18 @@
                 </div>
               </div>
             </td>
-            <td>
+            <td class="col-loc">
               <div style="margin-bottom:4px;">${S.renderPlacementBadge(row.placement_scope)}</div>
               <div class="loc-main" title="${S.escapeHtml(row.lokasi_formasi)}">${S.escapeHtml(row.unit_penempatan || row.lokasi_formasi)}</div>
               ${provTag}
             </td>
-            <td class="num-cell"><span class="badge-kuota">${S.formatNum(row.jumlah)}</span></td>
-            <td class="num-cell" style="font-size:13px;">${S.escapeHtml(S.formatRpCompact(row.penghasilan_min, row.penghasilan_max))}</td>
-            <td>
+            <td class="num-cell col-kuota"><span class="badge-kuota"><span class="mobile-only-label">Kuota: </span>${S.formatNum(row.jumlah)}</span></td>
+            <td class="num-cell col-gaji" style="font-size:13px;"><span class="mobile-only-label mobile-gaji-label">Estimasi Gaji</span>${S.escapeHtml(S.formatRpCompact(row.penghasilan_min, row.penghasilan_max))}</td>
+            <td class="col-syarat">
               <div class="chip-list">${deals}${extraDeal || ''}${!deals && !extraDeal ? '<span class="results-sub">Standar</span>' : ''}</div>
             </td>
-            <td>
-              <a class="btn btn-sm" href="${S.formasiDetailUrl(row.id)}">Detail</a>
+            <td class="col-action">
+              <a class="btn btn-sm col-detail-btn" href="${S.formasiDetailUrl(row.id)}">Detail <span class="mobile-only-inline" aria-hidden="true">→</span></a>
             </td>
           </tr>
         `;
@@ -794,8 +825,9 @@
     pushBtn('«', 1, page <= 1);
     pushBtn('‹', page - 1, page <= 1);
 
-    const start = Math.max(1, page - 2);
-    const end = Math.min(totalPages, page + 2);
+    const delta = window.innerWidth <= 520 ? 1 : 2;
+    const start = Math.max(1, page - delta);
+    const end = Math.min(totalPages, page + delta);
     for (let i = start; i <= end; i += 1) {
       pushBtn(String(i), i, false, i === page);
     }
@@ -1008,14 +1040,32 @@
       fetchFormasi();
     });
 
-    els.placementGroup.addEventListener('mouseover', (e) => {
-      const btn = e.target.closest('.pill-btn');
-      if (btn) updatePlacementExplainer(btn.dataset.placement || '');
-    });
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      els.placementGroup.addEventListener('mouseover', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (btn) updatePlacementExplainer(btn.dataset.placement || '');
+      });
 
-    els.placementGroup.addEventListener('mouseleave', () => {
-      updatePlacementExplainer(null);
-    });
+      els.placementGroup.addEventListener('mouseleave', () => {
+        updatePlacementExplainer(null);
+      });
+    }
+
+    if (els.toggleAdvFiltersBtn) {
+      els.toggleAdvFiltersBtn.addEventListener('click', () => {
+        const isCurrentlyOpen = els.toggleAdvFiltersBtn.getAttribute('aria-expanded') === 'true';
+        setAdvFiltersOpen(!isCurrentlyOpen);
+      });
+    }
+
+    if (els.mobileResetFilterBtn) {
+      els.mobileResetFilterBtn.addEventListener('click', async () => {
+        resetAllFilters();
+        await loadOptions();
+        fetchFormasi();
+      });
+    }
 
     // All dropdown filters auto-apply immediately
     els.instansiSelect.addEventListener('change', () => {
@@ -1269,6 +1319,7 @@
 
   async function init() {
     readStateFromUrl();
+    setAdvFiltersOpen(false);
     bindEvents();
     syncControlsFromState();
     await Promise.all([loadAuditAndStatus(), loadOptions()]);

@@ -122,7 +122,7 @@
           <h2 class="section-title">Top Jabatan &amp; Kuota (${(data.jabatanTop || []).length})</h2>
           ${
             jabRows
-              ? `<div class="table-wrap"><table class="vacancy-table"><thead><tr><th>Jabatan (Klik untuk cari)</th><th>Unit/Baris</th><th>Kuota</th><th>Gaji</th></tr></thead><tbody>${jabRows}</tbody></table></div>`
+              ? `<div class="table-wrap"><table class="vacancy-table compact-top-table"><thead><tr><th>Jabatan (Klik untuk cari)</th><th>Unit/Baris</th><th>Kuota</th><th>Gaji</th></tr></thead><tbody>${jabRows}</tbody></table></div>`
               : '<p class="results-sub">Instansi ini belum menayangkan rincian formasi di API SSCASN per snapshot terakhir.</p>'
           }
         </section>
