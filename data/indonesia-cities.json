@@ -1,0 +1,2572 @@
+[
+  {
+    "name": "Kab. Aceh Barat",
+    "province": "Aceh",
+    "key": "kab aceh barat"
+  },
+  {
+    "name": "Kab. Aceh Barat Daya",
+    "province": "Aceh",
+    "key": "kab aceh barat daya"
+  },
+  {
+    "name": "Kab. Aceh Besar",
+    "province": "Aceh",
+    "key": "kab aceh besar"
+  },
+  {
+    "name": "Kab. Aceh Jaya",
+    "province": "Aceh",
+    "key": "kab aceh jaya"
+  },
+  {
+    "name": "Kab. Aceh Selatan",
+    "province": "Aceh",
+    "key": "kab aceh selatan"
+  },
+  {
+    "name": "Kab. Aceh Singkil",
+    "province": "Aceh",
+    "key": "kab aceh singkil"
+  },
+  {
+    "name": "Kab. Aceh Tamiang",
+    "province": "Aceh",
+    "key": "kab aceh tamiang"
+  },
+  {
+    "name": "Kab. Aceh Tengah",
+    "province": "Aceh",
+    "key": "kab aceh tengah"
+  },
+  {
+    "name": "Kab. Aceh Tenggara",
+    "province": "Aceh",
+    "key": "kab aceh tenggara"
+  },
+  {
+    "name": "Kab. Aceh Timur",
+    "province": "Aceh",
+    "key": "kab aceh timur"
+  },
+  {
+    "name": "Kab. Aceh Utara",
+    "province": "Aceh",
+    "key": "kab aceh utara"
+  },
+  {
+    "name": "Kab. Adm. Kepulauan Seribu",
+    "province": "DKI Jakarta",
+    "key": "kab adm kepulauan seribu"
+  },
+  {
+    "name": "Kab. Agam",
+    "province": "Sumatera Barat",
+    "key": "kab agam"
+  },
+  {
+    "name": "Kab. Alor",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab alor"
+  },
+  {
+    "name": "Kab. Asahan",
+    "province": "Sumatera Utara",
+    "key": "kab asahan"
+  },
+  {
+    "name": "Kab. Asmat",
+    "province": "Papua Selatan",
+    "key": "kab asmat"
+  },
+  {
+    "name": "Kab. Badung",
+    "province": "Bali",
+    "key": "kab badung"
+  },
+  {
+    "name": "Kab. Balangan",
+    "province": "Kalimantan Selatan",
+    "key": "kab balangan"
+  },
+  {
+    "name": "Kab. Bandung",
+    "province": "Jawa Barat",
+    "key": "kab bandung"
+  },
+  {
+    "name": "Kab. Bandung Barat",
+    "province": "Jawa Barat",
+    "key": "kab bandung barat"
+  },
+  {
+    "name": "Kab. Banggai",
+    "province": "Sulawesi Tengah",
+    "key": "kab banggai"
+  },
+  {
+    "name": "Kab. Banggai Kepulauan",
+    "province": "Sulawesi Tengah",
+    "key": "kab banggai kepulauan"
+  },
+  {
+    "name": "Kab. Banggai Laut",
+    "province": "Sulawesi Tengah",
+    "key": "kab banggai laut"
+  },
+  {
+    "name": "Kab. Bangka",
+    "province": "Kepulauan Bangka Belitung",
+    "key": "kab bangka"
+  },
+  {
+    "name": "Kab. Bangka Barat",
+    "province": "Kepulauan Bangka Belitung",
+    "key": "kab bangka barat"
+  },
+  {
+    "name": "Kab. Bangka Selatan",
+    "province": "Kepulauan Bangka Belitung",
+    "key": "kab bangka selatan"
+  },
+  {
+    "name": "Kab. Bangka Tengah",
+    "province": "Kepulauan Bangka Belitung",
+    "key": "kab bangka tengah"
+  },
+  {
+    "name": "Kab. Bangkalan",
+    "province": "Jawa Timur",
+    "key": "kab bangkalan"
+  },
+  {
+    "name": "Kab. Bangli",
+    "province": "Bali",
+    "key": "kab bangli"
+  },
+  {
+    "name": "Kab. Banjar",
+    "province": "Kalimantan Selatan",
+    "key": "kab banjar"
+  },
+  {
+    "name": "Kab. Banjarnegara",
+    "province": "Jawa Tengah",
+    "key": "kab banjarnegara"
+  },
+  {
+    "name": "Kab. Bantaeng",
+    "province": "Sulawesi Selatan",
+    "key": "kab bantaeng"
+  },
+  {
+    "name": "Kab. Bantul",
+    "province": "Daerah Istimewa Yogyakarta",
+    "key": "kab bantul"
+  },
+  {
+    "name": "Kab. Banyuasin",
+    "province": "Sumatera Selatan",
+    "key": "kab banyuasin"
+  },
+  {
+    "name": "Kab. Banyumas",
+    "province": "Jawa Tengah",
+    "key": "kab banyumas"
+  },
+  {
+    "name": "Kab. Banyuwangi",
+    "province": "Jawa Timur",
+    "key": "kab banyuwangi"
+  },
+  {
+    "name": "Kab. Barito Kuala",
+    "province": "Kalimantan Selatan",
+    "key": "kab barito kuala"
+  },
+  {
+    "name": "Kab. Barito Selatan",
+    "province": "Kalimantan Tengah",
+    "key": "kab barito selatan"
+  },
+  {
+    "name": "Kab. Barito Timur",
+    "province": "Kalimantan Tengah",
+    "key": "kab barito timur"
+  },
+  {
+    "name": "Kab. Barito Utara",
+    "province": "Kalimantan Tengah",
+    "key": "kab barito utara"
+  },
+  {
+    "name": "Kab. Barru",
+    "province": "Sulawesi Selatan",
+    "key": "kab barru"
+  },
+  {
+    "name": "Kab. Batang",
+    "province": "Jawa Tengah",
+    "key": "kab batang"
+  },
+  {
+    "name": "Kab. Batanghari",
+    "province": "Jambi",
+    "key": "kab batanghari"
+  },
+  {
+    "name": "Kab. Batu Bara",
+    "province": "Sumatera Utara",
+    "key": "kab batu bara"
+  },
+  {
+    "name": "Kab. Bekasi",
+    "province": "Jawa Barat",
+    "key": "kab bekasi"
+  },
+  {
+    "name": "Kab. Belitung",
+    "province": "Kepulauan Bangka Belitung",
+    "key": "kab belitung"
+  },
+  {
+    "name": "Kab. Belitung Timur",
+    "province": "Kepulauan Bangka Belitung",
+    "key": "kab belitung timur"
+  },
+  {
+    "name": "Kab. Belu",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab belu"
+  },
+  {
+    "name": "Kab. Bener Meriah",
+    "province": "Aceh",
+    "key": "kab bener meriah"
+  },
+  {
+    "name": "Kab. Bengkalis",
+    "province": "Riau",
+    "key": "kab bengkalis"
+  },
+  {
+    "name": "Kab. Bengkayang",
+    "province": "Kalimantan Barat",
+    "key": "kab bengkayang"
+  },
+  {
+    "name": "Kab. Bengkulu Selatan",
+    "province": "Bengkulu",
+    "key": "kab bengkulu selatan"
+  },
+  {
+    "name": "Kab. Bengkulu Tengah",
+    "province": "Bengkulu",
+    "key": "kab bengkulu tengah"
+  },
+  {
+    "name": "Kab. Bengkulu Utara",
+    "province": "Bengkulu",
+    "key": "kab bengkulu utara"
+  },
+  {
+    "name": "Kab. Berau",
+    "province": "Kalimantan Timur",
+    "key": "kab berau"
+  },
+  {
+    "name": "Kab. Biak Numfor",
+    "province": "Papua",
+    "key": "kab biak numfor"
+  },
+  {
+    "name": "Kab. Bima",
+    "province": "Nusa Tenggara Barat",
+    "key": "kab bima"
+  },
+  {
+    "name": "Kab. Bintan",
+    "province": "Kepulauan Riau",
+    "key": "kab bintan"
+  },
+  {
+    "name": "Kab. Bireuen",
+    "province": "Aceh",
+    "key": "kab bireuen"
+  },
+  {
+    "name": "Kab. Blitar",
+    "province": "Jawa Timur",
+    "key": "kab blitar"
+  },
+  {
+    "name": "Kab. Blora",
+    "province": "Jawa Tengah",
+    "key": "kab blora"
+  },
+  {
+    "name": "Kab. Boalemo",
+    "province": "Gorontalo",
+    "key": "kab boalemo"
+  },
+  {
+    "name": "Kab. Bogor",
+    "province": "Jawa Barat",
+    "key": "kab bogor"
+  },
+  {
+    "name": "Kab. Bojonegoro",
+    "province": "Jawa Timur",
+    "key": "kab bojonegoro"
+  },
+  {
+    "name": "Kab. Bolaang Mongondow",
+    "province": "Sulawesi Utara",
+    "key": "kab bolaang mongondow"
+  },
+  {
+    "name": "Kab. Bolaang Mongondow Selatan",
+    "province": "Sulawesi Utara",
+    "key": "kab bolaang mongondow selatan"
+  },
+  {
+    "name": "Kab. Bolaang Mongondow Timur",
+    "province": "Sulawesi Utara",
+    "key": "kab bolaang mongondow timur"
+  },
+  {
+    "name": "Kab. Bolaang Mongondow Utara",
+    "province": "Sulawesi Utara",
+    "key": "kab bolaang mongondow utara"
+  },
+  {
+    "name": "Kab. Bombana",
+    "province": "Sulawesi Tenggara",
+    "key": "kab bombana"
+  },
+  {
+    "name": "Kab. Bondowoso",
+    "province": "Jawa Timur",
+    "key": "kab bondowoso"
+  },
+  {
+    "name": "Kab. Bone",
+    "province": "Sulawesi Selatan",
+    "key": "kab bone"
+  },
+  {
+    "name": "Kab. Bone Bolango",
+    "province": "Gorontalo",
+    "key": "kab bone bolango"
+  },
+  {
+    "name": "Kab. Boven Digoel",
+    "province": "Papua Selatan",
+    "key": "kab boven digoel"
+  },
+  {
+    "name": "Kab. Boyolali",
+    "province": "Jawa Tengah",
+    "key": "kab boyolali"
+  },
+  {
+    "name": "Kab. Brebes",
+    "province": "Jawa Tengah",
+    "key": "kab brebes"
+  },
+  {
+    "name": "Kab. Buleleng",
+    "province": "Bali",
+    "key": "kab buleleng"
+  },
+  {
+    "name": "Kab. Bulukumba",
+    "province": "Sulawesi Selatan",
+    "key": "kab bulukumba"
+  },
+  {
+    "name": "Kab. Bulungan",
+    "province": "Kalimantan Utara",
+    "key": "kab bulungan"
+  },
+  {
+    "name": "Kab. Bungo",
+    "province": "Jambi",
+    "key": "kab bungo"
+  },
+  {
+    "name": "Kab. Buol",
+    "province": "Sulawesi Tengah",
+    "key": "kab buol"
+  },
+  {
+    "name": "Kab. Buru",
+    "province": "Maluku",
+    "key": "kab buru"
+  },
+  {
+    "name": "Kab. Buru Selatan",
+    "province": "Maluku",
+    "key": "kab buru selatan"
+  },
+  {
+    "name": "Kab. Buton",
+    "province": "Sulawesi Tenggara",
+    "key": "kab buton"
+  },
+  {
+    "name": "Kab. Buton Selatan",
+    "province": "Sulawesi Tenggara",
+    "key": "kab buton selatan"
+  },
+  {
+    "name": "Kab. Buton Tengah",
+    "province": "Sulawesi Tenggara",
+    "key": "kab buton tengah"
+  },
+  {
+    "name": "Kab. Buton Utara",
+    "province": "Sulawesi Tenggara",
+    "key": "kab buton utara"
+  },
+  {
+    "name": "Kab. Ciamis",
+    "province": "Jawa Barat",
+    "key": "kab ciamis"
+  },
+  {
+    "name": "Kab. Cianjur",
+    "province": "Jawa Barat",
+    "key": "kab cianjur"
+  },
+  {
+    "name": "Kab. Cilacap",
+    "province": "Jawa Tengah",
+    "key": "kab cilacap"
+  },
+  {
+    "name": "Kab. Cirebon",
+    "province": "Jawa Barat",
+    "key": "kab cirebon"
+  },
+  {
+    "name": "Kab. Dairi",
+    "province": "Sumatera Utara",
+    "key": "kab dairi"
+  },
+  {
+    "name": "Kab. Deiyai",
+    "province": "Papua Tengah",
+    "key": "kab deiyai"
+  },
+  {
+    "name": "Kab. Deli Serdang",
+    "province": "Sumatera Utara",
+    "key": "kab deli serdang"
+  },
+  {
+    "name": "Kab. Demak",
+    "province": "Jawa Tengah",
+    "key": "kab demak"
+  },
+  {
+    "name": "Kab. Dharmasraya",
+    "province": "Sumatera Barat",
+    "key": "kab dharmasraya"
+  },
+  {
+    "name": "Kab. Dogiyai",
+    "province": "Papua Tengah",
+    "key": "kab dogiyai"
+  },
+  {
+    "name": "Kab. Dompu",
+    "province": "Nusa Tenggara Barat",
+    "key": "kab dompu"
+  },
+  {
+    "name": "Kab. Donggala",
+    "province": "Sulawesi Tengah",
+    "key": "kab donggala"
+  },
+  {
+    "name": "Kab. Empat Lawang",
+    "province": "Sumatera Selatan",
+    "key": "kab empat lawang"
+  },
+  {
+    "name": "Kab. Ende",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab ende"
+  },
+  {
+    "name": "Kab. Enrekang",
+    "province": "Sulawesi Selatan",
+    "key": "kab enrekang"
+  },
+  {
+    "name": "Kab. Fak Fak",
+    "province": "Papua Barat",
+    "key": "kab fak fak"
+  },
+  {
+    "name": "Kab. Flores Timur",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab flores timur"
+  },
+  {
+    "name": "Kab. Garut",
+    "province": "Jawa Barat",
+    "key": "kab garut"
+  },
+  {
+    "name": "Kab. Gayo Lues",
+    "province": "Aceh",
+    "key": "kab gayo lues"
+  },
+  {
+    "name": "Kab. Gianyar",
+    "province": "Bali",
+    "key": "kab gianyar"
+  },
+  {
+    "name": "Kab. Gorontalo",
+    "province": "Gorontalo",
+    "key": "kab gorontalo"
+  },
+  {
+    "name": "Kab. Gorontalo Utara",
+    "province": "Gorontalo",
+    "key": "kab gorontalo utara"
+  },
+  {
+    "name": "Kab. Gowa",
+    "province": "Sulawesi Selatan",
+    "key": "kab gowa"
+  },
+  {
+    "name": "Kab. Gresik",
+    "province": "Jawa Timur",
+    "key": "kab gresik"
+  },
+  {
+    "name": "Kab. Grobogan",
+    "province": "Jawa Tengah",
+    "key": "kab grobogan"
+  },
+  {
+    "name": "Kab. Gunung Mas",
+    "province": "Kalimantan Tengah",
+    "key": "kab gunung mas"
+  },
+  {
+    "name": "Kab. Gunungkidul",
+    "province": "Daerah Istimewa Yogyakarta",
+    "key": "kab gunungkidul"
+  },
+  {
+    "name": "Kab. Halmahera Barat",
+    "province": "Maluku Utara",
+    "key": "kab halmahera barat"
+  },
+  {
+    "name": "Kab. Halmahera Selatan",
+    "province": "Maluku Utara",
+    "key": "kab halmahera selatan"
+  },
+  {
+    "name": "Kab. Halmahera Tengah",
+    "province": "Maluku Utara",
+    "key": "kab halmahera tengah"
+  },
+  {
+    "name": "Kab. Halmahera Timur",
+    "province": "Maluku Utara",
+    "key": "kab halmahera timur"
+  },
+  {
+    "name": "Kab. Halmahera Utara",
+    "province": "Maluku Utara",
+    "key": "kab halmahera utara"
+  },
+  {
+    "name": "Kab. Hulu Sungai Selatan",
+    "province": "Kalimantan Selatan",
+    "key": "kab hulu sungai selatan"
+  },
+  {
+    "name": "Kab. Hulu Sungai Tengah",
+    "province": "Kalimantan Selatan",
+    "key": "kab hulu sungai tengah"
+  },
+  {
+    "name": "Kab. Hulu Sungai Utara",
+    "province": "Kalimantan Selatan",
+    "key": "kab hulu sungai utara"
+  },
+  {
+    "name": "Kab. Humbang Hasundutan",
+    "province": "Sumatera Utara",
+    "key": "kab humbang hasundutan"
+  },
+  {
+    "name": "Kab. Indragiri Hilir",
+    "province": "Riau",
+    "key": "kab indragiri hilir"
+  },
+  {
+    "name": "Kab. Indragiri Hulu",
+    "province": "Riau",
+    "key": "kab indragiri hulu"
+  },
+  {
+    "name": "Kab. Indramayu",
+    "province": "Jawa Barat",
+    "key": "kab indramayu"
+  },
+  {
+    "name": "Kab. Intan Jaya",
+    "province": "Papua Tengah",
+    "key": "kab intan jaya"
+  },
+  {
+    "name": "Kab. Jayapura",
+    "province": "Papua",
+    "key": "kab jayapura"
+  },
+  {
+    "name": "Kab. Jayawijaya",
+    "province": "Papua Pegunungan",
+    "key": "kab jayawijaya"
+  },
+  {
+    "name": "Kab. Jember",
+    "province": "Jawa Timur",
+    "key": "kab jember"
+  },
+  {
+    "name": "Kab. Jembrana",
+    "province": "Bali",
+    "key": "kab jembrana"
+  },
+  {
+    "name": "Kab. Jeneponto",
+    "province": "Sulawesi Selatan",
+    "key": "kab jeneponto"
+  },
+  {
+    "name": "Kab. Jepara",
+    "province": "Jawa Tengah",
+    "key": "kab jepara"
+  },
+  {
+    "name": "Kab. Jombang",
+    "province": "Jawa Timur",
+    "key": "kab jombang"
+  },
+  {
+    "name": "Kab. Kaimana",
+    "province": "Papua Barat",
+    "key": "kab kaimana"
+  },
+  {
+    "name": "Kab. Kampar",
+    "province": "Riau",
+    "key": "kab kampar"
+  },
+  {
+    "name": "Kab. Kapuas",
+    "province": "Kalimantan Tengah",
+    "key": "kab kapuas"
+  },
+  {
+    "name": "Kab. Kapuas Hulu",
+    "province": "Kalimantan Barat",
+    "key": "kab kapuas hulu"
+  },
+  {
+    "name": "Kab. Karanganyar",
+    "province": "Jawa Tengah",
+    "key": "kab karanganyar"
+  },
+  {
+    "name": "Kab. Karangasem",
+    "province": "Bali",
+    "key": "kab karangasem"
+  },
+  {
+    "name": "Kab. Karawang",
+    "province": "Jawa Barat",
+    "key": "kab karawang"
+  },
+  {
+    "name": "Kab. Karimun",
+    "province": "Kepulauan Riau",
+    "key": "kab karimun"
+  },
+  {
+    "name": "Kab. Karo",
+    "province": "Sumatera Utara",
+    "key": "kab karo"
+  },
+  {
+    "name": "Kab. Katingan",
+    "province": "Kalimantan Tengah",
+    "key": "kab katingan"
+  },
+  {
+    "name": "Kab. Kaur",
+    "province": "Bengkulu",
+    "key": "kab kaur"
+  },
+  {
+    "name": "Kab. Kayong Utara",
+    "province": "Kalimantan Barat",
+    "key": "kab kayong utara"
+  },
+  {
+    "name": "Kab. Kebumen",
+    "province": "Jawa Tengah",
+    "key": "kab kebumen"
+  },
+  {
+    "name": "Kab. Kediri",
+    "province": "Jawa Timur",
+    "key": "kab kediri"
+  },
+  {
+    "name": "Kab. Keerom",
+    "province": "Papua",
+    "key": "kab keerom"
+  },
+  {
+    "name": "Kab. Kendal",
+    "province": "Jawa Tengah",
+    "key": "kab kendal"
+  },
+  {
+    "name": "Kab. Kep. Siau Tagulandang Biaro",
+    "province": "Sulawesi Utara",
+    "key": "kab kep siau tagulandang biaro"
+  },
+  {
+    "name": "Kab. Kepahiang",
+    "province": "Bengkulu",
+    "key": "kab kepahiang"
+  },
+  {
+    "name": "Kab. Kepulauan Anambas",
+    "province": "Kepulauan Riau",
+    "key": "kab kepulauan anambas"
+  },
+  {
+    "name": "Kab. Kepulauan Aru",
+    "province": "Maluku",
+    "key": "kab kepulauan aru"
+  },
+  {
+    "name": "Kab. Kepulauan Mentawai",
+    "province": "Sumatera Barat",
+    "key": "kab kepulauan mentawai"
+  },
+  {
+    "name": "Kab. Kepulauan Meranti",
+    "province": "Riau",
+    "key": "kab kepulauan meranti"
+  },
+  {
+    "name": "Kab. Kepulauan Sangihe",
+    "province": "Sulawesi Utara",
+    "key": "kab kepulauan sangihe"
+  },
+  {
+    "name": "Kab. Kepulauan Selayar",
+    "province": "Sulawesi Selatan",
+    "key": "kab kepulauan selayar"
+  },
+  {
+    "name": "Kab. Kepulauan Sula",
+    "province": "Maluku Utara",
+    "key": "kab kepulauan sula"
+  },
+  {
+    "name": "Kab. Kepulauan Talaud",
+    "province": "Sulawesi Utara",
+    "key": "kab kepulauan talaud"
+  },
+  {
+    "name": "Kab. Kepulauan Tanimbar",
+    "province": "Maluku",
+    "key": "kab kepulauan tanimbar"
+  },
+  {
+    "name": "Kab. Kepulauan Yapen",
+    "province": "Papua",
+    "key": "kab kepulauan yapen"
+  },
+  {
+    "name": "Kab. Kerinci",
+    "province": "Jambi",
+    "key": "kab kerinci"
+  },
+  {
+    "name": "Kab. Ketapang",
+    "province": "Kalimantan Barat",
+    "key": "kab ketapang"
+  },
+  {
+    "name": "Kab. Klaten",
+    "province": "Jawa Tengah",
+    "key": "kab klaten"
+  },
+  {
+    "name": "Kab. Klungkung",
+    "province": "Bali",
+    "key": "kab klungkung"
+  },
+  {
+    "name": "Kab. Kolaka",
+    "province": "Sulawesi Tenggara",
+    "key": "kab kolaka"
+  },
+  {
+    "name": "Kab. Kolaka Timur",
+    "province": "Sulawesi Tenggara",
+    "key": "kab kolaka timur"
+  },
+  {
+    "name": "Kab. Kolaka Utara",
+    "province": "Sulawesi Tenggara",
+    "key": "kab kolaka utara"
+  },
+  {
+    "name": "Kab. Konawe",
+    "province": "Sulawesi Tenggara",
+    "key": "kab konawe"
+  },
+  {
+    "name": "Kab. Konawe Kepulauan",
+    "province": "Sulawesi Tenggara",
+    "key": "kab konawe kepulauan"
+  },
+  {
+    "name": "Kab. Konawe Selatan",
+    "province": "Sulawesi Tenggara",
+    "key": "kab konawe selatan"
+  },
+  {
+    "name": "Kab. Konawe Utara",
+    "province": "Sulawesi Tenggara",
+    "key": "kab konawe utara"
+  },
+  {
+    "name": "Kab. Kotabaru",
+    "province": "Kalimantan Selatan",
+    "key": "kab kotabaru"
+  },
+  {
+    "name": "Kab. Kotawaringin Barat",
+    "province": "Kalimantan Tengah",
+    "key": "kab kotawaringin barat"
+  },
+  {
+    "name": "Kab. Kotawaringin Timur",
+    "province": "Kalimantan Tengah",
+    "key": "kab kotawaringin timur"
+  },
+  {
+    "name": "Kab. Kuantan Singingi",
+    "province": "Riau",
+    "key": "kab kuantan singingi"
+  },
+  {
+    "name": "Kab. Kubu Raya",
+    "province": "Kalimantan Barat",
+    "key": "kab kubu raya"
+  },
+  {
+    "name": "Kab. Kudus",
+    "province": "Jawa Tengah",
+    "key": "kab kudus"
+  },
+  {
+    "name": "Kab. Kulon Progo",
+    "province": "Daerah Istimewa Yogyakarta",
+    "key": "kab kulon progo"
+  },
+  {
+    "name": "Kab. Kuningan",
+    "province": "Jawa Barat",
+    "key": "kab kuningan"
+  },
+  {
+    "name": "Kab. Kupang",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab kupang"
+  },
+  {
+    "name": "Kab. Kutai Barat",
+    "province": "Kalimantan Timur",
+    "key": "kab kutai barat"
+  },
+  {
+    "name": "Kab. Kutai Kartanegara",
+    "province": "Kalimantan Timur",
+    "key": "kab kutai kartanegara"
+  },
+  {
+    "name": "Kab. Kutai Timur",
+    "province": "Kalimantan Timur",
+    "key": "kab kutai timur"
+  },
+  {
+    "name": "Kab. Labuhanbatu",
+    "province": "Sumatera Utara",
+    "key": "kab labuhanbatu"
+  },
+  {
+    "name": "Kab. Labuhanbatu Selatan",
+    "province": "Sumatera Utara",
+    "key": "kab labuhanbatu selatan"
+  },
+  {
+    "name": "Kab. Labuhanbatu Utara",
+    "province": "Sumatera Utara",
+    "key": "kab labuhanbatu utara"
+  },
+  {
+    "name": "Kab. Lahat",
+    "province": "Sumatera Selatan",
+    "key": "kab lahat"
+  },
+  {
+    "name": "Kab. Lamandau",
+    "province": "Kalimantan Tengah",
+    "key": "kab lamandau"
+  },
+  {
+    "name": "Kab. Lamongan",
+    "province": "Jawa Timur",
+    "key": "kab lamongan"
+  },
+  {
+    "name": "Kab. Lampung Barat",
+    "province": "Lampung",
+    "key": "kab lampung barat"
+  },
+  {
+    "name": "Kab. Lampung Selatan",
+    "province": "Lampung",
+    "key": "kab lampung selatan"
+  },
+  {
+    "name": "Kab. Lampung Tengah",
+    "province": "Lampung",
+    "key": "kab lampung tengah"
+  },
+  {
+    "name": "Kab. Lampung Timur",
+    "province": "Lampung",
+    "key": "kab lampung timur"
+  },
+  {
+    "name": "Kab. Lampung Utara",
+    "province": "Lampung",
+    "key": "kab lampung utara"
+  },
+  {
+    "name": "Kab. Landak",
+    "province": "Kalimantan Barat",
+    "key": "kab landak"
+  },
+  {
+    "name": "Kab. Langkat",
+    "province": "Sumatera Utara",
+    "key": "kab langkat"
+  },
+  {
+    "name": "Kab. Lanny Jaya",
+    "province": "Papua Pegunungan",
+    "key": "kab lanny jaya"
+  },
+  {
+    "name": "Kab. Lebak",
+    "province": "Banten",
+    "key": "kab lebak"
+  },
+  {
+    "name": "Kab. Lebong",
+    "province": "Bengkulu",
+    "key": "kab lebong"
+  },
+  {
+    "name": "Kab. Lembata",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab lembata"
+  },
+  {
+    "name": "Kab. Lima Puluh Kota",
+    "province": "Sumatera Barat",
+    "key": "kab lima puluh kota"
+  },
+  {
+    "name": "Kab. Lingga",
+    "province": "Kepulauan Riau",
+    "key": "kab lingga"
+  },
+  {
+    "name": "Kab. Lombok Barat",
+    "province": "Nusa Tenggara Barat",
+    "key": "kab lombok barat"
+  },
+  {
+    "name": "Kab. Lombok Tengah",
+    "province": "Nusa Tenggara Barat",
+    "key": "kab lombok tengah"
+  },
+  {
+    "name": "Kab. Lombok Timur",
+    "province": "Nusa Tenggara Barat",
+    "key": "kab lombok timur"
+  },
+  {
+    "name": "Kab. Lombok Utara",
+    "province": "Nusa Tenggara Barat",
+    "key": "kab lombok utara"
+  },
+  {
+    "name": "Kab. Lumajang",
+    "province": "Jawa Timur",
+    "key": "kab lumajang"
+  },
+  {
+    "name": "Kab. Luwu",
+    "province": "Sulawesi Selatan",
+    "key": "kab luwu"
+  },
+  {
+    "name": "Kab. Luwu Timur",
+    "province": "Sulawesi Selatan",
+    "key": "kab luwu timur"
+  },
+  {
+    "name": "Kab. Luwu Utara",
+    "province": "Sulawesi Selatan",
+    "key": "kab luwu utara"
+  },
+  {
+    "name": "Kab. Madiun",
+    "province": "Jawa Timur",
+    "key": "kab madiun"
+  },
+  {
+    "name": "Kab. Magelang",
+    "province": "Jawa Tengah",
+    "key": "kab magelang"
+  },
+  {
+    "name": "Kab. Magetan",
+    "province": "Jawa Timur",
+    "key": "kab magetan"
+  },
+  {
+    "name": "Kab. Mahakam Ulu",
+    "province": "Kalimantan Timur",
+    "key": "kab mahakam ulu"
+  },
+  {
+    "name": "Kab. Majalengka",
+    "province": "Jawa Barat",
+    "key": "kab majalengka"
+  },
+  {
+    "name": "Kab. Majene",
+    "province": "Sulawesi Barat",
+    "key": "kab majene"
+  },
+  {
+    "name": "Kab. Malaka",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab malaka"
+  },
+  {
+    "name": "Kab. Malang",
+    "province": "Jawa Timur",
+    "key": "kab malang"
+  },
+  {
+    "name": "Kab. Malinau",
+    "province": "Kalimantan Utara",
+    "key": "kab malinau"
+  },
+  {
+    "name": "Kab. Maluku Barat Daya",
+    "province": "Maluku",
+    "key": "kab maluku barat daya"
+  },
+  {
+    "name": "Kab. Maluku Tengah",
+    "province": "Maluku",
+    "key": "kab maluku tengah"
+  },
+  {
+    "name": "Kab. Maluku Tenggara",
+    "province": "Maluku",
+    "key": "kab maluku tenggara"
+  },
+  {
+    "name": "Kab. Mamasa",
+    "province": "Sulawesi Barat",
+    "key": "kab mamasa"
+  },
+  {
+    "name": "Kab. Mamberamo Raya",
+    "province": "Papua",
+    "key": "kab mamberamo raya"
+  },
+  {
+    "name": "Kab. Mamberamo Tengah",
+    "province": "Papua Pegunungan",
+    "key": "kab mamberamo tengah"
+  },
+  {
+    "name": "Kab. Mamuju",
+    "province": "Sulawesi Barat",
+    "key": "kab mamuju"
+  },
+  {
+    "name": "Kab. Mamuju Tengah",
+    "province": "Sulawesi Barat",
+    "key": "kab mamuju tengah"
+  },
+  {
+    "name": "Kab. Mandailing Natal",
+    "province": "Sumatera Utara",
+    "key": "kab mandailing natal"
+  },
+  {
+    "name": "Kab. Manggarai",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab manggarai"
+  },
+  {
+    "name": "Kab. Manggarai Barat",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab manggarai barat"
+  },
+  {
+    "name": "Kab. Manggarai Timur",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab manggarai timur"
+  },
+  {
+    "name": "Kab. Manokwari",
+    "province": "Papua Barat",
+    "key": "kab manokwari"
+  },
+  {
+    "name": "Kab. Manokwari Selatan",
+    "province": "Papua Barat",
+    "key": "kab manokwari selatan"
+  },
+  {
+    "name": "Kab. Mappi",
+    "province": "Papua Selatan",
+    "key": "kab mappi"
+  },
+  {
+    "name": "Kab. Maros",
+    "province": "Sulawesi Selatan",
+    "key": "kab maros"
+  },
+  {
+    "name": "Kab. Maybrat",
+    "province": "Papua Barat Daya",
+    "key": "kab maybrat"
+  },
+  {
+    "name": "Kab. Melawi",
+    "province": "Kalimantan Barat",
+    "key": "kab melawi"
+  },
+  {
+    "name": "Kab. Mempawah",
+    "province": "Kalimantan Barat",
+    "key": "kab mempawah"
+  },
+  {
+    "name": "Kab. Merangin",
+    "province": "Jambi",
+    "key": "kab merangin"
+  },
+  {
+    "name": "Kab. Merauke",
+    "province": "Papua Selatan",
+    "key": "kab merauke"
+  },
+  {
+    "name": "Kab. Mesuji",
+    "province": "Lampung",
+    "key": "kab mesuji"
+  },
+  {
+    "name": "Kab. Mimika",
+    "province": "Papua Tengah",
+    "key": "kab mimika"
+  },
+  {
+    "name": "Kab. Minahasa",
+    "province": "Sulawesi Utara",
+    "key": "kab minahasa"
+  },
+  {
+    "name": "Kab. Minahasa Selatan",
+    "province": "Sulawesi Utara",
+    "key": "kab minahasa selatan"
+  },
+  {
+    "name": "Kab. Minahasa Tenggara",
+    "province": "Sulawesi Utara",
+    "key": "kab minahasa tenggara"
+  },
+  {
+    "name": "Kab. Minahasa Utara",
+    "province": "Sulawesi Utara",
+    "key": "kab minahasa utara"
+  },
+  {
+    "name": "Kab. Mojokerto",
+    "province": "Jawa Timur",
+    "key": "kab mojokerto"
+  },
+  {
+    "name": "Kab. Morowali",
+    "province": "Sulawesi Tengah",
+    "key": "kab morowali"
+  },
+  {
+    "name": "Kab. Morowali Utara",
+    "province": "Sulawesi Tengah",
+    "key": "kab morowali utara"
+  },
+  {
+    "name": "Kab. Muara Enim",
+    "province": "Sumatera Selatan",
+    "key": "kab muara enim"
+  },
+  {
+    "name": "Kab. Muaro Jambi",
+    "province": "Jambi",
+    "key": "kab muaro jambi"
+  },
+  {
+    "name": "Kab. Mukomuko",
+    "province": "Bengkulu",
+    "key": "kab mukomuko"
+  },
+  {
+    "name": "Kab. Muna",
+    "province": "Sulawesi Tenggara",
+    "key": "kab muna"
+  },
+  {
+    "name": "Kab. Muna Barat",
+    "province": "Sulawesi Tenggara",
+    "key": "kab muna barat"
+  },
+  {
+    "name": "Kab. Murung Raya",
+    "province": "Kalimantan Tengah",
+    "key": "kab murung raya"
+  },
+  {
+    "name": "Kab. Musi Banyuasin",
+    "province": "Sumatera Selatan",
+    "key": "kab musi banyuasin"
+  },
+  {
+    "name": "Kab. Musi Rawas",
+    "province": "Sumatera Selatan",
+    "key": "kab musi rawas"
+  },
+  {
+    "name": "Kab. Musi Rawas Utara",
+    "province": "Sumatera Selatan",
+    "key": "kab musi rawas utara"
+  },
+  {
+    "name": "Kab. Nabire",
+    "province": "Papua Tengah",
+    "key": "kab nabire"
+  },
+  {
+    "name": "Kab. Nagan Raya",
+    "province": "Aceh",
+    "key": "kab nagan raya"
+  },
+  {
+    "name": "Kab. Nagekeo",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab nagekeo"
+  },
+  {
+    "name": "Kab. Natuna",
+    "province": "Kepulauan Riau",
+    "key": "kab natuna"
+  },
+  {
+    "name": "Kab. Nduga",
+    "province": "Papua Pegunungan",
+    "key": "kab nduga"
+  },
+  {
+    "name": "Kab. Ngada",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab ngada"
+  },
+  {
+    "name": "Kab. Nganjuk",
+    "province": "Jawa Timur",
+    "key": "kab nganjuk"
+  },
+  {
+    "name": "Kab. Ngawi",
+    "province": "Jawa Timur",
+    "key": "kab ngawi"
+  },
+  {
+    "name": "Kab. Nias",
+    "province": "Sumatera Utara",
+    "key": "kab nias"
+  },
+  {
+    "name": "Kab. Nias Barat",
+    "province": "Sumatera Utara",
+    "key": "kab nias barat"
+  },
+  {
+    "name": "Kab. Nias Selatan",
+    "province": "Sumatera Utara",
+    "key": "kab nias selatan"
+  },
+  {
+    "name": "Kab. Nias Utara",
+    "province": "Sumatera Utara",
+    "key": "kab nias utara"
+  },
+  {
+    "name": "Kab. Nunukan",
+    "province": "Kalimantan Utara",
+    "key": "kab nunukan"
+  },
+  {
+    "name": "Kab. Ogan Ilir",
+    "province": "Sumatera Selatan",
+    "key": "kab ogan ilir"
+  },
+  {
+    "name": "Kab. Ogan Komering Ilir",
+    "province": "Sumatera Selatan",
+    "key": "kab ogan komering ilir"
+  },
+  {
+    "name": "Kab. Ogan Komering Ulu",
+    "province": "Sumatera Selatan",
+    "key": "kab ogan komering ulu"
+  },
+  {
+    "name": "Kab. Ogan Komering Ulu Selatan",
+    "province": "Sumatera Selatan",
+    "key": "kab ogan komering ulu selatan"
+  },
+  {
+    "name": "Kab. Ogan Komering Ulu Timur",
+    "province": "Sumatera Selatan",
+    "key": "kab ogan komering ulu timur"
+  },
+  {
+    "name": "Kab. Pacitan",
+    "province": "Jawa Timur",
+    "key": "kab pacitan"
+  },
+  {
+    "name": "Kab. Padang Lawas",
+    "province": "Sumatera Utara",
+    "key": "kab padang lawas"
+  },
+  {
+    "name": "Kab. Padang Lawas Utara",
+    "province": "Sumatera Utara",
+    "key": "kab padang lawas utara"
+  },
+  {
+    "name": "Kab. Padang Pariaman",
+    "province": "Sumatera Barat",
+    "key": "kab padang pariaman"
+  },
+  {
+    "name": "Kab. Pakpak Bharat",
+    "province": "Sumatera Utara",
+    "key": "kab pakpak bharat"
+  },
+  {
+    "name": "Kab. Pamekasan",
+    "province": "Jawa Timur",
+    "key": "kab pamekasan"
+  },
+  {
+    "name": "Kab. Pandeglang",
+    "province": "Banten",
+    "key": "kab pandeglang"
+  },
+  {
+    "name": "Kab. Pangandaran",
+    "province": "Jawa Barat",
+    "key": "kab pangandaran"
+  },
+  {
+    "name": "Kab. Pangkajene dan Kepulauan",
+    "province": "Sulawesi Selatan",
+    "key": "kab pangkajene dan kepulauan"
+  },
+  {
+    "name": "Kab. Paniai",
+    "province": "Papua Tengah",
+    "key": "kab paniai"
+  },
+  {
+    "name": "Kab. Parigi Moutong",
+    "province": "Sulawesi Tengah",
+    "key": "kab parigi moutong"
+  },
+  {
+    "name": "Kab. Pasaman",
+    "province": "Sumatera Barat",
+    "key": "kab pasaman"
+  },
+  {
+    "name": "Kab. Pasaman Barat",
+    "province": "Sumatera Barat",
+    "key": "kab pasaman barat"
+  },
+  {
+    "name": "Kab. Pasangkayu",
+    "province": "Sulawesi Barat",
+    "key": "kab pasangkayu"
+  },
+  {
+    "name": "Kab. Paser",
+    "province": "Kalimantan Timur",
+    "key": "kab paser"
+  },
+  {
+    "name": "Kab. Pasuruan",
+    "province": "Jawa Timur",
+    "key": "kab pasuruan"
+  },
+  {
+    "name": "Kab. Pati",
+    "province": "Jawa Tengah",
+    "key": "kab pati"
+  },
+  {
+    "name": "Kab. Pegunungan Arfak",
+    "province": "Papua Barat",
+    "key": "kab pegunungan arfak"
+  },
+  {
+    "name": "Kab. Pegunungan Bintang",
+    "province": "Papua Pegunungan",
+    "key": "kab pegunungan bintang"
+  },
+  {
+    "name": "Kab. Pekalongan",
+    "province": "Jawa Tengah",
+    "key": "kab pekalongan"
+  },
+  {
+    "name": "Kab. Pelalawan",
+    "province": "Riau",
+    "key": "kab pelalawan"
+  },
+  {
+    "name": "Kab. Pemalang",
+    "province": "Jawa Tengah",
+    "key": "kab pemalang"
+  },
+  {
+    "name": "Kab. Penajam Paser Utara",
+    "province": "Kalimantan Timur",
+    "key": "kab penajam paser utara"
+  },
+  {
+    "name": "Kab. Penukal Abab Lematang Ilir",
+    "province": "Sumatera Selatan",
+    "key": "kab penukal abab lematang ilir"
+  },
+  {
+    "name": "Kab. Pesawaran",
+    "province": "Lampung",
+    "key": "kab pesawaran"
+  },
+  {
+    "name": "Kab. Pesisir Barat",
+    "province": "Lampung",
+    "key": "kab pesisir barat"
+  },
+  {
+    "name": "Kab. Pesisir Selatan",
+    "province": "Sumatera Barat",
+    "key": "kab pesisir selatan"
+  },
+  {
+    "name": "Kab. Pidie",
+    "province": "Aceh",
+    "key": "kab pidie"
+  },
+  {
+    "name": "Kab. Pidie Jaya",
+    "province": "Aceh",
+    "key": "kab pidie jaya"
+  },
+  {
+    "name": "Kab. Pinrang",
+    "province": "Sulawesi Selatan",
+    "key": "kab pinrang"
+  },
+  {
+    "name": "Kab. Pohuwato",
+    "province": "Gorontalo",
+    "key": "kab pohuwato"
+  },
+  {
+    "name": "Kab. Polewali Mandar",
+    "province": "Sulawesi Barat",
+    "key": "kab polewali mandar"
+  },
+  {
+    "name": "Kab. Ponorogo",
+    "province": "Jawa Timur",
+    "key": "kab ponorogo"
+  },
+  {
+    "name": "Kab. Poso",
+    "province": "Sulawesi Tengah",
+    "key": "kab poso"
+  },
+  {
+    "name": "Kab. Pringsewu",
+    "province": "Lampung",
+    "key": "kab pringsewu"
+  },
+  {
+    "name": "Kab. Probolinggo",
+    "province": "Jawa Timur",
+    "key": "kab probolinggo"
+  },
+  {
+    "name": "Kab. Pulang Pisau",
+    "province": "Kalimantan Tengah",
+    "key": "kab pulang pisau"
+  },
+  {
+    "name": "Kab. Pulau Morotai",
+    "province": "Maluku Utara",
+    "key": "kab pulau morotai"
+  },
+  {
+    "name": "Kab. Pulau Taliabu",
+    "province": "Maluku Utara",
+    "key": "kab pulau taliabu"
+  },
+  {
+    "name": "Kab. Puncak",
+    "province": "Papua Tengah",
+    "key": "kab puncak"
+  },
+  {
+    "name": "Kab. Puncak Jaya",
+    "province": "Papua Tengah",
+    "key": "kab puncak jaya"
+  },
+  {
+    "name": "Kab. Purbalingga",
+    "province": "Jawa Tengah",
+    "key": "kab purbalingga"
+  },
+  {
+    "name": "Kab. Purwakarta",
+    "province": "Jawa Barat",
+    "key": "kab purwakarta"
+  },
+  {
+    "name": "Kab. Purworejo",
+    "province": "Jawa Tengah",
+    "key": "kab purworejo"
+  },
+  {
+    "name": "Kab. Raja Ampat",
+    "province": "Papua Barat Daya",
+    "key": "kab raja ampat"
+  },
+  {
+    "name": "Kab. Rejang Lebong",
+    "province": "Bengkulu",
+    "key": "kab rejang lebong"
+  },
+  {
+    "name": "Kab. Rembang",
+    "province": "Jawa Tengah",
+    "key": "kab rembang"
+  },
+  {
+    "name": "Kab. Rokan Hilir",
+    "province": "Riau",
+    "key": "kab rokan hilir"
+  },
+  {
+    "name": "Kab. Rokan Hulu",
+    "province": "Riau",
+    "key": "kab rokan hulu"
+  },
+  {
+    "name": "Kab. Rote Ndao",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab rote ndao"
+  },
+  {
+    "name": "Kab. Sabu Raijua",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab sabu raijua"
+  },
+  {
+    "name": "Kab. Sambas",
+    "province": "Kalimantan Barat",
+    "key": "kab sambas"
+  },
+  {
+    "name": "Kab. Samosir",
+    "province": "Sumatera Utara",
+    "key": "kab samosir"
+  },
+  {
+    "name": "Kab. Sampang",
+    "province": "Jawa Timur",
+    "key": "kab sampang"
+  },
+  {
+    "name": "Kab. Sanggau",
+    "province": "Kalimantan Barat",
+    "key": "kab sanggau"
+  },
+  {
+    "name": "Kab. Sarmi",
+    "province": "Papua",
+    "key": "kab sarmi"
+  },
+  {
+    "name": "Kab. Sarolangun",
+    "province": "Jambi",
+    "key": "kab sarolangun"
+  },
+  {
+    "name": "Kab. Sekadau",
+    "province": "Kalimantan Barat",
+    "key": "kab sekadau"
+  },
+  {
+    "name": "Kab. Seluma",
+    "province": "Bengkulu",
+    "key": "kab seluma"
+  },
+  {
+    "name": "Kab. Semarang",
+    "province": "Jawa Tengah",
+    "key": "kab semarang"
+  },
+  {
+    "name": "Kab. Seram Bagian Barat",
+    "province": "Maluku",
+    "key": "kab seram bagian barat"
+  },
+  {
+    "name": "Kab. Seram Bagian Timur",
+    "province": "Maluku",
+    "key": "kab seram bagian timur"
+  },
+  {
+    "name": "Kab. Serang",
+    "province": "Banten",
+    "key": "kab serang"
+  },
+  {
+    "name": "Kab. Serdang Bedagai",
+    "province": "Sumatera Utara",
+    "key": "kab serdang bedagai"
+  },
+  {
+    "name": "Kab. Seruyan",
+    "province": "Kalimantan Tengah",
+    "key": "kab seruyan"
+  },
+  {
+    "name": "Kab. Siak",
+    "province": "Riau",
+    "key": "kab siak"
+  },
+  {
+    "name": "Kab. Sidenreng Rappang",
+    "province": "Sulawesi Selatan",
+    "key": "kab sidenreng rappang"
+  },
+  {
+    "name": "Kab. Sidoarjo",
+    "province": "Jawa Timur",
+    "key": "kab sidoarjo"
+  },
+  {
+    "name": "Kab. Sigi",
+    "province": "Sulawesi Tengah",
+    "key": "kab sigi"
+  },
+  {
+    "name": "Kab. Sijunjung",
+    "province": "Sumatera Barat",
+    "key": "kab sijunjung"
+  },
+  {
+    "name": "Kab. Sikka",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab sikka"
+  },
+  {
+    "name": "Kab. Simalungun",
+    "province": "Sumatera Utara",
+    "key": "kab simalungun"
+  },
+  {
+    "name": "Kab. Simeulue",
+    "province": "Aceh",
+    "key": "kab simeulue"
+  },
+  {
+    "name": "Kab. Sinjai",
+    "province": "Sulawesi Selatan",
+    "key": "kab sinjai"
+  },
+  {
+    "name": "Kab. Sintang",
+    "province": "Kalimantan Barat",
+    "key": "kab sintang"
+  },
+  {
+    "name": "Kab. Situbondo",
+    "province": "Jawa Timur",
+    "key": "kab situbondo"
+  },
+  {
+    "name": "Kab. Sleman",
+    "province": "Daerah Istimewa Yogyakarta",
+    "key": "kab sleman"
+  },
+  {
+    "name": "Kab. Solok",
+    "province": "Sumatera Barat",
+    "key": "kab solok"
+  },
+  {
+    "name": "Kab. Solok Selatan",
+    "province": "Sumatera Barat",
+    "key": "kab solok selatan"
+  },
+  {
+    "name": "Kab. Soppeng",
+    "province": "Sulawesi Selatan",
+    "key": "kab soppeng"
+  },
+  {
+    "name": "Kab. Sorong",
+    "province": "Papua Barat Daya",
+    "key": "kab sorong"
+  },
+  {
+    "name": "Kab. Sorong Selatan",
+    "province": "Papua Barat Daya",
+    "key": "kab sorong selatan"
+  },
+  {
+    "name": "Kab. Sragen",
+    "province": "Jawa Tengah",
+    "key": "kab sragen"
+  },
+  {
+    "name": "Kab. Subang",
+    "province": "Jawa Barat",
+    "key": "kab subang"
+  },
+  {
+    "name": "Kab. Sukabumi",
+    "province": "Jawa Barat",
+    "key": "kab sukabumi"
+  },
+  {
+    "name": "Kab. Sukamara",
+    "province": "Kalimantan Tengah",
+    "key": "kab sukamara"
+  },
+  {
+    "name": "Kab. Sukoharjo",
+    "province": "Jawa Tengah",
+    "key": "kab sukoharjo"
+  },
+  {
+    "name": "Kab. Sumba Barat",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab sumba barat"
+  },
+  {
+    "name": "Kab. Sumba Barat Daya",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab sumba barat daya"
+  },
+  {
+    "name": "Kab. Sumba Tengah",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab sumba tengah"
+  },
+  {
+    "name": "Kab. Sumba Timur",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab sumba timur"
+  },
+  {
+    "name": "Kab. Sumbawa",
+    "province": "Nusa Tenggara Barat",
+    "key": "kab sumbawa"
+  },
+  {
+    "name": "Kab. Sumbawa Barat",
+    "province": "Nusa Tenggara Barat",
+    "key": "kab sumbawa barat"
+  },
+  {
+    "name": "Kab. Sumedang",
+    "province": "Jawa Barat",
+    "key": "kab sumedang"
+  },
+  {
+    "name": "Kab. Sumenep",
+    "province": "Jawa Timur",
+    "key": "kab sumenep"
+  },
+  {
+    "name": "Kab. Supiori",
+    "province": "Papua",
+    "key": "kab supiori"
+  },
+  {
+    "name": "Kab. Tabalong",
+    "province": "Kalimantan Selatan",
+    "key": "kab tabalong"
+  },
+  {
+    "name": "Kab. Tabanan",
+    "province": "Bali",
+    "key": "kab tabanan"
+  },
+  {
+    "name": "Kab. Takalar",
+    "province": "Sulawesi Selatan",
+    "key": "kab takalar"
+  },
+  {
+    "name": "Kab. Tambrauw",
+    "province": "Papua Barat Daya",
+    "key": "kab tambrauw"
+  },
+  {
+    "name": "Kab. Tana Tidung",
+    "province": "Kalimantan Utara",
+    "key": "kab tana tidung"
+  },
+  {
+    "name": "Kab. Tana Toraja",
+    "province": "Sulawesi Selatan",
+    "key": "kab tana toraja"
+  },
+  {
+    "name": "Kab. Tanah Bumbu",
+    "province": "Kalimantan Selatan",
+    "key": "kab tanah bumbu"
+  },
+  {
+    "name": "Kab. Tanah Datar",
+    "province": "Sumatera Barat",
+    "key": "kab tanah datar"
+  },
+  {
+    "name": "Kab. Tanah Laut",
+    "province": "Kalimantan Selatan",
+    "key": "kab tanah laut"
+  },
+  {
+    "name": "Kab. Tangerang",
+    "province": "Banten",
+    "key": "kab tangerang"
+  },
+  {
+    "name": "Kab. Tanggamus",
+    "province": "Lampung",
+    "key": "kab tanggamus"
+  },
+  {
+    "name": "Kab. Tanjung Jabung Barat",
+    "province": "Jambi",
+    "key": "kab tanjung jabung barat"
+  },
+  {
+    "name": "Kab. Tanjung Jabung Timur",
+    "province": "Jambi",
+    "key": "kab tanjung jabung timur"
+  },
+  {
+    "name": "Kab. Tapanuli Selatan",
+    "province": "Sumatera Utara",
+    "key": "kab tapanuli selatan"
+  },
+  {
+    "name": "Kab. Tapanuli Tengah",
+    "province": "Sumatera Utara",
+    "key": "kab tapanuli tengah"
+  },
+  {
+    "name": "Kab. Tapanuli Utara",
+    "province": "Sumatera Utara",
+    "key": "kab tapanuli utara"
+  },
+  {
+    "name": "Kab. Tapin",
+    "province": "Kalimantan Selatan",
+    "key": "kab tapin"
+  },
+  {
+    "name": "Kab. Tasikmalaya",
+    "province": "Jawa Barat",
+    "key": "kab tasikmalaya"
+  },
+  {
+    "name": "Kab. Tebo",
+    "province": "Jambi",
+    "key": "kab tebo"
+  },
+  {
+    "name": "Kab. Tegal",
+    "province": "Jawa Tengah",
+    "key": "kab tegal"
+  },
+  {
+    "name": "Kab. Teluk Bintuni",
+    "province": "Papua Barat",
+    "key": "kab teluk bintuni"
+  },
+  {
+    "name": "Kab. Teluk Wondama",
+    "province": "Papua Barat",
+    "key": "kab teluk wondama"
+  },
+  {
+    "name": "Kab. Temanggung",
+    "province": "Jawa Tengah",
+    "key": "kab temanggung"
+  },
+  {
+    "name": "Kab. Timor Tengah Selatan",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab timor tengah selatan"
+  },
+  {
+    "name": "Kab. Timor Tengah Utara",
+    "province": "Nusa Tenggara Timur",
+    "key": "kab timor tengah utara"
+  },
+  {
+    "name": "Kab. Toba",
+    "province": "Sumatera Utara",
+    "key": "kab toba"
+  },
+  {
+    "name": "Kab. Tojo Una Una",
+    "province": "Sulawesi Tengah",
+    "key": "kab tojo una una"
+  },
+  {
+    "name": "Kab. Toli-Toli",
+    "province": "Sulawesi Tengah",
+    "key": "kab toli toli"
+  },
+  {
+    "name": "Kab. Tolikara",
+    "province": "Papua Pegunungan",
+    "key": "kab tolikara"
+  },
+  {
+    "name": "Kab. Toraja Utara",
+    "province": "Sulawesi Selatan",
+    "key": "kab toraja utara"
+  },
+  {
+    "name": "Kab. Trenggalek",
+    "province": "Jawa Timur",
+    "key": "kab trenggalek"
+  },
+  {
+    "name": "Kab. Tuban",
+    "province": "Jawa Timur",
+    "key": "kab tuban"
+  },
+  {
+    "name": "Kab. Tulang Bawang",
+    "province": "Lampung",
+    "key": "kab tulang bawang"
+  },
+  {
+    "name": "Kab. Tulang Bawang Barat",
+    "province": "Lampung",
+    "key": "kab tulang bawang barat"
+  },
+  {
+    "name": "Kab. Tulungagung",
+    "province": "Jawa Timur",
+    "key": "kab tulungagung"
+  },
+  {
+    "name": "Kab. Wajo",
+    "province": "Sulawesi Selatan",
+    "key": "kab wajo"
+  },
+  {
+    "name": "Kab. Wakatobi",
+    "province": "Sulawesi Tenggara",
+    "key": "kab wakatobi"
+  },
+  {
+    "name": "Kab. Waropen",
+    "province": "Papua",
+    "key": "kab waropen"
+  },
+  {
+    "name": "Kab. Way Kanan",
+    "province": "Lampung",
+    "key": "kab way kanan"
+  },
+  {
+    "name": "Kab. Wonogiri",
+    "province": "Jawa Tengah",
+    "key": "kab wonogiri"
+  },
+  {
+    "name": "Kab. Wonosobo",
+    "province": "Jawa Tengah",
+    "key": "kab wonosobo"
+  },
+  {
+    "name": "Kab. Yahukimo",
+    "province": "Papua Pegunungan",
+    "key": "kab yahukimo"
+  },
+  {
+    "name": "Kab. Yalimo",
+    "province": "Papua Pegunungan",
+    "key": "kab yalimo"
+  },
+  {
+    "name": "Kota Adm. Jakarta Barat",
+    "province": "DKI Jakarta",
+    "key": "kota adm jakarta barat"
+  },
+  {
+    "name": "Kota Adm. Jakarta Pusat",
+    "province": "DKI Jakarta",
+    "key": "kota adm jakarta pusat"
+  },
+  {
+    "name": "Kota Adm. Jakarta Selatan",
+    "province": "DKI Jakarta",
+    "key": "kota adm jakarta selatan"
+  },
+  {
+    "name": "Kota Adm. Jakarta Timur",
+    "province": "DKI Jakarta",
+    "key": "kota adm jakarta timur"
+  },
+  {
+    "name": "Kota Adm. Jakarta Utara",
+    "province": "DKI Jakarta",
+    "key": "kota adm jakarta utara"
+  },
+  {
+    "name": "Kota Ambon",
+    "province": "Maluku",
+    "key": "kota ambon"
+  },
+  {
+    "name": "Kota Balikpapan",
+    "province": "Kalimantan Timur",
+    "key": "kota balikpapan"
+  },
+  {
+    "name": "Kota Banda Aceh",
+    "province": "Aceh",
+    "key": "kota banda aceh"
+  },
+  {
+    "name": "Kota Bandar Lampung",
+    "province": "Lampung",
+    "key": "kota bandar lampung"
+  },
+  {
+    "name": "Kota Bandung",
+    "province": "Jawa Barat",
+    "key": "kota bandung"
+  },
+  {
+    "name": "Kota Banjar",
+    "province": "Jawa Barat",
+    "key": "kota banjar"
+  },
+  {
+    "name": "Kota Banjarbaru",
+    "province": "Kalimantan Selatan",
+    "key": "kota banjarbaru"
+  },
+  {
+    "name": "Kota Banjarmasin",
+    "province": "Kalimantan Selatan",
+    "key": "kota banjarmasin"
+  },
+  {
+    "name": "Kota Batam",
+    "province": "Kepulauan Riau",
+    "key": "kota batam"
+  },
+  {
+    "name": "Kota Batu",
+    "province": "Jawa Timur",
+    "key": "kota batu"
+  },
+  {
+    "name": "Kota Bau Bau",
+    "province": "Sulawesi Tenggara",
+    "key": "kota bau bau"
+  },
+  {
+    "name": "Kota Bekasi",
+    "province": "Jawa Barat",
+    "key": "kota bekasi"
+  },
+  {
+    "name": "Kota Bengkulu",
+    "province": "Bengkulu",
+    "key": "kota bengkulu"
+  },
+  {
+    "name": "Kota Bima",
+    "province": "Nusa Tenggara Barat",
+    "key": "kota bima"
+  },
+  {
+    "name": "Kota Binjai",
+    "province": "Sumatera Utara",
+    "key": "kota binjai"
+  },
+  {
+    "name": "Kota Bitung",
+    "province": "Sulawesi Utara",
+    "key": "kota bitung"
+  },
+  {
+    "name": "Kota Blitar",
+    "province": "Jawa Timur",
+    "key": "kota blitar"
+  },
+  {
+    "name": "Kota Bogor",
+    "province": "Jawa Barat",
+    "key": "kota bogor"
+  },
+  {
+    "name": "Kota Bontang",
+    "province": "Kalimantan Timur",
+    "key": "kota bontang"
+  },
+  {
+    "name": "Kota Bukittinggi",
+    "province": "Sumatera Barat",
+    "key": "kota bukittinggi"
+  },
+  {
+    "name": "Kota Cilegon",
+    "province": "Banten",
+    "key": "kota cilegon"
+  },
+  {
+    "name": "Kota Cimahi",
+    "province": "Jawa Barat",
+    "key": "kota cimahi"
+  },
+  {
+    "name": "Kota Cirebon",
+    "province": "Jawa Barat",
+    "key": "kota cirebon"
+  },
+  {
+    "name": "Kota Denpasar",
+    "province": "Bali",
+    "key": "kota denpasar"
+  },
+  {
+    "name": "Kota Depok",
+    "province": "Jawa Barat",
+    "key": "kota depok"
+  },
+  {
+    "name": "Kota Dumai",
+    "province": "Riau",
+    "key": "kota dumai"
+  },
+  {
+    "name": "Kota Gorontalo",
+    "province": "Gorontalo",
+    "key": "kota gorontalo"
+  },
+  {
+    "name": "Kota Gunungsitoli",
+    "province": "Sumatera Utara",
+    "key": "kota gunungsitoli"
+  },
+  {
+    "name": "Kota Jambi",
+    "province": "Jambi",
+    "key": "kota jambi"
+  },
+  {
+    "name": "Kota Jayapura",
+    "province": "Papua",
+    "key": "kota jayapura"
+  },
+  {
+    "name": "Kota Kediri",
+    "province": "Jawa Timur",
+    "key": "kota kediri"
+  },
+  {
+    "name": "Kota Kendari",
+    "province": "Sulawesi Tenggara",
+    "key": "kota kendari"
+  },
+  {
+    "name": "Kota Kotamobagu",
+    "province": "Sulawesi Utara",
+    "key": "kota kotamobagu"
+  },
+  {
+    "name": "Kota Kupang",
+    "province": "Nusa Tenggara Timur",
+    "key": "kota kupang"
+  },
+  {
+    "name": "Kota Langsa",
+    "province": "Aceh",
+    "key": "kota langsa"
+  },
+  {
+    "name": "Kota Lhokseumawe",
+    "province": "Aceh",
+    "key": "kota lhokseumawe"
+  },
+  {
+    "name": "Kota Lubuk Linggau",
+    "province": "Sumatera Selatan",
+    "key": "kota lubuk linggau"
+  },
+  {
+    "name": "Kota Madiun",
+    "province": "Jawa Timur",
+    "key": "kota madiun"
+  },
+  {
+    "name": "Kota Magelang",
+    "province": "Jawa Tengah",
+    "key": "kota magelang"
+  },
+  {
+    "name": "Kota Makassar",
+    "province": "Sulawesi Selatan",
+    "key": "kota makassar"
+  },
+  {
+    "name": "Kota Malang",
+    "province": "Jawa Timur",
+    "key": "kota malang"
+  },
+  {
+    "name": "Kota Manado",
+    "province": "Sulawesi Utara",
+    "key": "kota manado"
+  },
+  {
+    "name": "Kota Mataram",
+    "province": "Nusa Tenggara Barat",
+    "key": "kota mataram"
+  },
+  {
+    "name": "Kota Medan",
+    "province": "Sumatera Utara",
+    "key": "kota medan"
+  },
+  {
+    "name": "Kota Metro",
+    "province": "Lampung",
+    "key": "kota metro"
+  },
+  {
+    "name": "Kota Mojokerto",
+    "province": "Jawa Timur",
+    "key": "kota mojokerto"
+  },
+  {
+    "name": "Kota Padang",
+    "province": "Sumatera Barat",
+    "key": "kota padang"
+  },
+  {
+    "name": "Kota Padang Panjang",
+    "province": "Sumatera Barat",
+    "key": "kota padang panjang"
+  },
+  {
+    "name": "Kota Padangsidimpuan",
+    "province": "Sumatera Utara",
+    "key": "kota padangsidimpuan"
+  },
+  {
+    "name": "Kota Pagar Alam",
+    "province": "Sumatera Selatan",
+    "key": "kota pagar alam"
+  },
+  {
+    "name": "Kota Palangkaraya",
+    "province": "Kalimantan Tengah",
+    "key": "kota palangkaraya"
+  },
+  {
+    "name": "Kota Palembang",
+    "province": "Sumatera Selatan",
+    "key": "kota palembang"
+  },
+  {
+    "name": "Kota Palopo",
+    "province": "Sulawesi Selatan",
+    "key": "kota palopo"
+  },
+  {
+    "name": "Kota Palu",
+    "province": "Sulawesi Tengah",
+    "key": "kota palu"
+  },
+  {
+    "name": "Kota Pangkal Pinang",
+    "province": "Kepulauan Bangka Belitung",
+    "key": "kota pangkal pinang"
+  },
+  {
+    "name": "Kota Parepare",
+    "province": "Sulawesi Selatan",
+    "key": "kota parepare"
+  },
+  {
+    "name": "Kota Pariaman",
+    "province": "Sumatera Barat",
+    "key": "kota pariaman"
+  },
+  {
+    "name": "Kota Pasuruan",
+    "province": "Jawa Timur",
+    "key": "kota pasuruan"
+  },
+  {
+    "name": "Kota Payakumbuh",
+    "province": "Sumatera Barat",
+    "key": "kota payakumbuh"
+  },
+  {
+    "name": "Kota Pekalongan",
+    "province": "Jawa Tengah",
+    "key": "kota pekalongan"
+  },
+  {
+    "name": "Kota Pekanbaru",
+    "province": "Riau",
+    "key": "kota pekanbaru"
+  },
+  {
+    "name": "Kota Pematangsiantar",
+    "province": "Sumatera Utara",
+    "key": "kota pematangsiantar"
+  },
+  {
+    "name": "Kota Pontianak",
+    "province": "Kalimantan Barat",
+    "key": "kota pontianak"
+  },
+  {
+    "name": "Kota Prabumulih",
+    "province": "Sumatera Selatan",
+    "key": "kota prabumulih"
+  },
+  {
+    "name": "Kota Probolinggo",
+    "province": "Jawa Timur",
+    "key": "kota probolinggo"
+  },
+  {
+    "name": "Kota Sabang",
+    "province": "Aceh",
+    "key": "kota sabang"
+  },
+  {
+    "name": "Kota Salatiga",
+    "province": "Jawa Tengah",
+    "key": "kota salatiga"
+  },
+  {
+    "name": "Kota Samarinda",
+    "province": "Kalimantan Timur",
+    "key": "kota samarinda"
+  },
+  {
+    "name": "Kota Sawahlunto",
+    "province": "Sumatera Barat",
+    "key": "kota sawahlunto"
+  },
+  {
+    "name": "Kota Semarang",
+    "province": "Jawa Tengah",
+    "key": "kota semarang"
+  },
+  {
+    "name": "Kota Serang",
+    "province": "Banten",
+    "key": "kota serang"
+  },
+  {
+    "name": "Kota Sibolga",
+    "province": "Sumatera Utara",
+    "key": "kota sibolga"
+  },
+  {
+    "name": "Kota Singkawang",
+    "province": "Kalimantan Barat",
+    "key": "kota singkawang"
+  },
+  {
+    "name": "Kota Solok",
+    "province": "Sumatera Barat",
+    "key": "kota solok"
+  },
+  {
+    "name": "Kota Sorong",
+    "province": "Papua Barat Daya",
+    "key": "kota sorong"
+  },
+  {
+    "name": "Kota Subulussalam",
+    "province": "Aceh",
+    "key": "kota subulussalam"
+  },
+  {
+    "name": "Kota Sukabumi",
+    "province": "Jawa Barat",
+    "key": "kota sukabumi"
+  },
+  {
+    "name": "Kota Sungai Penuh",
+    "province": "Jambi",
+    "key": "kota sungai penuh"
+  },
+  {
+    "name": "Kota Surabaya",
+    "province": "Jawa Timur",
+    "key": "kota surabaya"
+  },
+  {
+    "name": "Kota Surakarta",
+    "province": "Jawa Tengah",
+    "key": "kota surakarta"
+  },
+  {
+    "name": "Kota Tangerang",
+    "province": "Banten",
+    "key": "kota tangerang"
+  },
+  {
+    "name": "Kota Tangerang Selatan",
+    "province": "Banten",
+    "key": "kota tangerang selatan"
+  },
+  {
+    "name": "Kota Tanjung Pinang",
+    "province": "Kepulauan Riau",
+    "key": "kota tanjung pinang"
+  },
+  {
+    "name": "Kota Tanjungbalai",
+    "province": "Sumatera Utara",
+    "key": "kota tanjungbalai"
+  },
+  {
+    "name": "Kota Tarakan",
+    "province": "Kalimantan Utara",
+    "key": "kota tarakan"
+  },
+  {
+    "name": "Kota Tasikmalaya",
+    "province": "Jawa Barat",
+    "key": "kota tasikmalaya"
+  },
+  {
+    "name": "Kota Tebing Tinggi",
+    "province": "Sumatera Utara",
+    "key": "kota tebing tinggi"
+  },
+  {
+    "name": "Kota Tegal",
+    "province": "Jawa Tengah",
+    "key": "kota tegal"
+  },
+  {
+    "name": "Kota Ternate",
+    "province": "Maluku Utara",
+    "key": "kota ternate"
+  },
+  {
+    "name": "Kota Tidore Kepulauan",
+    "province": "Maluku Utara",
+    "key": "kota tidore kepulauan"
+  },
+  {
+    "name": "Kota Tomohon",
+    "province": "Sulawesi Utara",
+    "key": "kota tomohon"
+  },
+  {
+    "name": "Kota Tual",
+    "province": "Maluku",
+    "key": "kota tual"
+  },
+  {
+    "name": "Kota Yogyakarta",
+    "province": "Daerah Istimewa Yogyakarta",
+    "key": "kota yogyakarta"
+  }
+]

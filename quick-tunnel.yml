@@ -1,0 +1,2 @@
+# Isolated config so Quick Tunnel ignores %USERPROFILE%\.cloudflared\config.yml
+protocol: http2

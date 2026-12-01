@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profil Instansi — CASNHub 2026 Lokal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23155E4B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23F6F3EC'%3ECN%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-row">
+        <a href="/" class="brand">
+          <div class="brand-mark">CN</div>
+          <div>
+            <div class="brand-title">CASNHub 2026</div>
+            <div class="brand-sub">Arsip &amp; Audit Penempatan CASN Nasional</div>
+          </div>
+        </a>
+        <nav class="nav-tabs" aria-label="Navigasi Utama">
+          <a href="/" class="nav-tab">Formasi</a>
+          <a href="/instansi" class="nav-tab active">Audit 24 Instansi</a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="btn btn-sm" type="button" title="Ubah tema terang atau gelap"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-explainer">
+    <div class="container menu-explainer-inner">
+      <span class="menu-explainer-item"><strong>Profil Instansi:</strong> Rincian kuota live vs target resmi, mekanisme penempatan internal, daftar jabatan terbanyak, serta sebaran wilayah.</span>
+      <span class="menu-explainer-item"><strong>Tautan Cepat:</strong> Klik nama jabatan pada tabel untuk langsung memfilter daftar formasi milik instansi ini.</span>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <div class="detail-topbar">
+      <a class="btn" href="/instansi">← Kembali ke Audit 24 Instansi</a>
+      <a id="filterFormasiBtn" class="btn btn-primary hidden" href="/">Lihat Semua Formasi Instansi Ini →</a>
+    </div>
+
+    <div id="detailContainer">
+      <div class="card detail-section">Memuat profil instansi...</div>
+    </div>
+  </main>
+
+  <script src="/shared.js"></script>
+  <script src="/instansi-detail.js"></script>
+</body>
+</html>

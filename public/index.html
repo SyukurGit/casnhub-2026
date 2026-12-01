@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CASNHub 2026 — Katalog Formasi, Kuota &amp; Penempatan</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23155E4B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='white'%3ECN%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-row">
+        <a href="/" class="brand">
+          <div class="brand-mark">CN</div>
+          <div>
+            <h1 class="brand-title">CASNHub 2026</h1>
+            <div class="brand-sub">Katalog &amp; Audit Penempatan CASN Nasional</div>
+          </div>
+        </a>
+        <nav class="nav-tabs" aria-label="Navigasi Utama">
+          <a href="/" class="nav-tab active" title="Cari bidang jabatan, filter lokasi kerja &amp; bandingkan kuota">Formasi</a>
+          <a href="/instansi" class="nav-tab" title="Rekonsiliasi target 154.052 kursi &amp; pantau 5 instansi yang belum tayang">Audit 24 Instansi</a>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <span id="modeBadge" class="mode-badge" title="Status ketersediaan snapshot data BKN lokal"><span class="status-dot"></span><span>Memuat...</span></span>
+        <span id="syncMeta" class="sync-meta"></span>
+        <button id="themeToggleBtn" class="btn btn-sm" type="button" title="Ubah tema terang atau gelap"></button>
+        <div class="sync-controls">
+          <button id="pingApiBtn" class="btn btn-sm" type="button" title="Cek apakah API BKN langsung atau Chrome Relay sedang terhubung">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Cek Koneksi</span>
+          </button>
+          <button id="syncCacheBtn" class="btn btn-primary btn-sm" type="button" title="Tarik data super cepat (~1 detik) dari cache SSCASN di browser Chrome">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Sync Cepat</span>
+          </button>
+          <button id="syncLiveBtn" class="btn btn-sm" type="button" title="Tarik ulang snapshot live terbaru langsung dari server BKN (Direct / Chrome)">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Sync Live</span>
+          </button>
+          <a id="exportCsvBtn" class="btn btn-sm" href="/api/formasi/export.csv" title="Unduh seluruh daftar formasi yang cocok dengan filter saat ini ke Excel (CSV)">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>CSV</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-explainer">
+    <div class="container menu-explainer-inner">
+      <div class="menu-explainer-item"><strong>Formasi:</strong> Filter bidang jabatan, prodi &amp; sistem penempatan otomatis</div>
+      <div class="menu-explainer-item"><strong>Audit 24 Instansi:</strong> Cocokkan kuota live vs target 154.052 &amp; instansi belum tayang</div>
+      <div class="menu-explainer-item"><strong>Sync &amp; CSV:</strong> Tarik ulang snapshot BKN tanpa ganda atau ekspor hasil ke Excel</div>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <div id="statusToast" class="toast hidden" role="status" aria-live="polite">
+      <span id="statusToastText"></span>
+      <button id="statusToastClose" class="btn btn-ghost btn-sm" type="button">Tutup</button>
+    </div>
+
+    <section class="card telemetry-panel" aria-label="Ringkasan Data dan Rekonsiliasi">
+      <div class="telemetry-grid">
+        <div class="telemetry-cell">
+          <div class="stat-label">Kuota Tersedia</div>
+          <div id="statKuota" class="stat-value">-</div>
+          <div id="statKuotaSub" class="stat-sub">Total formasi aktif</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="stat-label">Formasi Unik</div>
+          <div id="statRows" class="stat-value">-</div>
+          <div id="statRowsSub" class="stat-sub">Tanpa duplikasi prodi</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="stat-label">Instansi Live</div>
+          <div id="statInstansi" class="stat-value">-</div>
+          <div id="statInstansiSub" class="stat-sub">Target 24 Instansi Pusat</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="stat-label">Gaji Maksimum</div>
+          <div id="statMaxGaji" class="stat-value">-</div>
+          <div id="statProdiSub" class="stat-sub">Dari seluruh prodi aktif</div>
+        </div>
+      </div>
+      <div class="audit-strip-inline">
+        <div class="audit-head">
+          <div class="audit-title" id="auditTitle">Rekonsiliasi Kuota Nasional CPNS 2026</div>
+          <div class="audit-meta" id="auditMeta">Memuat audit...</div>
+        </div>
+        <div class="progress-track">
+          <div id="auditProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="auditPending" class="audit-pending hidden"></div>
+      </div>
+    </section>
+
+    <section class="card filter-card" aria-label="Filter Cepat dan Otomatis">
+      <div class="quick-jenjang-bar">
+        <div class="filter-section-head">
+          <span class="filter-heading">Pendidikan Cepat (SMA / S-1)</span>
+          <span class="field-hint">Pilih cepat 2 jenjang utama (klik lagi untuk lepas; D-III, S-2 &amp; Profesi ada di dropdown bawah).</span>
+        </div>
+        <div class="pill-group" id="quickJenjangGroup" role="group" aria-label="Filter Cepat Pendidikan SMA atau S-1">
+          <button class="pill-btn" type="button" data-quick-jenjang="SLTA/SMK" aria-pressed="false">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+            <span>SMA / SLTA</span>
+            <span class="pill-count" data-quick-jenjang-count="SLTA/SMK">-</span>
+          </button>
+          <button class="pill-btn" type="button" data-quick-jenjang="S-1" aria-pressed="false">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+            <span>Strata 1 (S-1)</span>
+            <span class="pill-count" data-quick-jenjang-count="S-1">-</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="placement-bar">
+        <div class="filter-section-head" style="margin-bottom:8px;">
+          <span class="filter-heading">Sistem Penempatan</span>
+          <span class="field-hint">Menentukan apakah lokasi kantor dipilih sendiri saat daftar atau diatur Pusat setelah lulus.</span>
+        </div>
+        <div class="pill-group" id="placementGroup" role="group" aria-label="Filter Sistem Penempatan">
+          <button class="pill-btn active" type="button" data-placement="">
+            <span>Semua</span>
+            <span class="pill-count" data-pill-count="ALL">-</span>
+          </button>
+          <button class="pill-btn" type="button" data-placement="UNIT_LOCKED">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Kunci Kantor/UPT</span>
+            <span class="pill-count" data-pill-count="UNIT_LOCKED">-</span>
+          </button>
+          <button class="pill-btn" type="button" data-placement="REGIONAL_LOCKED">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+            <span>Provinsi/Regional</span>
+            <span class="pill-count" data-pill-count="REGIONAL_LOCKED">-</span>
+          </button>
+          <button class="pill-btn" type="button" data-placement="CLUSTER_CODE">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+            <span>Kode Kluster</span>
+            <span class="pill-count" data-pill-count="CLUSTER_CODE">-</span>
+          </button>
+          <button class="pill-btn" type="button" data-placement="NATIONAL_POOL">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>Pool Nasional</span>
+            <span class="pill-count" data-pill-count="NATIONAL_POOL">-</span>
+          </button>
+          <button class="pill-btn" type="button" data-placement="HQ_ONLY">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/></svg>
+            <span>Kantor Pusat</span>
+            <span class="pill-count" data-pill-count="HQ_ONLY">-</span>
+          </button>
+          <button class="pill-btn" type="button" data-placement="GLOBAL_ROTATION">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <span>Rotasi LN</span>
+            <span class="pill-count" data-pill-count="GLOBAL_ROTATION">-</span>
+          </button>
+        </div>
+        <div id="placementExplain" class="placement-explain">
+          <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span id="placementExplainText"><strong>Semua Model:</strong> Menampilkan seluruh pola penempatan. Arahkan kursor atau pilih salah satu model di atas untuk melihat aturannya.</span>
+        </div>
+      </div>
+
+      <div class="filter-controls-casn">
+        <div class="field-group">
+          <label class="field-label" for="instansiSelect">Instansi Pusat</label>
+          <select id="instansiSelect" class="select-input">
+            <option value="">Semua Instansi</option>
+          </select>
+          <div class="field-micro-hint">24 K/L Pusat (tahun 2026 tidak ada Pemda)</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="jenjangSelect">Jenjang Pendidikan</label>
+          <select id="jenjangSelect" class="select-input">
+            <option value="">Semua Jenjang</option>
+          </select>
+          <div class="field-micro-hint">Saring sesuai tingkat ijazah terakhir</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="prodiInput">Program Studi / Jurusan</label>
+          <div class="combobox-wrap" id="prodiCombobox">
+            <input
+              id="prodiInput"
+              class="combobox-input"
+              type="text"
+              placeholder="Ketik jurusan (otomatis terfilter)..."
+              autocomplete="off"
+            />
+            <button id="prodiClearBtn" class="clear-input-btn hidden" type="button" title="Reset jurusan">×</button>
+            <div id="prodiDropdown" class="combobox-dropdown hidden" role="listbox"></div>
+          </div>
+          <div class="field-micro-hint">Auto-filter saat mengetik atau pilih dari 2.607 prodi</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="provinsiSelect">Provinsi / Wilayah</label>
+          <select id="provinsiSelect" class="select-input">
+            <option value="">Semua Wilayah</option>
+          </select>
+          <div id="provinsiHint" class="field-micro-hint">Provinsi, regional pulau, atau pool nasional</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="jenisFormasiSelect">Jalur / Jenis Formasi</label>
+          <select id="jenisFormasiSelect" class="select-input">
+            <option value="">Semua Jalur</option>
+          </select>
+          <div class="field-micro-hint">Umum, Lulusan Terbaik, Disabilitas, atau Papua</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="syaratFilterSelect">Syarat Khusus &amp; STR</label>
+          <select id="syaratFilterSelect" class="select-input">
+            <option value="">Semua Formasi</option>
+            <option value="no_str">Tanpa Wajib STR</option>
+            <option value="str">Wajib STR (Tenaga Kesehatan)</option>
+            <option value="disabilitas">Ramah / Formasi Disabilitas</option>
+          </select>
+          <div class="field-micro-hint">Pisahkan jabatan wajib STR dari jabatan umum</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="eventSelect">Event Seleksi</label>
+          <select id="eventSelect" class="select-input">
+            <option value="Seleksi CASN Nasional 2026">Seleksi CASN Nasional 2026</option>
+            <option value="ALL">Semua Event (termasuk Sekolah Rakyat)</option>
+          </select>
+          <div class="field-micro-hint">Default fokus pada CPNS Nasional 2026</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sortSelect">Urutkan Hasil</label>
+          <div style="display:flex; gap:8px;">
+            <select id="sortSelect" class="select-input" style="flex:1;">
+              <option value="kuota_desc">Kuota Terbanyak</option>
+              <option value="gaji_desc">Gaji Tertinggi</option>
+              <option value="gaji_asc">Gaji Terendah</option>
+              <option value="prodi_asc">Prodi Paling Spesifik</option>
+              <option value="instansi_asc">Instansi A–Z</option>
+              <option value="relevance">Relevansi Bidang</option>
+            </select>
+            <button id="resetFilterBtn" class="btn" type="button" title="Bersihkan seluruh filter ke kondisi awal">Reset</button>
+          </div>
+          <div class="field-micro-hint">Semua pilihan langsung otomatis memfilter tabel</div>
+        </div>
+      </div>
+    </section>
+
+    <div id="activeChipsBar" class="active-chips-bar hidden" aria-label="Filter Aktif"></div>
+
+    <div id="conflictBanner" class="conflict-banner hidden" role="alert">
+      <div class="conflict-icon" aria-hidden="true">
+        <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+      </div>
+      <div class="conflict-body">
+        <h2 id="conflictTitle" class="conflict-title">Konflik Filter</h2>
+        <p id="conflictDesc" class="conflict-desc"></p>
+        <div id="conflictActions" class="conflict-actions"></div>
+      </div>
+    </div>
+
+    <section class="card">
+      <div class="results-header">
+        <div>
+          <h2 class="results-title">Daftar Formasi CASN 2026</h2>
+          <div id="resultsSummary" class="results-sub">Memuat formasi...</div>
+        </div>
+        <div class="nav-actions">
+          <button id="instansiPopupBtn" class="btn btn-sm instansi-popup-btn" type="button" title="Lihat daftar kementerian dan lembaga besar yang tersedia pada filter saat ini">
+            <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+            <span id="instansiPopupBtnLabel">Instansi Besar</span>
+            <span id="instansiPopupBtnCount" class="popup-count-badge">-</span>
+          </button>
+          <label class="results-sub" for="limitSelect">Baris/hal</label>
+          <select id="limitSelect" class="select-input" style="width:auto; min-height:34px;">
+            <option value="20">20</option>
+            <option value="40">40</option>
+            <option value="80">80</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-search-bar" aria-label="Pencarian Bidang atau Jabatan">
+        <div class="filter-section-head">
+          <label class="filter-heading" for="searchInput">Cari Bidang / Jabatan</label>
+          <span class="field-hint">Hanya mencari nama jabatan &amp; jurusan — tidak tercampur nama kantor atau instansi.</span>
+        </div>
+
+        <form id="searchForm" class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-input-icon" aria-hidden="true">
+              <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="text"
+              placeholder="Ketik bidang atau jabatan (mis. Statistisi, Hukum, Informatika, Dokter, Polhut, Auditor)..."
+              autocomplete="off"
+            />
+            <button id="searchClearBtn" class="clear-input-btn hidden" type="button" title="Hapus kata kunci">×</button>
+          </div>
+
+          <div class="scope-toggle" id="searchScopeGroup" role="group" aria-label="Cakupan Pencarian">
+            <button class="scope-btn active" type="button" data-scope="bidang" title="Hanya mencocokkan nama jabatan &amp; program studi">Bidang &amp; Jurusan</button>
+            <button class="scope-btn" type="button" data-scope="bidang_desc" title="Mencocokkan jabatan, jurusan, dan uraian tugas pekerjaan">+ Uraian Tugas</button>
+            <button class="scope-btn" type="button" data-scope="all" title="Cari bebas ke semua teks termasuk instansi, lokasi, &amp; syarat">Semua Teks</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table class="vacancy-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Jabatan &amp; Prodi</th>
+              <th>Instansi</th>
+              <th>Lokasi &amp; Penempatan</th>
+              <th>Kuota</th>
+              <th>Gaji (Rp)</th>
+              <th>Syarat Kritis</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="formasiBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <h3>Tidak ada formasi yang cocok</h3>
+        <p>Periksa panel penjelasan konflik di atas atau klik <strong>Reset</strong> untuk kembali melihat seluruh formasi.</p>
+      </div>
+
+      <div id="paginationBar" class="pagination-bar">
+        <div id="paginationInfo" class="results-sub"></div>
+        <div id="paginationControls" class="pagination-controls"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="instansiModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="instansiModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="instansiModalTitle" class="modal-title">Instansi Besar dalam Filter Ini</h2>
+          <div id="instansiModalSub" class="results-sub">Memuat daftar instansi...</div>
+        </div>
+        <button id="instansiModalCloseBtn" class="btn btn-sm btn-ghost" type="button" aria-label="Tutup popup">×</button>
+      </div>
+      <div class="modal-subbar">
+        <div class="scope-toggle" id="instansiModalTabs" role="group" aria-label="Kategori Instansi">
+          <button class="scope-btn active" type="button" data-modal-kat="">Semua</button>
+          <button class="scope-btn" type="button" data-modal-kat="kementerian">Kementerian</button>
+          <button class="scope-btn" type="button" data-modal-kat="lembaga">Lembaga</button>
+        </div>
+        <div id="instansiModalTotal" class="results-sub" style="font-family:var(--font-mono);"></div>
+      </div>
+      <div id="instansiModalList" class="modal-instansi-list"></div>
+      <div class="modal-footer">
+        <span class="modal-footer-note">Menampilkan kementerian/lembaga induk pada filter aktif. Klik baris untuk langsung menyaring tabel.</span>
+        <div class="modal-footer-actions">
+          <button id="instansiModalClearBtn" class="btn btn-sm hidden" type="button">Lepas Instansi</button>
+          <button id="instansiModalDoneBtn" class="btn btn-sm btn-primary" type="button">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/shared.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

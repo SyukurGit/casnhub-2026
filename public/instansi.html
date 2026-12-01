@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Audit 24 Instansi Pusat — CASNHub 2026 Lokal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23155E4B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23F6F3EC'%3ECN%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-row">
+        <a href="/" class="brand">
+          <div class="brand-mark">CN</div>
+          <div>
+            <h1 class="brand-title">CASNHub 2026</h1>
+            <div class="brand-sub">Arsip &amp; Audit Penempatan CASN Nasional</div>
+          </div>
+        </a>
+        <nav class="nav-tabs" aria-label="Navigasi Utama">
+          <a href="/" class="nav-tab">Formasi</a>
+          <a href="/instansi" class="nav-tab active">Audit 24 Instansi</a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="btn btn-sm" type="button" title="Ubah tema terang atau gelap"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-explainer">
+    <div class="container menu-explainer-inner">
+      <span class="menu-explainer-item"><strong>Audit 24 Instansi:</strong> Mencocokkan target kuota resmi pengumuman (154.052 kursi) dengan formasi yang sudah tayang di API SSCASN.</span>
+      <span class="menu-explainer-item"><strong>Model Penempatan:</strong> Klik kartu instansi untuk membedah pola kunci kantor, regional, kode kluster, hingga pool nasional.</span>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <section class="card telemetry-panel">
+      <div class="audit-strip-inline">
+        <div class="audit-head">
+          <div class="audit-title" id="auditTitle">Rekonsiliasi Kuota Nasional 2026</div>
+          <div class="audit-meta" id="auditMeta">Memuat...</div>
+        </div>
+        <div class="progress-track">
+          <div id="auditProgressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div id="auditPending" class="audit-pending hidden"></div>
+      </div>
+    </section>
+
+    <section class="card filter-card">
+      <div class="filter-controls-casn">
+        <div class="field-group">
+          <label class="field-label" for="searchInput">Cari Instansi / Klaster</label>
+          <input id="searchInput" class="combobox-input" type="text" placeholder="Contoh: Kemenhut, Keuangan, Hakim, Siber..." style="padding-right:12px;" />
+          <div class="field-micro-hint">Filter nama instansi, singkatan, atau klaster</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="statusFilter">Status Tayang API</label>
+          <select id="statusFilter" class="select-input">
+            <option value="">Semua (24 Instansi)</option>
+            <option value="live">Sudah Tayang di API BKN</option>
+            <option value="pending">Belum Tayang (Menunggu s.d. 9 Des)</option>
+          </select>
+          <div class="field-micro-hint">Bedakan API live vs menunggu tayang</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="kategoriFilter">Kategori</label>
+          <select id="kategoriFilter" class="select-input">
+            <option value="">Kementerian &amp; Lembaga</option>
+            <option value="kementerian">15 Kementerian</option>
+            <option value="lembaga">9 Lembaga</option>
+          </select>
+          <div class="field-micro-hint">Kelompok kementerian atau LPNK</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="scopeFilter">Model Penempatan Dominan</label>
+          <select id="scopeFilter" class="select-input">
+            <option value="">Semua Model</option>
+            <option value="UNIT_LOCKED">Kunci Kantor / UPT</option>
+            <option value="REGIONAL_LOCKED">Provinsi / Regional</option>
+            <option value="CLUSTER_CODE">Kode Kluster</option>
+            <option value="NATIONAL_POOL">Pool Nasional</option>
+            <option value="HQ_ONLY">Kantor Pusat</option>
+            <option value="GLOBAL_ROTATION">Pusat + Rotasi LN</option>
+            <option value="MIXED">Campuran UPT / Pool</option>
+          </select>
+          <div class="field-micro-hint">Pola pembagian tugas akhir instansi</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="results-header">
+        <div>
+          <h2 class="results-title">Daftar &amp; Audit Kuota 24 Instansi Pusat</h2>
+          <div id="resultsSummary" class="results-sub">Memuat instansi...</div>
+        </div>
+      </div>
+      <div id="instansiGrid" class="org-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <h3>Tidak ada instansi yang cocok</h3>
+        <p class="results-sub">Kombinasi pencarian atau status belum cocok dengan ke-24 instansi pusat.</p>
+        <button id="resetInstansiFilterBtn" class="btn btn-sm" type="button">Reset Filter Instansi</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/shared.js"></script>
+  <script src="/instansi.js"></script>
+</body>
+</html>

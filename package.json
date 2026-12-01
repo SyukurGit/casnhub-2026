@@ -1,0 +1,19 @@
+{
+  "name": "casnhub-2026-lokal",
+  "version": "1.0.0",
+  "description": "Scraper lokal ringan, auditor kuota 24 instansi, & penganalisis sistem penempatan CASN 2026 (Node.js v24 + SQLite FTS5)",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "start:public": "node --no-warnings server.js --read-only",
+    "tunnel": "cloudflared tunnel --config quick-tunnel.yml --url http://127.0.0.1:3002 --no-autoupdate",
+    "build:static": "node --no-warnings export-static.js",
+    "deploy:pages": "node --no-warnings deploy-pages.js",
+    "sync": "node --no-warnings sync.js",
+    "sync:cache": "node --no-warnings sync.js --mode relay-cache",
+    "sync:live": "node --no-warnings sync.js --mode relay-live",
+    "sync:direct": "node --no-warnings sync.js --mode direct",
+    "test:api": "node --no-warnings sync.js --test"
+  }
+}
