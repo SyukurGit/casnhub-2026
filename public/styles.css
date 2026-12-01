@@ -2244,8 +2244,8 @@ html[data-theme="dark"] .doc-link-pill.doc-link-cluster:hover {
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;
-    -webkit-mask-image: linear-gradient(to right, #000 90%, transparent);
-    mask-image: linear-gradient(to right, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, black 90%, transparent);
+    mask-image: linear-gradient(to right, black 90%, transparent);
   }
 
   .menu-explainer-inner::-webkit-scrollbar {

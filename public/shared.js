@@ -179,7 +179,7 @@ window.CASNShared = (() => {
     if (!primarySrc) {
       return `<div class="${fbCls}">${initials}</div>`;
     }
-    return `<img class="${imgCls}" src="${escapeHtml(primarySrc)}" alt="" loading="lazy" onerror="var fb=this.nextElementSibling;this.classList.add('hidden');if(fb)fb.classList.remove('hidden');" /><div class="${fbCls} hidden">${initials}</div>`;
+    return `<img class="${imgCls}" src="${escapeHtml(primarySrc)}" alt="" loading="eager" decoding="async" onerror="var fb=this.nextElementSibling;this.classList.add('hidden');if(fb)fb.classList.remove('hidden');" /><div class="${fbCls} hidden">${initials}</div>`;
   }
 
   /** Resolve official web portal / PDF announcement metadata for any row or instansi object. */

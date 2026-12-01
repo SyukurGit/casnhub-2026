@@ -4,7 +4,10 @@ description: Nordic Slate & Azure archival intelligence system for Indonesian CA
 colors:
   primary-cobalt: "#2563EB"
   primary-cobalt-hover: "#1D4ED8"
+  accent-sky: "#0EA5E9"
+  accent-ocean: "#0369A1"
   shell-obsidian: "#0F172A"
+  shell-slate-mid: "#17253B"
   shell-slate: "#1C2F4C"
   porcelain-canvas: "#F4F6FA"
   pure-paper: "#FFFFFF"
@@ -15,6 +18,7 @@ colors:
   ink-secondary: "#475569"
   quota-emerald: "#047857"
   cluster-amber: "#B45309"
+  cluster-amber-hover: "#92400E"
   str-crimson: "#BE123C"
   dark-canvas: "#0B1120"
   dark-card: "#111827"
@@ -26,24 +30,69 @@ typography:
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.025em"
+  display-detail:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "22px"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  metric:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.25
   headline:
     fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
     fontSize: "19px"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.015em"
-  title:
+  headline-sm:
     fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
-    fontSize: "14px"
+    fontSize: "18px"
     fontWeight: 700
-    lineHeight: 1.35
-    letterSpacing: "-0.01em"
+    lineHeight: 1.25
+  brand-title:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "17.5px"
+    fontWeight: 700
+    lineHeight: 1.2
+  section-title:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "17px"
+    fontWeight: 700
+    lineHeight: 1.25
+  stat-mobile:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "16.5px"
+    fontWeight: 700
+    lineHeight: 1.25
+  input-mobile:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.4
+  card-title-lg:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "15.5px"
+    fontWeight: 700
+    lineHeight: 1.3
+  subtitle:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    lineHeight: 1.4
   body:
     fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "0em"
+  control:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    lineHeight: 1.4
   label:
     fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Consolas, monospace"
     fontSize: "12px"
@@ -51,9 +100,15 @@ typography:
     lineHeight: 1.35
     letterSpacing: "0.02em"
 rounded:
+  chip: "6px"
+  tab: "7px"
   sm: "8px"
+  ctrl: "9px"
   md: "10px"
+  nav: "11px"
+  card-mobile: "13px"
   lg: "14px"
+  modal: "16px"
   pill: "999px"
 spacing:
   xs: "6px"
