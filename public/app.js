@@ -214,7 +214,7 @@
       els.provinsiHint.textContent = 'Kemenlu bersifat Nasional + Perwakilan LN (bukan provinsi daerah).';
       els.provinsiHint.className = 'field-micro-hint warn';
     } else {
-      els.provinsiHint.textContent = 'Aceh dipin #1 di atas; lalu regional pulau & pool nasional';
+      els.provinsiHint.textContent = 'Aceh paling atas; diikuti regional pulau & pool nasional';
       els.provinsiHint.className = 'field-micro-hint';
     }
   }
@@ -236,11 +236,6 @@
     if (els.quickJenjangGroup) {
       for (const btn of els.quickJenjangGroup.querySelectorAll('.pill-btn[data-quick-jenjang]')) {
         const isActive = (btn.dataset.quickJenjang || '') === state.jenjang;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      }
-      for (const btn of els.quickJenjangGroup.querySelectorAll('.pill-btn[data-quick-provinsi]')) {
-        const isActive = (btn.dataset.quickProvinsi || '') === state.provinsi;
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       }
@@ -427,7 +422,7 @@
       renderInstansiModal();
     }
 
-    // 4. Wilayah / Provinsi select with optgroups (Aceh pinned #1 in Provinsi)
+    // 4. Wilayah / Provinsi select with optgroups (Aceh placed first in Provinsi)
     const provFacetMap = new Map((facets.provinces || []).map((p) => [p.name, p.kuota]));
     const provBase = baseCatalog.provinces.length ? baseCatalog.provinces : (facets.provinces || []);
     const groups = { provinsi: [], regional: [], nasional: [] };
@@ -442,16 +437,6 @@
       groups.provinsi.unshift({ name: state.provinsi, kuota: 0 });
     }
 
-    if (els.quickJenjangGroup) {
-      for (const btn of els.quickJenjangGroup.querySelectorAll('.pill-btn[data-quick-provinsi]')) {
-        const pvName = btn.dataset.quickProvinsi || '';
-        const k = Number(provFacetMap.get(pvName) || 0);
-        const span = btn.querySelector(`[data-quick-provinsi-count="${pvName}"]`);
-        if (span) span.textContent = S.formatNum(k);
-        btn.classList.toggle('is-zero', k === 0);
-      }
-    }
-
     const renderOptGroup = (label, list, pinAcehFirst = false) => {
       if (!list.length) return '';
       const opts = list
@@ -463,17 +448,14 @@
           }
           return b.kuota - a.kuota || a.name.localeCompare(b.name, 'id');
         })
-        .map((p) => {
-          const disp = p.name === 'Aceh' ? `★ Aceh (#1)` : p.name;
-          return `<option value="${S.escapeHtml(p.name)}">${S.escapeHtml(disp)} (${S.formatNum(p.kuota)})</option>`;
-        })
+        .map((p) => `<option value="${S.escapeHtml(p.name)}">${S.escapeHtml(p.name)} (${S.formatNum(p.kuota)})</option>`)
         .join('');
       return `<optgroup label="${S.escapeHtml(label)}">${opts}</optgroup>`;
     };
 
     els.provinsiSelect.innerHTML =
-      '<option value="">Semua Wilayah (Aceh #1 di daftar)</option>' +
-      renderOptGroup('Provinsi (Aceh #1 · 38 Wilayah)', groups.provinsi, true) +
+      '<option value="">Semua Wilayah</option>' +
+      renderOptGroup('Provinsi (38 Wilayah)', groups.provinsi, true) +
       renderOptGroup('Regional Pulau / Balai', groups.regional) +
       renderOptGroup('Pool Nasional / Kluster / LN', groups.nasional);
     els.provinsiSelect.value = state.provinsi;
@@ -1061,23 +1043,13 @@
 
     if (els.quickJenjangGroup) {
       els.quickJenjangGroup.addEventListener('click', (e) => {
-        const jBtn = e.target.closest('.pill-btn[data-quick-jenjang]');
-        if (jBtn) {
-          const target = jBtn.dataset.quickJenjang || '';
-          state.jenjang = state.jenjang === target ? '' : target;
-          state.page = 1;
-          syncControlsFromState();
-          fetchFormasi();
-          return;
-        }
-        const pBtn = e.target.closest('.pill-btn[data-quick-provinsi]');
-        if (pBtn) {
-          const target = pBtn.dataset.quickProvinsi || '';
-          state.provinsi = state.provinsi === target ? '' : target;
-          state.page = 1;
-          syncControlsFromState();
-          fetchFormasi();
-        }
+        const btn = e.target.closest('.pill-btn[data-quick-jenjang]');
+        if (!btn) return;
+        const target = btn.dataset.quickJenjang || '';
+        state.jenjang = state.jenjang === target ? '' : target;
+        state.page = 1;
+        syncControlsFromState();
+        fetchFormasi();
       });
     }
 

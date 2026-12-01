@@ -24,7 +24,7 @@ Berbeda dari pencarian standar SSCASN atau agregator lowongan biasa:
 ## Operating Context
 
 - Digunakan intensif untuk membandingkan puluhan hingga ratusan formasi lintas instansi di desktop (penyaringan cepat, ekspor CSV) dan pemindaian satu tangan di mobile (pencarian prodi/jabatan, ringkasan gaji, syarat wajib seperti STR/TOEFL/BMI, serta akses cepat dokumen resmi).
-- Filter Provinsi/Wilayah menempatkan `Aceh` sebagai opsi #1 paling atas di daftar wilayah beserta tombol cepat 1-klik `Aceh`, namun saat halaman pertama kali dibuka tetap menampilkan `Semua Wilayah` agar formasi Pool Nasional (mis. BPK, BPKP, Kemenkeu, MA, Kejagung) dan Kode Kluster Kemenimipas tidak ikut tersembunyi secara tidak sengaja.
+- Filter Provinsi/Wilayah menempatkan `Aceh` di urutan paling atas daftar wilayah, namun saat halaman pertama kali dibuka tetap menampilkan `Semua Wilayah` agar formasi Pool Nasional (mis. BPK, BPKP, Kemenkeu, MA, Kejagung) dan Kode Kluster Kemenimipas tidak ikut tersembunyi secara tidak sengaja. Default tampilan menggunakan mode Gelap (`dark`) yang nyaman di mata dengan opsi beralih ke mode Terang (`light`).
 - Tautan Web & Pengumuman PDF resmi (seperti `seleksicasn.kemenimipas.go.id` Pengumuman No. `SDM/SA.02.01/19/2026`, `casn.kemenkum.go.id` No. `SEK.2-KP.02.01-326`, dan portal resmi seluruh 24 K/L Pusat) muncul langsung di baris/kartu Kode Kluster pada daftar utama, banner informasi filter Kode Kluster, halaman Detail Formasi, dan Audit 24 Instansi.
 - Konteks regulasi yang melekat pada keputusan pelamar meliputi larangan pindah instansi 5 tahun (PermenPANRB No. 18/2026 Pasal 55), mekanisme optimalisasi formasi kosong (Pasal 40), dan aturan STR tenaga kesehatan.
 

@@ -232,11 +232,11 @@ window.CASNShared = (() => {
   }
 
   function initTheme(btn) {
-    const saved = localStorage.getItem('casn_theme') || 'light';
+    const saved = localStorage.getItem('casn_theme') || 'dark';
     applyTheme(btn, saved);
     if (btn) {
       btn.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme') || 'light';
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
         applyTheme(btn, cur === 'dark' ? 'light' : 'dark');
       });
     }

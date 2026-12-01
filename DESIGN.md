@@ -20,9 +20,20 @@ colors:
   cluster-amber: "#B45309"
   cluster-amber-hover: "#92400E"
   str-crimson: "#BE123C"
-  dark-canvas: "#0B1120"
-  dark-card: "#111827"
-  dark-border: "#233044"
+  dark-canvas: "#0A0F1C"
+  dark-card: "#121A2A"
+  dark-surface-tint: "#172135"
+  dark-surface-2: "#1C263B"
+  dark-border: "#26334B"
+  dark-border-strong: "#384966"
+  dark-ink-muted: "#B0C0D6"
+  dark-chip-text: "#CBD5E1"
+  dark-primary: "#60A5FA"
+  dark-primary-hover: "#93C5FD"
+  dark-success: "#4ADE80"
+  dark-warning: "#FCD34D"
+  dark-danger: "#FDA4AF"
+  dark-placeholder: "#9FB0C8"
 typography:
   display:
     fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
@@ -225,7 +236,8 @@ Cards use rounded corners (`14px`, `13px` on mobile vacancy cards); buttons and 
 
 ### Do:
 - **Do** self-host `Plus Jakarta Sans` and `JetBrains Mono` `.woff2` files under `public/fonts/` and all 24 agency logos under `public/logos/` with automatic monogram fallback.
-- **Do** pin `Aceh` at position #1 in regional options alongside the 1-click `Aceh (#1)` quick filter pill while keeping `Semua Wilayah` active by default on initial load.
+- **Do** default to Dark Mode (`data-theme="dark"`) with high-contrast slate typography (`#F8FAFC` / `#B0C0D6` / `#CBD5E1`) and `color-scheme: dark`, while keeping Light Mode toggleable.
+- **Do** keep `Aceh` sorted first inside the province dropdown options while keeping `Semua Wilayah` active by default on initial load.
 - **Do** surface clickable Web/PDF announcement links on every `CLUSTER_CODE` vacancy card, placement explainer, detail header, and agency audit card.
 
 ### Don't:
