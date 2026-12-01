@@ -1977,7 +1977,7 @@ html[data-theme="dark"] .instansi-popup-btn.has-filter .popup-count-badge {
   }
 
   .brand-sub {
-    font-size: 11.5px;
+    font-size: 12px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2085,16 +2085,8 @@ html[data-theme="dark"] .instansi-popup-btn.has-filter .popup-count-badge {
     border-bottom: none;
   }
 
-  .stat-label {
-    font-size: 11px;
-  }
-
   .stat-value {
     font-size: 18px;
-  }
-
-  .stat-sub, .metric-sub {
-    font-size: 11.5px;
   }
 
   .audit-strip-inline {
@@ -2456,7 +2448,7 @@ html[data-theme="dark"] .instansi-popup-btn.has-filter .popup-count-badge {
 
   .mobile-gaji-label {
     display: block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -2736,6 +2728,6 @@ html[data-theme="dark"] .instansi-popup-btn.has-filter .popup-count-badge {
   }
 
   .scope-btn {
-    font-size: 11.5px;
+    padding: 6px 2px;
   }
 }
