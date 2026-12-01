@@ -74,6 +74,10 @@ window.CASNStaticApi = (() => {
         instansi_slug: instansiSlug,
         instansi_singkatan: meta?.singkatan || '',
         instansi_logo: meta?.logo_url || '',
+        instansi_portal_url: meta?.portal_url || '',
+        instansi_pengumuman_url: meta?.pengumuman_url || meta?.portal_url || '',
+        instansi_pengumuman_no: meta?.pengumuman_no || '',
+        instansi_pdf_label: meta?.pdf_label || '',
         jenis_pengadaan: raw.jenisPengadaan[t[7]] || '',
         jenis_formasi: jenisFormasi,
         jabatan_kode: t[9],
@@ -235,6 +239,10 @@ window.CASNStaticApi = (() => {
       instansi_slug: r.instansi_slug,
       instansi_singkatan: r.instansi_singkatan,
       instansi_logo: r.instansi_logo,
+      instansi_portal_url: r.instansi_portal_url,
+      instansi_pengumuman_url: r.instansi_pengumuman_url,
+      instansi_pengumuman_no: r.instansi_pengumuman_no,
+      instansi_pdf_label: r.instansi_pdf_label,
       jenis_pengadaan: r.jenis_pengadaan,
       jenis_formasi: r.jenis_formasi,
       jabatan_kode: r.jabatan_kode,
@@ -291,7 +299,9 @@ window.CASNStaticApi = (() => {
       cur.rows += 1;
       cur.kuota += r.jumlah;
     }
-    const provinces = [...provMap.values()].sort((a, b) => b.kuota - a.kuota || a.name.localeCompare(b.name));
+    const provinces = [...provMap.values()].sort(
+      (a, b) => (b.name === 'Aceh') - (a.name === 'Aceh') || b.kuota - a.kuota || a.name.localeCompare(b.name, 'id')
+    );
 
     const insMap = new Map();
     for (const r of filterRows(snap, { ...filters, instansi: '' }).matched) {
@@ -920,7 +930,9 @@ window.CASNStaticApi = (() => {
       success: true,
       events,
       instansi: [...insMap.values()].sort((a, b) => b.kuota - a.kuota),
-      provinces: [...provMap.values()].sort((a, b) => b.kuota - a.kuota || a.name.localeCompare(b.name)),
+      provinces: [...provMap.values()].sort(
+        (a, b) => (b.name === 'Aceh') - (a.name === 'Aceh') || b.kuota - a.kuota || a.name.localeCompare(b.name, 'id')
+      ),
       jenisFormasi: [...jfMap.values()].sort((a, b) => b.kuota - a.kuota),
       placements: [...plMap.values()]
         .sort((a, b) => b.kuota - a.kuota)

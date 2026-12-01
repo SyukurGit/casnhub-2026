@@ -32,7 +32,10 @@
       "placement_summary": "SSCASN hanya menampilkan kode kluster numerik tertutup (contoh: UPT Imigrasi dan Pemasyarakatan 1–22, Kantor Wilayah 1–7, Unit Pusat 1–3).",
       "catatan_kritis": "WAJIB cocokkan kode kluster (UPT 1..22 / Kanwil 1..7) dengan lampiran PDF pengumuman Kemenimipas agar tahu persis provinsi/Lapas/Kanim tempat penugasan sebelum submit.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_imigrasi_dan_pemasyarakatan_kemenimipas.webp",
-      "portal_url": "https://sscasn.bkn.go.id/daftar-formasi"
+      "portal_url": "https://seleksicasn.kemenimipas.go.id/",
+      "pengumuman_url": "https://seleksicasn.kemenimipas.go.id/",
+      "pengumuman_no": "SDM/SA.02.01/19/2026",
+      "pdf_label": "Web & PDF Kluster Kemenimipas"
     },
     {
       "slug": "badan-pusat-statistik",
@@ -197,7 +200,10 @@
       "placement_summary": "Terbagi antara Kantor Wilayah (644 kursi — pool provinsi ditentukan pusat), Unit Utama Jakarta (607 kursi), serta unit khusus DJKI/Poltek/DJPP (46 kursi).",
       "catatan_kritis": "Catatan data SSCASN: seluruh 53 baris formasi Kemenkum saat ini memiliki field deskripsi pekerjaan kosong (lihat pengumuman PDF Kemenkum untuk uraian tugas).",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_hukum_kemenkum.webp",
-      "portal_url": "https://casn.kemenkum.go.id"
+      "portal_url": "https://casn.kemenkum.go.id/",
+      "pengumuman_url": "https://casn.kemenkum.go.id/pengumuman/pengumuman-seleksi-pengadaan-cpns-kementerian-hukum-t-a-2026",
+      "pengumuman_no": "SEK.2-KP.02.01-326",
+      "pdf_label": "Pengumuman CPNS Kemenkum"
     },
     {
       "slug": "kemendukbangga-bkkbn",
@@ -227,7 +233,10 @@
       "placement_summary": "985 kursi memakai lokasi umum 'Kementerian Hak Asasi Manusia' (penempatan pusat/kanwil ditentukan instansi); 15 kursi khusus Sekretariat Jenderal.",
       "catatan_kritis": "Mencakup formasi Pengadministrasi Perkantoran hingga Analis HAM dari jenjang SLTA sampai Pascasarjana.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_hak_asasi_manusia_kemenham.webp",
-      "portal_url": "https://sscasn.bkn.go.id/daftar-formasi"
+      "portal_url": "https://kemenham.go.id/seleksi-cpns-2026",
+      "pengumuman_url": "https://cdn3.kemenham.go.id/Pengumuman%20Pengadaan%20CPNS%20Kementerian%20HAM%20TA%202026.pdf",
+      "pengumuman_no": "SEK-1143.KP.02.01",
+      "pdf_label": "PDF Pengumuman KemenHAM"
     },
     {
       "slug": "kementerian-koperasi",
@@ -272,7 +281,8 @@
       "placement_summary": "Kunci spesifik hingga Polda (Bidkeu/Biddokkes/Bidtik/ROSDM), Rumah Sakit Bhayangkara, STIK Lemdiklat, atau Korbrimob.",
       "catatan_kritis": "Khusus ASN PNS Polri (513 Teknis, 200 Nakes, 37 Dosen), BUKAN anggota polisi/Akpol/Bintara. Wajib melampirkan SKCK berkelakuan baik.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kepolisian_negara_republik_indonesia_polri.webp",
-      "portal_url": "https://sscasn.bkn.go.id/daftar-formasi"
+      "portal_url": "https://sscasn.bkn.go.id/daftar-formasi",
+      "pengumuman_no": "PENG/33/XI/KEP./2026"
     },
     {
       "slug": "kementerian-luar-negeri",
@@ -362,7 +372,8 @@
       "placement_summary": "Didominasi Kantor Pusat BIN Jakarta Selatan (250 kursi), ditambah Pool Binda seluruh Indonesia (31 kursi) dan kampus STIN Sentul Bogor (19 kursi).",
       "catatan_kritis": "Live di API SSCASN (300 kursi / 202 formasi): 250 kursi Deputi/Setama/Itama Pusat, 31 kursi Binda (Agen/Penata Kelola/Pengolah Data Daerah), dan 19 kursi STIN.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_badan_intelijen_negara_bin.webp",
-      "portal_url": "https://sscasn.bkn.go.id/daftar-formasi"
+      "portal_url": "https://sscasn.bkn.go.id/daftar-formasi",
+      "pengumuman_no": "PENG-01/PANSEL CPNS/XI/2026"
     }
   ]
 }

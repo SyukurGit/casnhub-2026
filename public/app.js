@@ -189,6 +189,14 @@
     if (!targetScope) {
       els.placementExplainText.innerHTML =
         '<strong>Semua Model:</strong> Menampilkan seluruh pola penempatan. Arahkan kursor atau pilih salah satu model di atas untuk melihat aturannya.';
+    } else if (targetScope === 'CLUSTER_CODE') {
+      const meta = S.PLACEMENT_META[targetScope];
+      els.placementExplainText.innerHTML =
+        `<strong>${S.escapeHtml(meta.label)}:</strong> ${S.escapeHtml(meta.explain)} ` +
+        `<span class="explain-links">` +
+        `<a class="doc-link-pill doc-link-cluster" href="https://seleksicasn.kemenimipas.go.id/" target="_blank" rel="noopener noreferrer">${S.ICONS.doc}<span>Web / PDF Kemenimipas (SDM/SA.02.01/19/2026)</span>${S.ICONS.external}</a>` +
+        `<a class="doc-link-pill" href="https://sscasn.bkn.go.id/daftar-formasi" target="_blank" rel="noopener noreferrer"><span>Cek Formasi SSCASN</span>${S.ICONS.external}</a>` +
+        `</span>`;
     } else {
       const meta = S.PLACEMENT_META[targetScope];
       if (meta) {
@@ -200,13 +208,13 @@
       els.provinsiHint.textContent = 'Pool Nasional hanya memakai wilayah "Nasional (...)", bukan provinsi daerah.';
       els.provinsiHint.className = 'field-micro-hint warn';
     } else if (state.placement === 'CLUSTER_CODE') {
-      els.provinsiHint.textContent = 'Kemenimipas memakai Kode Kluster (bukan nama provinsi).';
+      els.provinsiHint.textContent = 'Kemenimipas memakai Kode Kluster (bukan nama provinsi). Klik link Web/PDF pada hasil.';
       els.provinsiHint.className = 'field-micro-hint warn';
     } else if (state.placement === 'GLOBAL_ROTATION') {
       els.provinsiHint.textContent = 'Kemenlu bersifat Nasional + Perwakilan LN (bukan provinsi daerah).';
       els.provinsiHint.className = 'field-micro-hint warn';
     } else {
-      els.provinsiHint.textContent = 'Provinsi, regional pulau, atau pool nasional';
+      els.provinsiHint.textContent = 'Aceh dipin #1 di atas; lalu regional pulau & pool nasional';
       els.provinsiHint.className = 'field-micro-hint';
     }
   }
@@ -228,6 +236,11 @@
     if (els.quickJenjangGroup) {
       for (const btn of els.quickJenjangGroup.querySelectorAll('.pill-btn[data-quick-jenjang]')) {
         const isActive = (btn.dataset.quickJenjang || '') === state.jenjang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      }
+      for (const btn of els.quickJenjangGroup.querySelectorAll('.pill-btn[data-quick-provinsi]')) {
+        const isActive = (btn.dataset.quickProvinsi || '') === state.provinsi;
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       }
@@ -414,7 +427,7 @@
       renderInstansiModal();
     }
 
-    // 4. Wilayah / Provinsi select with optgroups (Provinsi, Regional Pulau, Pool Nasional / Kluster / LN)
+    // 4. Wilayah / Provinsi select with optgroups (Aceh pinned #1 in Provinsi)
     const provFacetMap = new Map((facets.provinces || []).map((p) => [p.name, p.kuota]));
     const provBase = baseCatalog.provinces.length ? baseCatalog.provinces : (facets.provinces || []);
     const groups = { provinsi: [], regional: [], nasional: [] };
@@ -429,18 +442,38 @@
       groups.provinsi.unshift({ name: state.provinsi, kuota: 0 });
     }
 
-    const renderOptGroup = (label, list) => {
+    if (els.quickJenjangGroup) {
+      for (const btn of els.quickJenjangGroup.querySelectorAll('.pill-btn[data-quick-provinsi]')) {
+        const pvName = btn.dataset.quickProvinsi || '';
+        const k = Number(provFacetMap.get(pvName) || 0);
+        const span = btn.querySelector(`[data-quick-provinsi-count="${pvName}"]`);
+        if (span) span.textContent = S.formatNum(k);
+        btn.classList.toggle('is-zero', k === 0);
+      }
+    }
+
+    const renderOptGroup = (label, list, pinAcehFirst = false) => {
       if (!list.length) return '';
       const opts = list
-        .sort((a, b) => b.kuota - a.kuota || a.name.localeCompare(b.name, 'id'))
-        .map((p) => `<option value="${S.escapeHtml(p.name)}">${S.escapeHtml(p.name)} (${S.formatNum(p.kuota)})</option>`)
+        .sort((a, b) => {
+          if (pinAcehFirst) {
+            const aAceh = a.name === 'Aceh' ? 0 : 1;
+            const bAceh = b.name === 'Aceh' ? 0 : 1;
+            if (aAceh !== bAceh) return aAceh - bAceh;
+          }
+          return b.kuota - a.kuota || a.name.localeCompare(b.name, 'id');
+        })
+        .map((p) => {
+          const disp = p.name === 'Aceh' ? `★ Aceh (#1)` : p.name;
+          return `<option value="${S.escapeHtml(p.name)}">${S.escapeHtml(disp)} (${S.formatNum(p.kuota)})</option>`;
+        })
         .join('');
       return `<optgroup label="${S.escapeHtml(label)}">${opts}</optgroup>`;
     };
 
     els.provinsiSelect.innerHTML =
-      '<option value="">Semua Wilayah</option>' +
-      renderOptGroup('Provinsi (38 Wilayah)', groups.provinsi) +
+      '<option value="">Semua Wilayah (Aceh #1 di daftar)</option>' +
+      renderOptGroup('Provinsi (Aceh #1 · 38 Wilayah)', groups.provinsi, true) +
       renderOptGroup('Regional Pulau / Balai', groups.regional) +
       renderOptGroup('Pool Nasional / Kluster / LN', groups.nasional);
     els.provinsiSelect.value = state.provinsi;
@@ -582,10 +615,7 @@
 
     els.instansiModalList.innerHTML = filteredList
       .map((item) => {
-        const logoUrl = S.safeHttpUrl(item.logo_url);
-        const avatarHtml = logoUrl
-          ? `<img class="avatar" src="${S.escapeHtml(logoUrl)}" alt="" loading="lazy" />`
-          : `<div class="avatar-fallback">${S.escapeHtml(item.singkatan || S.getInitials(item.instansi))}</div>`;
+        const avatarHtml = S.renderAvatar(item.logo_url, item.instansi, item.singkatan, 'table', item.instansi_slug);
         const isSelected = state.instansi === item.instansi_slug;
         const pct = Math.round((Number(item.kuota || 0) / totalKursiAll) * 1000) / 10;
         const katLabel = item.kategori === 'lembaga' ? 'Lembaga' : 'Kementerian';
@@ -739,10 +769,7 @@
     els.formasiBody.innerHTML = rows
       .map((row, idx) => {
         const no = startIdx + idx;
-        const logoUrl = S.safeHttpUrl(row.instansi_logo);
-        const logoHtml = logoUrl
-          ? `<img class="avatar" src="${S.escapeHtml(logoUrl)}" alt="" loading="lazy" />`
-          : `<div class="avatar-fallback">${S.escapeHtml(S.getInitials(row.instansi))}</div>`;
+        const logoHtml = S.renderAvatar(row.instansi_logo, row.instansi, row.instansi_singkatan, 'table', row.instansi_slug);
 
         const prodiSummary =
           row.prodi_count > 1
@@ -761,20 +788,31 @@
             ? `<span class="chip chip-mini">+${row.dealbreakers.length - 2}</span>`
             : '';
 
+        const isCluster = row.placement_scope === 'CLUSTER_CODE';
+        const docInfo = S.resolveDocInfo(row);
+        const shouldShowDocInline = isCluster || docInfo.isPdf || Boolean(row.instansi_pengumuman_no);
+        const docInlineHtml = shouldShowDocInline ? S.renderDocPill(row, true) : '';
+        const docNoSub =
+          isCluster && docInfo.no
+            ? ` · Lampiran PDF No. ${docInfo.no}`
+            : isCluster
+              ? ' · Buka web/PDF kluster instansi'
+              : '';
+
         const provTag = row.lokasi_provinsi
-          ? `<div class="loc-sub">${S.escapeHtml(row.lokasi_provinsi)}${row.lokasi_kabupaten ? ` · ${S.escapeHtml(row.lokasi_kabupaten)}` : ''}</div>`
+          ? `<div class="loc-sub">${S.escapeHtml(row.lokasi_provinsi)}${row.lokasi_kabupaten ? ` · ${S.escapeHtml(row.lokasi_kabupaten)}` : ''}${S.escapeHtml(docNoSub)}</div>`
           : '';
 
         const usiaBadge =
           row.usia_max > 0 ? `<span class="chip chip-mini">${row.usia_min}–${row.usia_max} th</span>` : '';
 
         return `
-          <tr class="vacancy-row" data-id="${S.escapeHtml(row.id)}">
+          <tr class="vacancy-row ${isCluster ? 'is-cluster-row' : ''}" data-id="${S.escapeHtml(row.id)}">
             <td class="num-cell col-no" style="color:var(--text-muted); font-weight:600;"><span class="mobile-only-inline">#</span>${no}</td>
             <td class="col-pos">
               <a class="pos-title" href="${S.formasiDetailUrl(row.id)}">${S.escapeHtml(row.nama_jabatan)}</a>
               <div class="pos-prodi" title="${S.escapeHtml(row.nama_pendidikan)}">${S.escapeHtml(prodiSummary)}</div>
-              <div class="badge-list" style="margin-top:5px;">
+              <div class="badge-list" style="margin-top:6px;">
                 <span class="chip chip-mini">${S.escapeHtml(row.jenis_formasi)}</span>
                 ${row.group_pendidikan ? `<span class="chip chip-mini">${S.escapeHtml(row.group_pendidikan)}</span>` : ''}
                 ${usiaBadge}
@@ -790,7 +828,10 @@
               </div>
             </td>
             <td class="col-loc">
-              <div style="margin-bottom:4px;">${S.renderPlacementBadge(row.placement_scope)}</div>
+              <div class="badge-list" style="margin-bottom:5px;">
+                ${S.renderPlacementBadge(row.placement_scope)}
+                ${docInlineHtml}
+              </div>
               <div class="loc-main" title="${S.escapeHtml(row.lokasi_formasi)}">${S.escapeHtml(row.unit_penempatan || row.lokasi_formasi)}</div>
               ${provTag}
             </td>
@@ -1020,13 +1061,23 @@
 
     if (els.quickJenjangGroup) {
       els.quickJenjangGroup.addEventListener('click', (e) => {
-        const btn = e.target.closest('.pill-btn[data-quick-jenjang]');
-        if (!btn) return;
-        const target = btn.dataset.quickJenjang || '';
-        state.jenjang = state.jenjang === target ? '' : target;
-        state.page = 1;
-        syncControlsFromState();
-        fetchFormasi();
+        const jBtn = e.target.closest('.pill-btn[data-quick-jenjang]');
+        if (jBtn) {
+          const target = jBtn.dataset.quickJenjang || '';
+          state.jenjang = state.jenjang === target ? '' : target;
+          state.page = 1;
+          syncControlsFromState();
+          fetchFormasi();
+          return;
+        }
+        const pBtn = e.target.closest('.pill-btn[data-quick-provinsi]');
+        if (pBtn) {
+          const target = pBtn.dataset.quickProvinsi || '';
+          state.provinsi = state.provinsi === target ? '' : target;
+          state.page = 1;
+          syncControlsFromState();
+          fetchFormasi();
+        }
       });
     }
 
@@ -1084,6 +1135,7 @@
     els.provinsiSelect.addEventListener('change', () => {
       state.provinsi = els.provinsiSelect.value;
       state.page = 1;
+      syncControlsFromState();
       fetchFormasi();
     });
 

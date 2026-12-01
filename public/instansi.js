@@ -65,10 +65,7 @@
 
     els.instansiGrid.innerHTML = filtered
       .map((item) => {
-        const logoUrl = S.safeHttpUrl(item.logo_url);
-        const logoHtml = logoUrl
-          ? `<img class="avatar" src="${S.escapeHtml(logoUrl)}" alt="" loading="lazy" />`
-          : `<div class="avatar-fallback">${S.escapeHtml(item.singkatan || S.getInitials(item.nama_display))}</div>`;
+        const logoHtml = S.renderAvatar(item.logo_url, item.nama_display, item.singkatan, 'table', item.slug);
 
         const targetStr =
           item.kuota_target_resmi != null
@@ -81,10 +78,11 @@
             : S.renderPlacementBadge(item.default_placement_scope);
 
         const gajiStr = item.max_gaji > 0 ? S.formatRpCompact(item.min_gaji, item.max_gaji) : '-';
+        const docPill = S.renderDocPill(item, true);
 
         return `
-          <a class="org-card" href="${S.instansiDetailUrl(item.slug)}">
-            <div>
+          <article class="org-card ${item.default_placement_scope === 'CLUSTER_CODE' ? 'org-card-cluster' : ''}">
+            <a class="org-card-link" href="${S.instansiDetailUrl(item.slug)}">
               <div class="org-card-head">
                 ${logoHtml}
                 <div style="min-width:0; flex:1;">
@@ -94,15 +92,18 @@
                 </div>
               </div>
               <p class="org-card-desc" style="margin:10px 0 0;">${S.escapeHtml(item.placement_summary)}</p>
-            </div>
+            </a>
             <div class="org-card-footer">
               <div>
                 <strong>${S.formatNum(item.kuota_live)} kursi</strong>
                 <span class="results-sub">(${S.escapeHtml(targetStr)})</span>
+                <div class="results-sub">${item.rows ? `${S.formatNum(item.rows)} baris · ${S.escapeHtml(gajiStr)}` : 'Menunggu API'}</div>
               </div>
-              <div class="results-sub">${item.rows ? `${S.formatNum(item.rows)} baris • ${S.escapeHtml(gajiStr)}` : 'Menunggu API'}</div>
+              <div class="org-card-actions">
+                ${docPill}
+              </div>
             </div>
-          </a>
+          </article>
         `;
       })
       .join('');

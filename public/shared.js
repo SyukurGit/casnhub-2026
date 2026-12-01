@@ -20,7 +20,10 @@ window.CASNShared = (() => {
     moon: svgIcon('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', 14),
     sun: svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>', 14),
     building: svgIcon('<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>', 14),
-    graduation: svgIcon('<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>', 14)
+    graduation: svgIcon('<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>', 14),
+    mapPin: svgIcon('<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>', 14),
+    doc: svgIcon('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>', 13),
+    external: svgIcon('<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>', 12)
   };
 
   const PLACEMENT_META = {
@@ -136,6 +139,86 @@ window.CASNShared = (() => {
     return `<span class="badge badge-${escapeHtml(scope || 'UNIT_LOCKED')}" title="${escapeHtml(meta.label)}">${icon}<span>${escapeHtml(meta.shortLabel)}</span></span>`;
   }
 
+  const LOCAL_LOGO_SLUGS = new Set([
+    'kementerian-kehutanan',
+    'kementerian-imigrasi-dan-pemasyarakatan',
+    'badan-pusat-statistik',
+    'kementerian-agama',
+    'mahkamah-agung-ri',
+    'kementerian-pendidikan-dasar-dan-menengah',
+    'kementerian-pertanian',
+    'kementerian-kelautan-dan-perikanan',
+    'badan-pengawasan-keuangan-dan-pembangunan',
+    'kementerian-keuangan',
+    'kejaksaan-republik-indonesia',
+    'badan-gizi-nasional',
+    'kementerian-hukum',
+    'kemendukbangga-bkkbn',
+    'kementerian-hak-asasi-manusia',
+    'kementerian-koperasi',
+    'badan-pemeriksa-keuangan',
+    'kepolisian-negara',
+    'kementerian-luar-negeri',
+    'badan-siber-dan-sandi-negara',
+    'kemdiktisaintek',
+    'kementerian-kesehatan',
+    'kementerian-pemuda-dan-olahraga',
+    'badan-intelijen-negara'
+  ]);
+
+  /** Render agency logo from fast local webp bundle with remote & monogram fallback. */
+  function renderAvatar(logoUrl, displayName, singkatan = '', variant = 'table', slug = '') {
+    const cleanSlug = String(slug || '').trim();
+    const localSrc = cleanSlug && LOCAL_LOGO_SLUGS.has(cleanSlug)
+      ? `${isStatic ? './' : '/'}logos/${encodeURIComponent(cleanSlug)}.webp`
+      : '';
+    const primarySrc = localSrc || safeHttpUrl(logoUrl);
+    const initials = escapeHtml(singkatan || getInitials(displayName));
+    const imgCls = variant === 'detail' ? 'detail-logo' : 'avatar';
+    const fbCls = variant === 'detail' ? 'detail-logo-fallback' : 'avatar-fallback';
+    if (!primarySrc) {
+      return `<div class="${fbCls}">${initials}</div>`;
+    }
+    return `<img class="${imgCls}" src="${escapeHtml(primarySrc)}" alt="" loading="lazy" onerror="var fb=this.nextElementSibling;this.classList.add('hidden');if(fb)fb.classList.remove('hidden');" /><div class="${fbCls} hidden">${initials}</div>`;
+  }
+
+  /** Resolve official web portal / PDF announcement metadata for any row or instansi object. */
+  function resolveDocInfo(src) {
+    if (!src) return { url: '', portalUrl: '', isPdf: false, no: '', label: '' };
+    const meta = src.instansi_meta || src;
+    const portalUrl = safeHttpUrl(src.instansi_portal_url || meta.portal_url || '');
+    const pengumumanUrl = safeHttpUrl(src.instansi_pengumuman_url || meta.pengumuman_url || portalUrl);
+    const no = String(src.instansi_pengumuman_no || meta.pengumuman_no || '').trim();
+    const isPdf = /\.pdf(\?|$)/i.test(pengumumanUrl);
+    const customLabel = String(src.instansi_pdf_label || meta.pdf_label || '').trim();
+    const defaultLabel = isPdf
+      ? 'PDF Pengumuman'
+      : src.placement_scope === 'CLUSTER_CODE' || src.default_placement_scope === 'CLUSTER_CODE'
+        ? 'Web / PDF Kluster'
+        : 'Portal / PDF Resmi';
+    return {
+      url: pengumumanUrl || portalUrl,
+      portalUrl,
+      isPdf,
+      no,
+      label: customLabel || defaultLabel
+    };
+  }
+
+  function renderDocPill(src, compact = true) {
+    const info = resolveDocInfo(src);
+    if (!info.url) return '';
+    const isCluster = src.placement_scope === 'CLUSTER_CODE' || src.default_placement_scope === 'CLUSTER_CODE';
+    const cls = isCluster ? 'doc-link-pill doc-link-cluster' : 'doc-link-pill';
+    const text = compact
+      ? (info.isPdf ? 'PDF Pengumuman' : isCluster ? 'Web / PDF Kluster' : 'Portal / PDF')
+      : info.label;
+    const titleParts = [info.label];
+    if (info.no) titleParts.push(`No. ${info.no}`);
+    titleParts.push(info.url);
+    return `<a class="${cls}" href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(titleParts.join(' · '))}">${ICONS.doc}<span>${escapeHtml(text)}</span>${ICONS.external}</a>`;
+  }
+
   function applyTheme(btn, theme) {
     const resolved = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', resolved);
@@ -205,6 +288,9 @@ window.CASNShared = (() => {
     formatRpCompact,
     formatDateTime,
     getInitials,
+    renderAvatar,
+    resolveDocInfo,
+    renderDocPill,
     renderPlacementBadge,
     initTheme
   };

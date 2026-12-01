@@ -30,10 +30,11 @@
       instansiLinkBtn.classList.remove('hidden');
     }
 
-    const logoUrl = S.safeHttpUrl(item.instansi_logo);
-    const logoHtml = logoUrl
-      ? `<img class="detail-logo" src="${S.escapeHtml(logoUrl)}" alt="${S.escapeHtml(item.instansi)}" />`
-      : `<div class="detail-logo-fallback">${S.escapeHtml(S.getInitials(item.instansi))}</div>`;
+    const logoHtml = S.renderAvatar(item.instansi_logo, item.instansi, item.instansi_singkatan, 'detail', item.instansi_slug);
+    const docInfo = S.resolveDocInfo(item);
+    const docBtn = docInfo.url
+      ? `<a class="btn ${item.placement_scope === 'CLUSTER_CODE' ? 'btn-warning' : ''}" href="${S.escapeHtml(docInfo.url)}" target="_blank" rel="noopener noreferrer">${S.ICONS.doc}<span>${S.escapeHtml(docInfo.isPdf ? 'Buka PDF Pengumuman ↗' : item.placement_scope === 'CLUSTER_CODE' ? 'Web & PDF Kluster ↗' : 'Portal / PDF Resmi ↗')}</span></a>`
+      : '';
 
     const isActiveCasn = /casn nasional/i.test(item.nama_event || '');
     const applyBtn = isActiveCasn
@@ -116,6 +117,20 @@
         `
         : '';
 
+    const clusterDocCallout =
+      item.placement_scope === 'CLUSTER_CODE' && docInfo.url
+        ? `<div class="callout callout-warning">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <strong>Lampiran PDF Kode Kluster${docInfo.no ? ` (${S.escapeHtml(docInfo.no)})` : ''}:</strong>
+                Cek daftar lengkap Lapas, Kanim, &amp; kota penempatan untuk <em>${S.escapeHtml(item.unit_penempatan || item.lokasi_formasi)}</em> langsung di portal pengumuman instansi:
+                <div style="margin-top:4px;font-family:var(--font-mono);font-size:12.5px;">${S.escapeHtml(docInfo.url)}</div>
+              </div>
+              <a class="btn btn-sm btn-warning" href="${S.escapeHtml(docInfo.url)}" target="_blank" rel="noopener noreferrer">${S.ICONS.doc}<span>Buka Web / PDF Resmi ↗</span></a>
+            </div>
+          </div>`
+        : '';
+
     const instansiNoteHtml = item.instansi_meta?.catatan_kritis
       ? `<div class="callout callout-info"><strong>Catatan Kritis Instansi (${S.escapeHtml(item.instansi_meta.singkatan || item.instansi)}):</strong> ${S.escapeHtml(item.instansi_meta.catatan_kritis)}</div>`
       : '';
@@ -132,10 +147,12 @@
                 ${S.renderPlacementBadge(item.placement_scope)}
                 <span class="badge badge-neutral">${S.escapeHtml(item.jenis_pengadaan || 'CPNS')} • ${S.escapeHtml(item.jenis_formasi)}</span>
                 ${item.jabatan_kode ? `<span class="badge badge-neutral">Kode: ${S.escapeHtml(item.jabatan_kode)}</span>` : ''}
+                ${docInfo.no ? `<span class="badge badge-neutral">Ref: ${S.escapeHtml(docInfo.no)}</span>` : ''}
               </div>
             </div>
           </div>
           <div class="nav-actions">
+            ${docBtn}
             ${applyBtn}
           </div>
         </div>
@@ -185,6 +202,7 @@
             <div class="callout callout-warning">
               <strong>Aturan Ikatan Dinas (PermenPANRB No. 18/2026 Pasal 55):</strong> CPNS wajib menandatangani pernyataan bersedia mengabdi &amp; dilarang mengajukan pindah instansi dengan alasan pribadi minimal <strong>5 tahun</strong> sejak diangkat (jika mengajukan pindah sebelumnya dianggap mengundurkan diri). Untuk instansi vertikal pusat, rotasi internal NKRI tetap berlaku.
             </div>
+            ${clusterDocCallout}
             ${instansiNoteHtml}
             ${sibHtml}
           </section>
@@ -233,7 +251,15 @@
       <section class="card detail-section">
         <h2 class="section-title">Deskripsi Pekerjaan</h2>
         <div class="prose">
-          <p style="white-space:pre-line; margin:0;">${S.escapeHtml(item.jobdesc || 'Deskripsi pekerjaan belum diisi pada data SSCASN untuk formasi ini — periksa lampiran PDF resmi instansi.')}</p>
+          ${
+            item.jobdesc
+              ? `<p style="white-space:pre-line; margin:0;">${S.escapeHtml(item.jobdesc)}</p>`
+              : `<p style="margin:0;">Deskripsi pekerjaan belum diisi pada data SSCASN untuk formasi ini — periksa ${
+                  docInfo.url
+                    ? `<a href="${S.escapeHtml(docInfo.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;text-decoration:underline;">lampiran PDF/web pengumuman resmi instansi ↗</a>`
+                    : 'lampiran PDF resmi instansi'
+                }${docInfo.no ? ` (No. ${S.escapeHtml(docInfo.no)})` : ''}.</p>`
+          }
         </div>
       </section>
 

@@ -42,14 +42,15 @@
       filterFormasiBtn.classList.remove('hidden');
     }
 
-    const logoUrl = S.safeHttpUrl(ins.logo_url);
-    const logoHtml = logoUrl
-      ? `<img class="detail-logo" src="${S.escapeHtml(logoUrl)}" alt="" />`
-      : `<div class="detail-logo-fallback">${S.escapeHtml(ins.singkatan || S.getInitials(ins.nama_display))}</div>`;
-
-    const portalSafe = S.safeHttpUrl(ins.portal_url);
+    const logoHtml = S.renderAvatar(ins.logo_url, ins.nama_display, ins.singkatan, 'detail', ins.slug);
+    const docInfo = S.resolveDocInfo(ins);
+    const portalSafe = docInfo.portalUrl;
+    const pengumumanBtn =
+      docInfo.url && docInfo.url !== portalSafe
+        ? `<a class="btn btn-primary" href="${S.escapeHtml(docInfo.url)}" target="_blank" rel="noopener noreferrer">${S.ICONS.doc}<span>${S.escapeHtml(docInfo.isPdf ? 'Unduh PDF Pengumuman ↗' : 'Pengumuman Resmi ↗')}</span></a>`
+        : '';
     const portalBtn = portalSafe
-      ? `<a class="btn" href="${S.escapeHtml(portalSafe)}" target="_blank" rel="noopener noreferrer">Portal Instansi ↗</a>`
+      ? `<a class="btn ${ins.default_placement_scope === 'CLUSTER_CODE' ? 'btn-warning' : ''}" href="${S.escapeHtml(portalSafe)}" target="_blank" rel="noopener noreferrer">${S.ICONS.doc}<span>${ins.default_placement_scope === 'CLUSTER_CODE' ? 'Web & PDF Kluster ↗' : 'Portal Instansi ↗'}</span></a>`
       : '';
 
     const targetStr =
@@ -83,6 +84,7 @@
             </div>
           </div>
           <div class="nav-actions">
+            ${pengumumanBtn}
             ${portalBtn}
           </div>
         </div>
@@ -114,6 +116,14 @@
       <section class="card detail-section">
         <h2 class="section-title">Analisis Sistem Penempatan &amp; Catatan Kritis</h2>
         <p style="margin:0 0 10px; font-size:13.5px;"><strong>Mekanisme Penempatan:</strong> ${S.escapeHtml(ins.placement_summary || '-')}</p>
+        ${
+          docInfo.url
+            ? `<div class="callout ${ins.default_placement_scope === 'CLUSTER_CODE' ? 'callout-warning' : 'callout-info'}" style="margin-bottom:10px;">
+                <strong>Portal / Pengumuman PDF Resmi${docInfo.no ? ` (${S.escapeHtml(docInfo.no)})` : ''}:</strong>
+                <a href="${S.escapeHtml(docInfo.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;text-decoration:underline;word-break:break-all;">${S.escapeHtml(docInfo.url)} ↗</a>
+              </div>`
+            : ''
+        }
         ${ins.catatan_kritis ? `<div class="callout callout-info"><strong>Catatan Kritis:</strong> ${S.escapeHtml(ins.catatan_kritis)}</div>` : ''}
       </section>
 
@@ -136,7 +146,7 @@
           <section class="card detail-section">
             <h2 class="section-title">Sebaran Jenjang &amp; Jenis</h2>
             ${renderBars(data.groupPendBreakdown, ins.kuota_live, 'group_pendidikan')}
-            <div style="margin-top:12px;border-top:1px dashed var(--border);padding-top:10px;">
+            <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;">
               ${renderBars(data.jenisBreakdown, ins.kuota_live, 'jenis_formasi')}
             </div>
           </section>

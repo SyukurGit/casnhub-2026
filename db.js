@@ -489,6 +489,10 @@ function formatSummaryRow(row) {
     instansi_slug: row.instansi_slug,
     instansi_singkatan: meta?.singkatan || '',
     instansi_logo: meta?.logo_url || '',
+    instansi_portal_url: meta?.portal_url || '',
+    instansi_pengumuman_url: meta?.pengumuman_url || meta?.portal_url || '',
+    instansi_pengumuman_no: meta?.pengumuman_no || '',
+    instansi_pdf_label: meta?.pdf_label || '',
     jenis_pengadaan: row.jenis_pengadaan,
     jenis_formasi: row.jenis_formasi,
     jabatan_kode: row.jabatan_kode,
@@ -547,7 +551,7 @@ function computeFacets(db, filters = {}) {
     ? `${provCtx.whereClause} AND v.lokasi_provinsi != ''`
     : `WHERE v.lokasi_provinsi != ''`;
   const provinces = db
-    .prepare(`SELECT v.lokasi_provinsi AS name, COUNT(*) AS rows, COALESCE(SUM(v.jumlah), 0) AS kuota ${provCtx.fromClause} ${provWhere} GROUP BY v.lokasi_provinsi ORDER BY kuota DESC, v.lokasi_provinsi ASC`)
+    .prepare(`SELECT v.lokasi_provinsi AS name, COUNT(*) AS rows, COALESCE(SUM(v.jumlah), 0) AS kuota ${provCtx.fromClause} ${provWhere} GROUP BY v.lokasi_provinsi ORDER BY CASE WHEN v.lokasi_provinsi = 'Aceh' THEN 0 ELSE 1 END, kuota DESC, v.lokasi_provinsi ASC`)
     .all(...provCtx.params)
     .map((r) => ({
       name: r.name,
@@ -1181,7 +1185,7 @@ function getFilterOptions(event = ACTIVE_EVENT) {
       FROM formasi
       ${whereEvent ? `${whereEvent} AND` : 'WHERE'} lokasi_provinsi != ''
       GROUP BY lokasi_provinsi
-      ORDER BY kuota DESC, lokasi_provinsi ASC
+      ORDER BY CASE WHEN lokasi_provinsi = 'Aceh' THEN 0 ELSE 1 END, kuota DESC, lokasi_provinsi ASC
     `)
     .all(...args)
     .map((p) => ({ ...p, group: classifyWilayahGroup(p.name) }));
