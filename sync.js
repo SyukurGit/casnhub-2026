@@ -8,6 +8,7 @@ const { getDb, replaceAllFormasi, reclassifyAllInPlace, getGlobalStats } = requi
 
 const execFileAsync = promisify(execFile);
 
+const EVENT_URL = 'https://api-rekrutmen.bkn.go.id/portal/api/event';
 const SPF_URL = 'https://api-rekrutmen.bkn.go.id/portal/api/spf';
 const SSCASN_LIST_URL = 'https://sscasn.bkn.go.id/daftar-formasi/';
 const RELAY_PORT = Number.parseInt(process.env.RELAY_PORT || '9225', 10) || 9225;
@@ -35,30 +36,64 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+const BKN_FETCH_HEADERS = {
+  Accept: 'application/json, text/plain, */*',
+  Origin: 'https://sscasn.bkn.go.id',
+  Referer: 'https://sscasn.bkn.go.id/',
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+};
+
+/** Fetch active SSCASN event catalog and all per-event formasi payloads directly from BKN API. */
 async function fetchDirectFromBkn(timeoutMs = 15000) {
   const t0 = Date.now();
-  const res = await fetch(SPF_URL, {
-    headers: {
-      Accept: 'application/json, text/plain, */*',
-      Origin: 'https://sscasn.bkn.go.id',
-      Referer: 'https://sscasn.bkn.go.id/',
-      'User-Agent':
-        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-    },
-    signal: AbortSignal.timeout(timeoutMs)
+  const evRes = await fetch(EVENT_URL, {
+    headers: BKN_FETCH_HEADERS,
+    signal: AbortSignal.timeout(Math.min(timeoutMs, 10000))
   });
 
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} (${res.statusText}) dari BKN API`);
+  if (!evRes.ok) {
+    throw new Error(`HTTP ${evRes.status} (${evRes.statusText}) dari BKN /event API`);
   }
 
-  const json = await res.json();
-  if (!json || json.error !== false || !Array.isArray(json.data) || json.data.length === 0) {
-    throw new Error(json?.message || 'Payload BKN API tidak valid atau kosong');
+  const evJson = await evRes.json();
+  const events = Array.isArray(evJson?.data)
+    ? evJson.data.filter((e) => e && e.event_id && e.nama_event)
+    : [];
+  if (!evJson || evJson.error !== false || events.length === 0) {
+    throw new Error(evJson?.message || 'Daftar event BKN API tidak valid atau kosong');
+  }
+
+  const perEventRows = await Promise.all(
+    events.map(async (ev) => {
+      const spfRes = await fetch(`${SPF_URL}/${encodeURIComponent(ev.event_id)}`, {
+        headers: BKN_FETCH_HEADERS,
+        signal: AbortSignal.timeout(timeoutMs)
+      });
+      if (!spfRes.ok) {
+        throw new Error(`HTTP ${spfRes.status} pada event ${ev.nama_event}`);
+      }
+      const spfJson = await spfRes.json();
+      if (!spfJson || spfJson.error !== false || !Array.isArray(spfJson.data)) {
+        throw new Error(spfJson?.message || `Payload event ${ev.nama_event} tidak valid`);
+      }
+      return spfJson.data;
+    })
+  );
+
+  const byId = new Map();
+  for (const list of perEventRows) {
+    for (const row of list) {
+      if (row && row.id) byId.set(row.id, row);
+    }
+  }
+  const rows = [...byId.values()];
+  if (rows.length === 0) {
+    throw new Error('Payload BKN API gabungan semua event kosong');
   }
 
   return {
-    rows: json.data,
+    rows,
     source: 'direct',
     bknFetchedAt: new Date().toISOString(),
     ms: Date.now() - t0
@@ -289,8 +324,25 @@ async function fetchViaChromeRelay({ mode = 'auto', liveTimeoutMs = 12000 } = {}
 
     const setupExpr = `(async () => {
       const mode = ${JSON.stringify(mode)};
+      const eventUrl = ${JSON.stringify(EVENT_URL)};
       const spfUrl = ${JSON.stringify(SPF_URL)};
       const liveTimeoutMs = ${Number(liveTimeoutMs) || 12000};
+
+      function extractCachePayload(raw) {
+        if (!raw) return null;
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        const data = Array.isArray(parsed?.data)
+          ? parsed.data
+          : Array.isArray(parsed?.state?.data)
+            ? parsed.state.data
+            : null;
+        if (!Array.isArray(data) || data.length === 0) return null;
+        const rawTs = parsed?.fetchedAt ?? parsed?.state?.fetchedAt ?? null;
+        return {
+          data,
+          fetchedAtMs: rawTs ? Number(new Date(rawTs).getTime()) || 0 : 0
+        };
+      }
 
       async function readIdbCache() {
         const db = await new Promise((res, rej) => {
@@ -300,28 +352,82 @@ async function fetchViaChromeRelay({ mode = 'auto', liveTimeoutMs = 12000 } = {}
         });
         try {
           if (!db.objectStoreNames.contains('kv')) return null;
-          const raw = await new Promise((res, rej) => {
-            const tx = db.transaction('kv', 'readonly');
-            const req = tx.objectStore('kv').get('formasi-cache');
-            req.onsuccess = () => res(req.result);
-            req.onerror = () => rej(req.error || new Error('IndexedDB get error'));
+          const keys = await new Promise((res, rej) => {
+            const req = db.transaction('kv', 'readonly').objectStore('kv').getAllKeys();
+            req.onsuccess = () => res(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => rej(req.error || new Error('IndexedDB keys error'));
           });
-          if (!raw) return null;
-          const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-          const data = parsed?.state?.data;
-          if (!Array.isArray(data) || data.length === 0) return null;
+          const cacheKeys = keys.filter((k) => k === 'formasi-cache' || String(k).startsWith('formasi-cache:'));
+          if (cacheKeys.length === 0) return null;
+
+          const entries = await Promise.all(
+            cacheKeys.map(
+              (k) =>
+                new Promise((res) => {
+                  const req = db.transaction('kv', 'readonly').objectStore('kv').get(k);
+                  req.onsuccess = () => res({ key: String(k), raw: req.result });
+                  req.onerror = () => res({ key: String(k), raw: null });
+                })
+            )
+          );
+
+          const coveredEvents = new Set();
+          const byId = new Map();
+          let newestMs = 0;
+
+          // 1. Prefer per-event caches (formasi-cache:<event_id>) from the new SSCASN schema
+          for (const ent of entries) {
+            if (!ent.key.startsWith('formasi-cache:')) continue;
+            let payload = null;
+            try {
+              payload = extractCachePayload(ent.raw);
+            } catch {
+              payload = null;
+            }
+            if (!payload) continue;
+            const keyEventId = ent.key.slice('formasi-cache:'.length);
+            if (keyEventId) coveredEvents.add(keyEventId);
+            if (payload.fetchedAtMs > newestMs) newestMs = payload.fetchedAtMs;
+            for (const row of payload.data) {
+              if (!row || !row.id) continue;
+              if (row.event_id) coveredEvents.add(String(row.event_id));
+              byId.set(row.id, row);
+            }
+          }
+
+          // 2. Backfill only uncovered events from legacy formasi-cache if present
+          const legacyEntry = entries.find((e) => e.key === 'formasi-cache');
+          if (legacyEntry?.raw) {
+            try {
+              const legacyPayload = extractCachePayload(legacyEntry.raw);
+              if (legacyPayload) {
+                for (const row of legacyPayload.data) {
+                  if (!row || !row.id) continue;
+                  const evId = row.event_id ? String(row.event_id) : '';
+                  if (evId && coveredEvents.has(evId)) continue;
+                  if (!byId.has(row.id)) byId.set(row.id, row);
+                }
+                if (newestMs === 0 && legacyPayload.fetchedAtMs > 0) {
+                  newestMs = legacyPayload.fetchedAtMs;
+                }
+              }
+            } catch {
+              // Ignore corrupt legacy entry
+            }
+          }
+
+          const merged = [...byId.values()];
+          if (merged.length === 0) return null;
           return {
-            data,
-            fetchedAt: parsed?.state?.fetchedAt ? new Date(parsed.state.fetchedAt).toISOString() : null,
-            wasString: typeof raw === 'string',
-            parsed
+            data: merged,
+            fetchedAt: newestMs > 0 ? new Date(newestMs).toISOString() : null
           };
         } finally {
           db.close();
         }
       }
 
-      async function writeIdbCache(data, nowMs) {
+      async function writeEventCachesToIdb(eventPayloads, nowMs) {
         try {
           const db = await new Promise((res, rej) => {
             const req = indexedDB.open('portal-sscasn', 1);
@@ -334,22 +440,15 @@ async function fetchViaChromeRelay({ mode = 'auto', liveTimeoutMs = 12000 } = {}
             req.onerror = () => rej(req.error);
           });
           try {
-            const prevRaw = await new Promise((res) => {
-              const req = db.transaction('kv', 'readonly').objectStore('kv').get('formasi-cache');
-              req.onsuccess = () => res(req.result);
-              req.onerror = () => res(null);
-            });
-            const wasString = typeof prevRaw === 'string';
-            const prevObj = prevRaw ? (wasString ? JSON.parse(prevRaw) : prevRaw) : { state: {}, version: 0 };
-            const nextObj = {
-              ...prevObj,
-              state: { ...(prevObj.state || {}), data, fetchedAt: nowMs }
-            };
-            const toStore = wasString || !prevRaw ? JSON.stringify(nextObj) : nextObj;
+            const tx = db.transaction('kv', 'readwrite');
+            const store = tx.objectStore('kv');
+            for (const ep of eventPayloads) {
+              store.put(JSON.stringify({ data: ep.data, fetchedAt: nowMs }), 'formasi-cache:' + ep.event_id);
+            }
             await new Promise((res, rej) => {
-              const req = db.transaction('kv', 'readwrite').objectStore('kv').put(toStore, 'formasi-cache');
-              req.onsuccess = () => res();
-              req.onerror = () => rej(req.error);
+              tx.oncomplete = () => res();
+              tx.onerror = () => rej(tx.error);
+              tx.onabort = () => rej(tx.error);
             });
           } finally {
             db.close();
@@ -362,24 +461,51 @@ async function fetchViaChromeRelay({ mode = 'auto', liveTimeoutMs = 12000 } = {}
       let liveErr = null;
       if (mode === 'live' || mode === 'auto') {
         try {
-          const res = await fetch(spfUrl, {
+          const evRes = await fetch(eventUrl, {
             cache: 'no-store',
             signal: AbortSignal.timeout(liveTimeoutMs)
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const json = await res.json();
-          if (json && json.error === false && Array.isArray(json.data) && json.data.length > 0) {
+          if (!evRes.ok) throw new Error('HTTP ' + evRes.status + ' dari /portal/api/event');
+          const evJson = await evRes.json();
+          const events = Array.isArray(evJson?.data) ? evJson.data.filter((e) => e?.event_id && e?.nama_event) : [];
+          if (!evJson || evJson.error !== false || events.length === 0) {
+            throw new Error(evJson?.message || 'Daftar event BKN kosong');
+          }
+
+          const eventPayloads = await Promise.all(
+            events.map(async (ev) => {
+              const res = await fetch(spfUrl + '/' + encodeURIComponent(ev.event_id), {
+                cache: 'no-store',
+                signal: AbortSignal.timeout(liveTimeoutMs)
+              });
+              if (!res.ok) throw new Error('HTTP ' + res.status + ' pada event ' + ev.nama_event);
+              const json = await res.json();
+              if (!json || json.error !== false || !Array.isArray(json.data)) {
+                throw new Error(json?.message || 'Payload event ' + ev.nama_event + ' tidak valid');
+              }
+              return { event_id: ev.event_id, data: json.data };
+            })
+          );
+
+          const byId = new Map();
+          for (const ep of eventPayloads) {
+            for (const row of ep.data) {
+              if (row && row.id) byId.set(row.id, row);
+            }
+          }
+          const rows = [...byId.values()];
+          if (rows.length > 0) {
             const nowMs = Date.now();
-            await writeIdbCache(json.data, nowMs);
+            await writeEventCachesToIdb(eventPayloads, nowMs);
             const serialized = JSON.stringify({
               source: 'relay-live',
               fetchedAt: new Date(nowMs).toISOString(),
-              rows: json.data
+              rows
             });
             window.__casnhubExport = serialized;
             return JSON.stringify({ ok: true, len: serialized.length });
           }
-          liveErr = json?.message || 'Payload BKN kosong';
+          liveErr = 'Payload gabungan semua event BKN kosong';
         } catch (err) {
           liveErr = err?.message || 'Live fetch gagal';
         }
@@ -571,8 +697,8 @@ async function pingSources() {
   const directPromise = (async () => {
     const t0 = Date.now();
     try {
-      const res = await fetch(SPF_URL, {
-        method: 'HEAD',
+      const res = await fetch(EVENT_URL, {
+        method: 'GET',
         headers: {
           Origin: 'https://sscasn.bkn.go.id',
           Referer: 'https://sscasn.bkn.go.id/'
@@ -627,15 +753,50 @@ async function pingSources() {
               });
               try {
                 if (!db.objectStoreNames.contains('kv')) return JSON.stringify({ count: 0 });
-                const raw = await new Promise((res) => {
-                  const req = db.transaction('kv', 'readonly').objectStore('kv').get('formasi-cache');
-                  req.onsuccess = () => res(req.result);
-                  req.onerror = () => res(null);
+                const keys = await new Promise((res) => {
+                  const req = db.transaction('kv', 'readonly').objectStore('kv').getAllKeys();
+                  req.onsuccess = () => res(Array.isArray(req.result) ? req.result : []);
+                  req.onerror = () => res([]);
                 });
-                const p = typeof raw === 'string' ? JSON.parse(raw) : raw;
+                const cacheKeys = keys.filter((k) => k === 'formasi-cache' || String(k).startsWith('formasi-cache:'));
+                let newestMs = 0;
+                const coveredEvents = new Set();
+                const ids = new Set();
+                const entries = await Promise.all(
+                  cacheKeys.map((k) => new Promise((res) => {
+                    const req = db.transaction('kv', 'readonly').objectStore('kv').get(k);
+                    req.onsuccess = () => res({ key: String(k), raw: req.result });
+                    req.onerror = () => res({ key: String(k), raw: null });
+                  }))
+                );
+                for (const ent of entries) {
+                  if (!ent.key.startsWith('formasi-cache:') || !ent.raw) continue;
+                  const p = typeof ent.raw === 'string' ? JSON.parse(ent.raw) : ent.raw;
+                  const data = Array.isArray(p?.data) ? p.data : Array.isArray(p?.state?.data) ? p.state.data : [];
+                  const ts = p?.fetchedAt ?? p?.state?.fetchedAt ?? 0;
+                  const ms = ts ? Number(new Date(ts).getTime()) || 0 : 0;
+                  if (ms > newestMs) newestMs = ms;
+                  const keyEv = ent.key.slice('formasi-cache:'.length);
+                  if (keyEv) coveredEvents.add(keyEv);
+                  for (const r of data) {
+                    if (r?.id) ids.add(r.id);
+                    if (r?.event_id) coveredEvents.add(String(r.event_id));
+                  }
+                }
+                const leg = entries.find((e) => e.key === 'formasi-cache');
+                if (leg?.raw) {
+                  const p = typeof leg.raw === 'string' ? JSON.parse(leg.raw) : leg.raw;
+                  const data = Array.isArray(p?.data) ? p.data : Array.isArray(p?.state?.data) ? p.state.data : [];
+                  const ts = p?.fetchedAt ?? p?.state?.fetchedAt ?? 0;
+                  const ms = ts ? Number(new Date(ts).getTime()) || 0 : 0;
+                  if (newestMs === 0 && ms > 0) newestMs = ms;
+                  for (const r of data) {
+                    if (r?.id && (!r.event_id || !coveredEvents.has(String(r.event_id)))) ids.add(r.id);
+                  }
+                }
                 return JSON.stringify({
-                  count: Array.isArray(p?.state?.data) ? p.state.data.length : 0,
-                  fetchedAt: p?.state?.fetchedAt ? new Date(p.state.fetchedAt).toISOString() : null
+                  count: ids.size,
+                  fetchedAt: newestMs > 0 ? new Date(newestMs).toISOString() : null
                 });
               } finally { db.close(); }
             })()`,
@@ -727,6 +888,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  EVENT_URL,
   SPF_URL,
   syncState,
   syncCasn,

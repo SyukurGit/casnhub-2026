@@ -65,7 +65,8 @@
       "placement_summary": "Kunci super granular langsung sampai nama Perguruan Tinggi Keagamaan Negeri (76 PTKN), Fakultas, hingga Program Studi.",
       "catatan_kritis": "100% formasi Dosen (5.132 Asisten Ahli S-2/Sp & 708 Lektor S-3/Sub-Sp). Lokasi penempatan mengikat pada kampus PTKN yang dipilih.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_agama_kemenag.webp",
-      "portal_url": "https://casn.kemenag.go.id"
+      "portal_url": "https://casn.kemenag.go.id",
+      "pengumuman_url": "https://kemenag.go.id/informasi/pengumuman-pengadaan-calon-pegawai-negeri-sipil-kementerian-agama-republik-indonesia-tahun-anggaran-2026"
     },
     {
       "slug": "mahkamah-agung-ri",
@@ -80,7 +81,8 @@
       "placement_summary": "100% Pool Nasional berkode jabatan (PTP, CHU, PSTI, CHG, CHT, dll.); pengadilan penempatan (PN/PA/PTUN seluruh Indonesia) ditentukan MA Pusat.",
       "catatan_kritis": "Mencakup 1.600 Calon Hakim (850 Umum, 600 Agama, 150 TUN) & 906 Pengamanan Persidangan SLTA (syarat sertifikat bela diri, belum menikah, tinggi/BMI).",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_mahkamah_agung_ma.webp",
-      "portal_url": "https://www.mahkamahagung.go.id"
+      "portal_url": "https://www.mahkamahagung.go.id",
+      "pengumuman_url": "https://www.mahkamahagung.go.id/media/15383"
     },
     {
       "slug": "kementerian-pendidikan-dasar-dan-menengah",
@@ -92,10 +94,10 @@
       "klaster_prioritas": "Guru & Tenaga Kependidikan (PHTC)",
       "kuota_target_resmi": 3187,
       "default_placement_scope": "UNIT_LOCKED",
-      "placement_summary": "Penempatan unit Sekolah Nasional Terintegrasi (SNT/Sekolah Unggul Garuda), Unit Utama Pusat (UUP), dan UPT.",
-      "catatan_kritis": "1.460 formasi SNT (1.154 Guru fokus PPG Prajabatan non-Dapodik + 306 Teknis) dan 1.727 UUP/UPT. Belum tayang di API SSCASN per 1 Des 2026.",
+      "placement_summary": "Terbagi ke Pool Regional Sekolah Nasional Terintegrasi (SNT Regional I–IV, 1.458 kursi), UPT Provinsi/Vokasi (BBPMP/BPMP/BGTK/KGTK/BBPPMPV/Balai Bahasa), dan Unit Utama Jakarta.",
+      "catatan_kritis": "Live di API SSCASN (3.187 kursi / 1.229 formasi): 1.458 kursi SNT Regional I–IV (termasuk Guru PPG & tenaga teknis), plus 1.729 kursi UPT provinsi/BBPPMPV dan Unit Utama Pusat.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_pendidikan_dasar_dan_menengah_kemendikdasmen.webp",
-      "portal_url": "https://casn.kemendikdasmen.go.id"
+      "portal_url": "https://casn.kemendikdasmen.go.id/"
     },
     {
       "slug": "kementerian-pertanian",
@@ -110,7 +112,8 @@
       "placement_summary": "Tersebar di 169 unit kerja spesifik: Ditjen Pusat di Jakarta serta Balai/UPT di berbagai kota (Singosari, Bandung, Makassar, Medan, Jayapura, dll.).",
       "catatan_kritis": "73 jenis jabatan mulai dari SLTA/SMK sampai S-2 untuk mendukung program swasembada pangan nasional.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_pertanian_kementan.webp",
-      "portal_url": "https://casn.pertanian.go.id"
+      "portal_url": "https://casn.pertanian.go.id",
+      "pengumuman_url": "https://casn.pertanian.go.id/2026/pengumuman/pengumuman-seleksi-pengadaan-calon-pegawai-negeri-sipil-kementerian-pertanian-republik-indonesia-tahun-anggaran-2026"
     },
     {
       "slug": "kementerian-kelautan-dan-perikanan",
@@ -125,7 +128,8 @@
       "placement_summary": "Campuran Kunci UPT/Pelabuhan/Stasiun PSDKP daerah (Sungailiat, Biak, Sorong, Palembang, Bogor) dan Pool Eselon I (DJPB, DJPT, Badan Mutu).",
       "catatan_kritis": "Perhatikan nama lokasi: jika hanya menyebut Ditjen/Badan tanpa nama UPT/kota, penempatan mengikuti distribusi unit kerja di bawah Eselon I tersebut.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_kelautan_dan_perikanan_kkp.webp",
-      "portal_url": "https://ropeg.kkp.go.id"
+      "portal_url": "https://ropeg.kkp.go.id",
+      "pengumuman_url": "https://sdmao.kkp.go.id/"
     },
     {
       "slug": "badan-pengawasan-keuangan-dan-pembangunan",
@@ -155,7 +159,8 @@
       "placement_summary": "Pelamar memilih Unit Eselon I (DJBC, DJP, SETJEN, DJKN, DJPB, dll.); penempatan fisik KPP/KPPBC/pelabuhan di seluruh NKRI ditentukan Pusat.",
       "catatan_kritis": "Didominasi Bea Cukai (898) & Pajak (599). Tersedia formasi SLTA/SMK untuk Petugas Impor/Ekspor/Cukai & Kru Kapal Patroli BC.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_keuangan_kemenkeu.webp",
-      "portal_url": "https://rekrutmen.kemenkeu.go.id"
+      "portal_url": "https://rekrutmen.kemenkeu.go.id",
+      "pengumuman_url": "https://drive.google.com/file/d/1pqq78ZZaKxGykY60JTEuNGXG6ciCBImn/view?usp=sharing"
     },
     {
       "slug": "kejaksaan-republik-indonesia",
@@ -185,7 +190,8 @@
       "placement_summary": "Super granular per unit KPPG Kelas I/II tingkat Kabupaten/Kota (Sabang s.d. Merauke) + Biro/Inspektorat di Kantor Pusat.",
       "catatan_kritis": "15 jabatan teknis/fungsional (D-IV/S-1) di 468 lokasi unik. Setiap formasi mewajibkan Surat Pernyataan Kesediaan Penempatan.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_badan_gizi_nasional_bgn.webp",
-      "portal_url": "https://www.bgn.go.id"
+      "portal_url": "https://www.bgn.go.id",
+      "pengumuman_url": "https://www.bgn.go.id/news/pengumuman/pengumuman-seleksi-cpns-badan-gizi-nasional-tahun-anggaran-2026"
     },
     {
       "slug": "kementerian-hukum",
@@ -218,7 +224,8 @@
       "placement_summary": "Pilih Perwakilan BKKBN tingkat Provinsi (Jatim, Jateng, Aceh, Sulut, Kalbar, dll.), atau UPT Balai Diklat / Direktorat Pusat.",
       "catatan_kritis": "Perhatikan syarat TOEFL >= 450 atau IELTS >= 5.0 (berlaku 2 tahun terakhir, dikecualikan bagi kebutuhan khusus Putra/Putri Papua) pada formasi tertentu.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_kependudukan_dan_pembangunan_keluarga_kemendukbangga.webp",
-      "portal_url": "https://www.bkkbn.go.id"
+      "portal_url": "https://www.bkkbn.go.id",
+      "pengumuman_url": "https://drive.google.com/drive/folders/1h8uxuCdjRXsDqtqodFoHwDGUXQcRk3ui"
     },
     {
       "slug": "kementerian-hak-asasi-manusia",
@@ -251,7 +258,8 @@
       "placement_summary": "Seluruh 68 unit lokasi terstruktur di level Kantor Pusat Kementerian Koperasi (Deputi Pengawasan, Kelembagaan, Pengembangan Usaha/Talenta, Biro).",
       "catatan_kritis": "597 kursi berada di Deputi Bidang Pengawasan Koperasi (~60% total formasi).",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_koperasi_kemenkop.webp",
-      "portal_url": "https://www.kop.go.id"
+      "portal_url": "https://www.kop.go.id",
+      "pengumuman_url": "https://kop.go.id/pengumuman-cpns2026"
     },
     {
       "slug": "badan-pemeriksa-keuangan",
@@ -266,7 +274,7 @@
       "placement_summary": "98,7% kuota (940 kursi) dibagi menjadi 4 Regional Pulau (Jawa, Sumatera, Kalimantan, Sulampua-Bali-Nusra) + 12 kursi Kantor Pusat/Perwakilan Kalsel.",
       "catatan_kritis": "Estimasi gaji tertinggi di SSCASN 2026 (Rp 13,0–19,0 juta). Wajib surat pernyataan bebas masalah hukum & kesediaan tidak mengajukan mutasi.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_badan_pemeriksa_keuangan_bpk.webp",
-      "portal_url": "https://rekrutmen.bpk.go.id"
+      "portal_url": "https://rekrutmen-asn.bpk.go.id/"
     },
     {
       "slug": "kepolisian-negara",
@@ -282,6 +290,7 @@
       "catatan_kritis": "Khusus ASN PNS Polri (513 Teknis, 200 Nakes, 37 Dosen), BUKAN anggota polisi/Akpol/Bintara. Wajib melampirkan SKCK berkelakuan baik.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kepolisian_negara_republik_indonesia_polri.webp",
       "portal_url": "https://sscasn.bkn.go.id/daftar-formasi",
+      "pengumuman_url": "https://drive.google.com/drive/folders/1yAzAmppXB4_e5RJSfW8aWE8ih-iSUCFO?usp=sharing",
       "pengumuman_no": "PENG/33/XI/KEP./2026"
     },
     {
@@ -312,7 +321,8 @@
       "placement_summary": "1 Pool Kantor Pusat BSSN (Jakarta/Depok/Bogor).",
       "catatan_kritis": "100% jabatan Pengadministrasi Perkantoran (SMA IPA/SMK tertentu; Umum & Disabilitas). Wajib tidak buta warna & unggah Scan Rapor Asli.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_badan_siber_dan_sandi_negara_bssn.webp",
-      "portal_url": "https://www.bssn.go.id"
+      "portal_url": "https://www.bssn.go.id",
+      "pengumuman_url": "https://www.bssn.go.id/cpns-bssn-2026/"
     },
     {
       "slug": "kemdiktisaintek",
@@ -372,7 +382,7 @@
       "placement_summary": "Didominasi Kantor Pusat BIN Jakarta Selatan (250 kursi), ditambah Pool Binda seluruh Indonesia (31 kursi) dan kampus STIN Sentul Bogor (19 kursi).",
       "catatan_kritis": "Live di API SSCASN (300 kursi / 202 formasi): 250 kursi Deputi/Setama/Itama Pusat, 31 kursi Binda (Agen/Penata Kelola/Pengolah Data Daerah), dan 19 kursi STIN.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_badan_intelijen_negara_bin.webp",
-      "portal_url": "https://sscasn.bkn.go.id/daftar-formasi",
+      "portal_url": "https://www.bin.go.id/",
       "pengumuman_no": "PENG-01/PANSEL CPNS/XI/2026"
     }
   ]

@@ -507,12 +507,62 @@ const UNIT_GEO_RULES = [
   { re: /\bTATELU\b/i, prov: 'Sulawesi Utara', city: 'Kab. Minahasa Utara' },
   { re: /\bKEJAWANAN\b/i, prov: 'Jawa Barat', city: 'Kota Cirebon' },
 
-  // G. Kementerian Kesehatan — Faskes/Puskesmas/RSUP spesifik
+  // G. Kementerian Kesehatan — Faskes/Puskesmas/RSUP/RSUD Pengampuan lintas provinsi
   { re: /\bKAB\.?\s*PAHUWATO\b|\bPAHUWATO\b/i, prov: 'Gorontalo', city: 'Kab. Pohuwato' },
   { re: /\bTANJUNG\s+BALAI\b/i, prov: 'Sumatera Utara', city: 'Kota Tanjungbalai' },
   { re: /\bIBU\s+KOTA\s+NUSANTARA\b|\bRSUP\s+IKN\b/i, prov: 'Kalimantan Timur', city: 'Kab. Penajam Paser Utara' },
   { re: /\bRATATOTOK\s+BUYAT\b/i, prov: 'Sulawesi Utara', city: 'Kab. Minahasa Tenggara' },
-  { re: /\bRADJIMAN\s+WEDIODININGRAT\b|\bRS\s+UMUM\s+DAERAH\s+LAWANG\b|\bRS\s+RADJIMAN\s+LAWANG\b/i, prov: 'Jawa Timur', city: 'Kab. Malang' }
+  { re: /\bRADJIMAN\s+WEDIODININGRAT\b|\bRS\s+UMUM\s+DAERAH\s+LAWANG\b|\bRS\s+RADJIMAN\s+LAWANG\b/i, prov: 'Jawa Timur', city: 'Kab. Malang' },
+  // Aceh RSUD pengampuan (diampu RSUP H. Adam Malik Medan)
+  { re: /\bDR\.?\s*MUCHTAR\s+HASBI\b/i, prov: 'Aceh', city: 'Kab. Aceh Utara' },
+  { re: /\bH\.?\s*SAHUDIN\s+KUTACANE\b|\bSAHUDIN\s+KUTACANE\b/i, prov: 'Aceh', city: 'Kab. Aceh Tenggara' },
+  { re: /\bSULTAN\s+ABDUL\s+AZIZ\s+SYAH\s+PEUREULAK\b/i, prov: 'Aceh', city: 'Kab. Aceh Timur' },
+  { re: /\bTGK\.?\s*ABDULLAH\s+SYAFII\s+BEUREUNEUN\b/i, prov: 'Aceh', city: 'Kab. Pidie' },
+  // Kalimantan RSUD pengampuan (diampu RS Jakarta: Soeharto Heerdjan, Fatmawati, Persahabatan)
+  { re: /\bAJI\s+MUHAMMAD\s+SALEHUDDIN\s+II\b|\bDAYAKU\s+RAJA\b/i, prov: 'Kalimantan Timur', city: 'Kab. Kutai Kartanegara' },
+  { re: /\bKANUJOSO\s+DJATIWIBOWO\b/i, prov: 'Kalimantan Timur', city: 'Kota Balikpapan' },
+  { re: /\bMANGKU\s+JAYA\s+LINGGANG\b/i, prov: 'Kalimantan Timur', city: 'Kab. Kutai Barat' },
+  { re: /\bMUARA\s+BENGKAL\b|\bSANGKULIRANG\b/i, prov: 'Kalimantan Timur', city: 'Kab. Kutai Timur' },
+  { re: /\bPANGLIMA\s+SEBAYA\b|\bRS\s+UMUM\s+DAERAH\s+KERANG\b/i, prov: 'Kalimantan Timur', city: 'Kab. Paser' },
+  { re: /\bRATU\s+AJI\s+PUTRI\s+BOTUNG\b/i, prov: 'Kalimantan Timur', city: 'Kab. Penajam Paser Utara' },
+  { re: /\bTALISAYAN\b/i, prov: 'Kalimantan Timur', city: 'Kab. Berau' },
+  { re: /\bGERBANG\s+SEHAT\s+MAHULU\b/i, prov: 'Kalimantan Timur', city: 'Kab. Mahakam Ulu' },
+  { re: /\bAKHMAD\s+BERAHIM\b/i, prov: 'Kalimantan Utara', city: 'Kab. Tana Tidung' },
+  { re: /\bDR\.?\s*H\.?\s*JUSUF\s+SK\b/i, prov: 'Kalimantan Utara', city: 'Kota Tarakan' },
+  { re: /\bRS\s+UMUM\s+SEBATIK\b/i, prov: 'Kalimantan Utara', city: 'Kab. Nunukan' },
+  { re: /\bSOEMARNO\s+SOSROATMODJO\b/i, prov: 'Kalimantan Utara', city: 'Kab. Bulungan' },
+  { re: /\bSOEMARNO\s+SOSROAATMOJO\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Kapuas' },
+  { re: /\bHASAN\s+BASRY\s+KANDANGAN\b/i, prov: 'Kalimantan Selatan', city: 'Kab. Hulu Sungai Selatan' },
+  { re: /\bDATU\s+KANDANG\s+HAJI\b/i, prov: 'Kalimantan Selatan', city: 'Kab. Balangan' },
+  { re: /\bDATU\s+SANGGUL\s+RANTAU\b/i, prov: 'Kalimantan Selatan', city: 'Kab. Tapin' },
+  { re: /\bDAMANHURI\s+BARABAI\b/i, prov: 'Kalimantan Selatan', city: 'Kab. Hulu Sungai Tengah' },
+  { re: /\bPAMBALAH\s+BATUNG\b/i, prov: 'Kalimantan Selatan', city: 'Kab. Hulu Sungai Utara' },
+  { re: /\bKH\.?\s*MANSYUR\b/i, prov: 'Kalimantan Selatan', city: 'Kab. Tanah Laut' },
+  { re: /\bSENGAYAM\b/i, prov: 'Kalimantan Selatan', city: 'Kab. Kotabaru' },
+  { re: /\bTUAN\s+BESAR\s+SYARIF\s+IDRUS\b/i, prov: 'Kalimantan Barat', city: 'Kab. Kubu Raya' },
+  { re: /\bBADAU\b|\bPUTUSSIBAU\b|\bSEMITAU\b/i, prov: 'Kalimantan Barat', city: 'Kab. Kapuas Hulu' },
+  { re: /\bRS\s+UMUM\s+DAERAH\s+BELIMBING\b/i, prov: 'Kalimantan Barat', city: 'Kab. Melawi' },
+  { re: /\bSERAWAI\b/i, prov: 'Kalimantan Barat', city: 'Kab. Sintang' },
+  { re: /\bTELUK\s+KERAMAT\b/i, prov: 'Kalimantan Barat', city: 'Kab. Sambas' },
+  { re: /\bSULTAN\s+MUHAMMAD\s+JAMALUDIN\b/i, prov: 'Kalimantan Barat', city: 'Kab. Kayong Utara' },
+  { re: /\bMURJANI\s+SAMPIT\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Kotawaringin Timur' },
+  { re: /\bHANAU\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Seruyan' },
+  { re: /\bJARAGA\s+SASAMEH\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Barito Selatan' },
+  { re: /\bKUALA\s+KURUN\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Gunung Mas' },
+  { re: /\bMAS\s+AMSYAR\s+KASONGAN\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Katingan' },
+  { re: /\bMUARA\s+TEWEH\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Barito Utara' },
+  { re: /\bPURUK\s+CAHU\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Murung Raya' },
+  { re: /\bSULTAN\s+IMANUDDIN\b/i, prov: 'Kalimantan Tengah', city: 'Kab. Kotawaringin Barat' },
+
+  // H. Kemendikdasmen — BBPPMPV / BPPMPV / BP3 / PPSDM
+  { re: /VOKASI\s+BIDANG\s+BANGUNAN\s+DAN\s+LISTRIK/i, prov: 'Sumatera Utara', city: 'Kota Medan' },
+  { re: /VOKASI\s+BIDANG\s+MESIN\s+DAN\s+TEKNIK\s+INDUSTRI/i, prov: 'Jawa Barat', city: 'Kota Cimahi' },
+  { re: /VOKASI\s+BIDANG\s+OTOMOTIF\s+DAN\s+ELEKTRONIKA/i, prov: 'Jawa Timur', city: 'Kota Malang' },
+  { re: /VOKASI\s+BIDANG\s+PERTANIAN/i, prov: 'Jawa Barat', city: 'Kab. Cianjur' },
+  { re: /VOKASI\s+BISNIS\s+DAN\s+PARIWISATA/i, prov: 'Jawa Barat', city: 'Kota Depok' },
+  { re: /VOKASI\s+BIDANG\s+SENI\s+DAN\s+BUDAYA/i, prov: 'Daerah Istimewa Yogyakarta', city: 'Kab. Sleman' },
+  { re: /VOKASI\s+BIDANG\s+KELAUTAN,\s*PERIKANAN,\s*DAN\s+TEKNOLOGI\s+INFORMASI/i, prov: 'Sulawesi Selatan', city: 'Kab. Gowa' },
+  { re: /\bBALAI\s+PENGELOLAAN\s+PENGUJIAN\s+PENDIDIKAN\b/i, prov: 'DKI Jakarta', city: 'Kota Adm. Jakarta Selatan' }
 ];
 
 // Jebakan nama pahlawan/kelurahan pada RSUD Kemenkes yang beririsan dengan nama kota/provinsi lain
@@ -1051,7 +1101,69 @@ function classifyPlacement(instansi, lokasiFormasi, geo) {
     );
   }
 
-  // 20. Fallback for Kemendikdasmen, Kemenkes, Sekolah Rakyat, BIN, Kemenpora, etc.
+  // 19e. Kemendikdasmen -> SNT Regional I-IV vs UPT BBPMP/BPMP/BGTK/KGTK/BBPPMPV/Balai Bahasa vs Pusat Jakarta/Depok
+  if (insLower === 'kementerian pendidikan dasar dan menengah') {
+    const sntMatch = lok.match(/sekolah\s+nasional\s+terintegrasi\s+regional\s+(III\s*&\s*IV|IV|III|II|I)\b/i);
+    if (sntMatch) {
+      const regKey = sntMatch[1].replace(/\s+/g, ' ').toUpperCase();
+      const SNT_REGIONS = {
+        I: {
+          prov: 'Regional Sumatera (SNT)',
+          reg: 'Regional I (Sumatera — 14 titik Kab/Kota)',
+          note: 'Pool Regional I Sekolah Nasional Terintegrasi (SNT): penempatan di unit SNT wilayah Sumatera (Aceh, Sumut, Sumbar, Riau, Jambi, Babel, Lampung).'
+        },
+        II: {
+          prov: 'Regional Jawa & Kalimantan (SNT)',
+          reg: 'Regional II (Jawa & Kalimantan — 11 titik)',
+          note: 'Pool Regional II Sekolah Nasional Terintegrasi (SNT): penempatan di unit SNT wilayah Jawa, Sambas, Tarakan, atau Otorita IKN.'
+        },
+        III: {
+          prov: 'Regional Sulawesi (SNT)',
+          reg: 'Regional III (Sulawesi — 7 titik Kab/Kota)',
+          note: 'Pool Regional III Sekolah Nasional Terintegrasi (SNT): penempatan di unit SNT wilayah Sulawesi (Gowa, Bone Bolango, Donggala, Sigi, Bolmong, Minut, Buton Tengah).'
+        },
+        IV: {
+          prov: 'Regional Maluku, NTT & Papua (SNT)',
+          reg: 'Regional IV (NTT, Maluku & Papua — 5 titik Kab/Kota)',
+          note: 'Pool Regional IV Sekolah Nasional Terintegrasi (SNT): penempatan di unit SNT wilayah NTT (Kupang/Sumba), Maluku Utara (Tidore), dan Papua Selatan (Mappi).'
+        },
+        'III & IV': {
+          prov: 'Regional Sulawesi, Maluku, NTT & Papua (SNT)',
+          reg: 'Regional III & IV (Gabungan Indonesia Timur)',
+          note: 'Pool gabungan Regional III & IV Sekolah Nasional Terintegrasi (SNT): cakupan Sulawesi, Nusa Tenggara Timur, Maluku, dan Papua.'
+        }
+      };
+      const hit = SNT_REGIONS[regKey];
+      if (hit) {
+        return makePlacement('REGIONAL_LOCKED', hit.note, {
+          lokasi_kabupaten: '',
+          city_key: '',
+          lokasi_provinsi: hit.prov,
+          regional_label: hit.reg
+        });
+      }
+    }
+
+    if (/\b(balai\s+(?:besar|pengembangan|pengelolaan|guru|penjaminan|bahasa)|kantor\s+guru\s+dan\s+tenaga\s+kependidikan)\b/i.test(lok)) {
+      return makePlacement('UNIT_LOCKED', `Kunci langsung ke UPT Kemendikdasmen: ${lok}.`, null);
+    }
+
+    if (/pusat\s+pelatihan\s+sumber\s+daya\s+manusia/i.test(lok)) {
+      return makePlacement(
+        'HQ_ONLY',
+        `Kunci unit PPSDM Kemendikdasmen di Bojongsari, Depok (${lok}).`,
+        { lokasi_kabupaten: 'Kota Depok', city_key: 'kota depok', lokasi_provinsi: 'Jawa Barat', regional_label: '' }
+      );
+    }
+
+    return makePlacement(
+      'HQ_ONLY',
+      `Kunci Unit Utama / Direktorat Pusat Kemendikdasmen Jakarta (${lok}).`,
+      { lokasi_kabupaten: 'Kota Adm. Jakarta Pusat', city_key: 'kota adm jakarta pusat', lokasi_provinsi: 'DKI Jakarta', regional_label: '' }
+    );
+  }
+
+  // 20. Fallback for Kemenpora, etc.
   if (geo.lokasi_kabupaten || /balai|rsup|poltekkes|sekolah|upt|bbkk|kab\.|kota /i.test(lok)) {
     return makePlacement('UNIT_LOCKED', `Kunci lokasi/unit penempatan: ${lok}.`, null);
   }
