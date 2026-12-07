@@ -120,7 +120,8 @@ window.CASNStaticApi = (() => {
       return obj;
     });
 
-    return { raw, rows, rowById, getInstansiMeta };
+    const prodiNormSet = new Set((raw.prodis || []).map((p) => p[0]));
+    return { raw, rows, rowById, getInstansiMeta, prodiNormSet };
   }
 
   async function loadSnapshot() {
@@ -135,37 +136,68 @@ window.CASNStaticApi = (() => {
     return snapshotPromise;
   }
 
-  function buildProdiMatcher(snap, rawProdi) {
+  function parseProdiQuery(rawProdi) {
     const clean = normalizeWs(rawProdi);
     if (!clean) return null;
     const upper = clean.toUpperCase();
-    const sp = upper.indexOf(' ');
-    const prefix = sp > 0 ? upper.slice(0, sp) : '';
-    const hasPrefix = /^(SLTA|SMA|SMK|D-?III|D-?IV|S-?1|S-?2|S-?3|PROFESI|DIPLOMA)$/.test(prefix);
-    let targetJenjang = '';
-    if (hasPrefix) {
-      targetJenjang =
-        prefix === 'D-III' || prefix === 'DIII' ? 'D-III'
-          : prefix === 'D-IV' || prefix === 'DIV' ? 'D-IV'
-            : prefix === 'S-1' || prefix === 'S1' ? 'S-1'
-              : prefix === 'S-2' || prefix === 'S2' ? 'S-2'
-                : prefix === 'S-3' || prefix === 'S3' ? 'S-3'
-                  : prefix === 'PROFESI' ? 'Profesi'
-                    : '';
+    const m = upper.match(/^(SLTA\/SMK|SLTA|SMA|SMK|DIPLOMA\s*(?:III|3|IV|4)|D-?(?:III|3|IV|4)|S-?[123]|PROFESI)\b(.*)$/);
+    if (!m) {
+      return { canonUpper: upper, targetJenjang: '', rest: upper, hasPrefix: false };
     }
+
+    const rawPrefix = m[1].replace(/\s+/g, ' ');
+    const rest = normalizeWs(m[2] || '');
+    let canonPrefix = rawPrefix;
+    let targetJenjang = '';
+
+    if (/^S-?1$/.test(rawPrefix)) {
+      canonPrefix = 'S-1';
+      targetJenjang = 'S-1';
+    } else if (/^S-?2$/.test(rawPrefix)) {
+      canonPrefix = 'S-2';
+      targetJenjang = 'S-2';
+    } else if (/^S-?3$/.test(rawPrefix)) {
+      canonPrefix = 'S-3';
+      targetJenjang = 'S-3';
+    } else if (/^(D-?III|D-?3|DIPLOMA\s*(?:III|3))$/.test(rawPrefix)) {
+      canonPrefix = 'D-III';
+      targetJenjang = 'D-III';
+    } else if (/^(D-?IV|D-?4|DIPLOMA\s*(?:IV|4))$/.test(rawPrefix)) {
+      canonPrefix = 'D-IV';
+      targetJenjang = 'D-IV';
+    } else if (rawPrefix === 'PROFESI') {
+      canonPrefix = 'PROFESI';
+      targetJenjang = 'Profesi';
+    } else {
+      targetJenjang = 'SLTA/SMK';
+    }
+
+    const canonUpper = rest ? `${canonPrefix} ${rest}` : canonPrefix;
+    return { canonUpper, targetJenjang, rest, hasPrefix: true };
+  }
+
+  function buildProdiMatcher(snap, rawProdi) {
+    const parsed = parseProdiQuery(rawProdi);
+    if (!parsed) return null;
 
     const matchedIds = new Set();
     const prodis = snap.raw.prodis;
+    const isExact = Boolean(parsed.hasPrefix && parsed.targetJenjang && snap.prodiNormSet.has(parsed.canonUpper));
+
     for (let i = 0; i < prodis.length; i += 1) {
       const pNorm = prodis[i][0];
       const pJenjang = prodis[i][2];
       let ok = false;
-      if (hasPrefix && targetJenjang) {
-        ok = pNorm === upper || (pNorm.includes('SEMUA JURUSAN') && pJenjang === targetJenjang);
-      } else if (hasPrefix) {
-        ok = pNorm === upper || pNorm.includes(upper);
+      if (parsed.hasPrefix && parsed.targetJenjang) {
+        if (isExact) {
+          ok = pNorm === parsed.canonUpper || (pNorm.includes('SEMUA JURUSAN') && pJenjang === parsed.targetJenjang);
+        } else if (parsed.rest) {
+          ok = pJenjang === parsed.targetJenjang && (pNorm.includes(parsed.rest) || pNorm.includes('SEMUA JURUSAN'));
+        } else {
+          ok = pJenjang === parsed.targetJenjang;
+        }
       } else {
-        ok = pNorm.includes(upper);
+        ok = pNorm.includes(parsed.canonUpper);
       }
       if (ok) matchedIds.add(i);
     }
@@ -178,7 +210,7 @@ window.CASNStaticApi = (() => {
     return (row) => row.pi.some((idx) => matchedIds.has(idx));
   }
 
-  function filterRows(snap, filters = {}) {
+  function prepareFilterSpec(snap, filters = {}) {
     const cleanEvent = normalizeWs(filters.event ?? snap.raw.activeEvent);
     const filterAllEvents = !cleanEvent || cleanEvent.toUpperCase() === 'ALL';
     const tokens = tokenizeSearch(filters.q);
@@ -200,35 +232,164 @@ window.CASNStaticApi = (() => {
     const minSalary = Number.parseInt(filters.gaji_min, 10);
     const hasMinSalary = Number.isFinite(minSalary) && minSalary > 0;
 
+    return {
+      cleanEvent, filterAllEvents, tokens, cleanScope,
+      cleanInstansi, insTargetSlug, insTargetLower,
+      validPlacement, cleanJenjang, prodiMatchFn, cleanProv, cleanJenis,
+      strFilter, disabOnly, minSalary, hasMinSalary
+    };
+  }
+
+  function matchesBaseFilters(r, spec) {
+    if (!spec.filterAllEvents && r.nama_event !== spec.cleanEvent) return false;
+    if (spec.strFilter === 1 && !r.is_butuh_str) return false;
+    if (spec.strFilter === 0 && r.is_butuh_str) return false;
+    if (spec.disabOnly && !r.is_disabilitas) return false;
+    if (spec.hasMinSalary && r.penghasilan_max < spec.minSalary) return false;
+    if (spec.prodiMatchFn && !spec.prodiMatchFn(r)) return false;
+
+    if (spec.tokens.length > 0) {
+      const hay = spec.cleanScope === 'all' ? r._sAll : spec.cleanScope === 'bidang_desc' ? r._sBidangDesc : r._sBidang;
+      for (const tok of spec.tokens) {
+        if (!hay.includes(' ' + tok)) return false;
+      }
+    }
+    return true;
+  }
+
+  function filterRows(snap, filters = {}) {
+    const spec = prepareFilterSpec(snap, filters);
     const matched = [];
     for (const r of snap.rows) {
-      if (!filterAllEvents && r.nama_event !== cleanEvent) continue;
-      if (cleanInstansi && r.instansi_slug !== insTargetSlug && r.instansi.toLowerCase() !== insTargetLower) continue;
-      if (validPlacement && r.placement_scope !== validPlacement) continue;
-      if (cleanJenjang && !r.jenjangSet.has(cleanJenjang)) continue;
-      if (cleanProv && r.lokasi_provinsi !== cleanProv) continue;
-      if (cleanJenis && r.jenis_formasi !== cleanJenis) continue;
-      if (strFilter === 1 && !r.is_butuh_str) continue;
-      if (strFilter === 0 && r.is_butuh_str) continue;
-      if (disabOnly && !r.is_disabilitas) continue;
-      if (hasMinSalary && r.penghasilan_max < minSalary) continue;
-      if (prodiMatchFn && !prodiMatchFn(r)) continue;
-
-      if (tokens.length > 0) {
-        const hay = cleanScope === 'all' ? r._sAll : cleanScope === 'bidang_desc' ? r._sBidangDesc : r._sBidang;
-        let ok = true;
-        for (const tok of tokens) {
-          if (!hay.includes(' ' + tok)) {
-            ok = false;
-            break;
-          }
-        }
-        if (!ok) continue;
-      }
-
+      if (!matchesBaseFilters(r, spec)) continue;
+      if (spec.cleanInstansi && r.instansi_slug !== spec.insTargetSlug && r.instansi.toLowerCase() !== spec.insTargetLower) continue;
+      if (spec.validPlacement && r.placement_scope !== spec.validPlacement) continue;
+      if (spec.cleanJenjang && !r.jenjangSet.has(spec.cleanJenjang)) continue;
+      if (spec.cleanProv && r.lokasi_provinsi !== spec.cleanProv) continue;
+      if (spec.cleanJenis && r.jenis_formasi !== spec.cleanJenis) continue;
       matched.push(r);
     }
-    return { matched, tokens };
+    return { matched, tokens: spec.tokens };
+  }
+
+  function filterAndFacetRows(snap, filters = {}) {
+    const spec = prepareFilterSpec(snap, filters);
+    const matched = [];
+    let totalKebutuhan = 0;
+
+    const pMap = new Map();
+    const provMap = new Map();
+    const insMap = new Map();
+    const jenMap = new Map(snap.raw.jenjangOrder.map((j) => [j, { name: j, kuota: 0, rows: 0 }]));
+    const jfMap = new Map();
+
+    for (const r of snap.rows) {
+      if (!matchesBaseFilters(r, spec)) continue;
+
+      const okIns = !spec.cleanInstansi || r.instansi_slug === spec.insTargetSlug || r.instansi.toLowerCase() === spec.insTargetLower;
+      const okPl = !spec.validPlacement || r.placement_scope === spec.validPlacement;
+      const okJen = !spec.cleanJenjang || r.jenjangSet.has(spec.cleanJenjang);
+      const okProv = !spec.cleanProv || r.lokasi_provinsi === spec.cleanProv;
+      const okJf = !spec.cleanJenis || r.jenis_formasi === spec.cleanJenis;
+
+      const fails = (!okIns ? 1 : 0) + (!okPl ? 1 : 0) + (!okJen ? 1 : 0) + (!okProv ? 1 : 0) + (!okJf ? 1 : 0);
+      if (fails > 1) continue;
+
+      if (fails === 0) {
+        matched.push(r);
+        totalKebutuhan += r.jumlah;
+      }
+
+      if (okIns && okJen && okProv && okJf) {
+        const cur = pMap.get(r.placement_scope) || { rows: 0, kuota: 0 };
+        cur.rows += 1;
+        cur.kuota += r.jumlah;
+        pMap.set(r.placement_scope, cur);
+      }
+
+      if (okIns && okPl && okJen && okJf && r.lokasi_provinsi) {
+        let cur = provMap.get(r.lokasi_provinsi);
+        if (!cur) {
+          cur = { name: r.lokasi_provinsi, group: r.wilayah_group, rows: 0, kuota: 0 };
+          provMap.set(r.lokasi_provinsi, cur);
+        }
+        cur.rows += 1;
+        cur.kuota += r.jumlah;
+      }
+
+      if (okPl && okJen && okProv && okJf) {
+        let cur = insMap.get(r.instansi_slug);
+        if (!cur) {
+          const meta = snap.getInstansiMeta(r.instansi_slug || r.instansi);
+          cur = {
+            instansi_slug: r.instansi_slug,
+            instansi: r.instansi,
+            singkatan: meta?.singkatan || '',
+            kategori: meta?.kategori || 'kementerian',
+            logo_url: meta?.logo_url || '',
+            rows: 0,
+            jabSet: new Set(),
+            kuota: 0
+          };
+          insMap.set(r.instansi_slug, cur);
+        }
+        cur.rows += 1;
+        cur.kuota += r.jumlah;
+        cur.jabSet.add(r.nama_jabatan);
+      }
+
+      if (okIns && okPl && okProv && okJf) {
+        for (const j of r.jenjang) {
+          const entry = jenMap.get(j);
+          if (entry) {
+            entry.rows += 1;
+            entry.kuota += r.jumlah;
+          }
+        }
+      }
+
+      if (okIns && okPl && okJen && okProv) {
+        const cur = jfMap.get(r.jenis_formasi) || { name: r.jenis_formasi, rows: 0, kuota: 0 };
+        cur.rows += 1;
+        cur.kuota += r.jumlah;
+        jfMap.set(r.jenis_formasi, cur);
+      }
+    }
+
+    const placements = Object.values(snap.raw.placementScopes).map((meta) => ({
+      scope: meta.code,
+      label: meta.label,
+      shortLabel: meta.shortLabel,
+      rows: pMap.get(meta.code)?.rows || 0,
+      kuota: pMap.get(meta.code)?.kuota || 0
+    }));
+
+    const provinces = [...provMap.values()].sort(
+      (a, b) => (b.name === 'Aceh') - (a.name === 'Aceh') || b.kuota - a.kuota || a.name.localeCompare(b.name, 'id')
+    );
+
+    const instansi = [...insMap.values()]
+      .map((x) => ({
+        instansi_slug: x.instansi_slug,
+        instansi: x.instansi,
+        singkatan: x.singkatan,
+        kategori: x.kategori,
+        logo_url: x.logo_url,
+        rows: x.rows,
+        jabatan_count: x.jabSet.size,
+        kuota: x.kuota
+      }))
+      .sort((a, b) => b.kuota - a.kuota || a.instansi.localeCompare(b.instansi));
+
+    const jenjang = [...jenMap.values()];
+    const jenisFormasi = [...jfMap.values()].sort((a, b) => b.kuota - a.kuota);
+
+    return {
+      matched,
+      totalKebutuhan,
+      tokens: spec.tokens,
+      facets: { placements, provinces, instansi, jenjang, jenisFormasi }
+    };
   }
 
   function toSummaryDto(r) {
@@ -272,93 +433,58 @@ window.CASNStaticApi = (() => {
     };
   }
 
-  function computeFacets(snap, filters) {
-    const pMap = new Map();
-    for (const r of filterRows(snap, { ...filters, placement: '' }).matched) {
-      const cur = pMap.get(r.placement_scope) || { rows: 0, kuota: 0 };
-      cur.rows += 1;
-      cur.kuota += r.jumlah;
-      pMap.set(r.placement_scope, cur);
-    }
-    const placements = Object.values(snap.raw.placementScopes).map((meta) => ({
-      scope: meta.code,
-      label: meta.label,
-      shortLabel: meta.shortLabel,
-      rows: pMap.get(meta.code)?.rows || 0,
-      kuota: pMap.get(meta.code)?.kuota || 0
-    }));
-
-    const provMap = new Map();
-    for (const r of filterRows(snap, { ...filters, provinsi: '' }).matched) {
-      if (!r.lokasi_provinsi) continue;
-      let cur = provMap.get(r.lokasi_provinsi);
-      if (!cur) {
-        cur = { name: r.lokasi_provinsi, group: r.wilayah_group, rows: 0, kuota: 0 };
-        provMap.set(r.lokasi_provinsi, cur);
-      }
-      cur.rows += 1;
-      cur.kuota += r.jumlah;
-    }
-    const provinces = [...provMap.values()].sort(
-      (a, b) => (b.name === 'Aceh') - (a.name === 'Aceh') || b.kuota - a.kuota || a.name.localeCompare(b.name, 'id')
-    );
-
-    const insMap = new Map();
-    for (const r of filterRows(snap, { ...filters, instansi: '' }).matched) {
-      let cur = insMap.get(r.instansi_slug);
-      if (!cur) {
-        const meta = snap.getInstansiMeta(r.instansi_slug || r.instansi);
-        cur = {
-          instansi_slug: r.instansi_slug,
-          instansi: r.instansi,
-          singkatan: meta?.singkatan || '',
-          kategori: meta?.kategori || 'kementerian',
-          logo_url: meta?.logo_url || '',
-          rows: 0,
-          jabSet: new Set(),
-          kuota: 0
-        };
-        insMap.set(r.instansi_slug, cur);
-      }
-      cur.rows += 1;
-      cur.kuota += r.jumlah;
-      cur.jabSet.add(r.nama_jabatan);
-    }
-    const instansi = [...insMap.values()]
-      .map((x) => ({
-        instansi_slug: x.instansi_slug,
-        instansi: x.instansi,
-        singkatan: x.singkatan,
-        kategori: x.kategori,
-        logo_url: x.logo_url,
-        rows: x.rows,
-        jabatan_count: x.jabSet.size,
-        kuota: x.kuota
-      }))
-      .sort((a, b) => b.kuota - a.kuota || a.instansi.localeCompare(b.instansi));
-
-    const jenMap = new Map(snap.raw.jenjangOrder.map((j) => [j, { name: j, kuota: 0, rows: 0 }]));
-    for (const r of filterRows(snap, { ...filters, jenjang: '' }).matched) {
-      for (const j of r.jenjang) {
-        const entry = jenMap.get(j);
-        if (entry) {
-          entry.rows += 1;
-          entry.kuota += r.jumlah;
+  function sortMatchedRows(matched, sort, tokens = []) {
+    const s = String(sort || 'kuota_desc');
+    matched.sort((a, b) => {
+      if (s === 'relevance' && tokens.length > 0) {
+        let sa = 0;
+        let sb = 0;
+        for (const tok of tokens) {
+          if (a._sJabatan.includes(' ' + tok)) sa += 2;
+          if (b._sJabatan.includes(' ' + tok)) sb += 2;
         }
+        if (sb !== sa) return sb - sa;
+      } else if (s === 'gaji_desc') {
+        if (b.penghasilan_max !== a.penghasilan_max) return b.penghasilan_max - a.penghasilan_max;
+        if (b.penghasilan_min !== a.penghasilan_min) return b.penghasilan_min - a.penghasilan_min;
+      } else if (s === 'gaji_asc') {
+        const va = a.penghasilan_max <= 0 ? 999999999 : a.penghasilan_min;
+        const vb = b.penghasilan_max <= 0 ? 999999999 : b.penghasilan_min;
+        if (va !== vb) return va - vb;
+      } else if (s === 'prodi_asc') {
+        const pa = a.prodi_count <= 0 ? 9999 : a.prodi_count;
+        const pb = b.prodi_count <= 0 ? 9999 : b.prodi_count;
+        if (pa !== pb) return pa - pb;
+      } else if (s === 'instansi_asc') {
+        const c1 = a.instansi.localeCompare(b.instansi);
+        if (c1 !== 0) return c1;
+        const c2 = a.nama_jabatan.localeCompare(b.nama_jabatan);
+        if (c2 !== 0) return c2;
       }
-    }
-    const jenjang = [...jenMap.values()];
+      if (b.jumlah !== a.jumlah) return b.jumlah - a.jumlah;
+      if (b.penghasilan_max !== a.penghasilan_max) return b.penghasilan_max - a.penghasilan_max;
+      return a.instansi.localeCompare(b.instansi);
+    });
+  }
 
-    const jfMap = new Map();
-    for (const r of filterRows(snap, { ...filters, jenis_formasi: '' }).matched) {
-      const cur = jfMap.get(r.jenis_formasi) || { name: r.jenis_formasi, rows: 0, kuota: 0 };
-      cur.rows += 1;
-      cur.kuota += r.jumlah;
-      jfMap.set(r.jenis_formasi, cur);
-    }
-    const jenisFormasi = [...jfMap.values()].sort((a, b) => b.kuota - a.kuota);
-
-    return { placements, provinces, instansi, jenjang, jenisFormasi };
+  function extractFormasiFilters(sp, defaultEvent) {
+    return {
+      event: sp.get('event') ?? defaultEvent,
+      q: sp.get('q') || '',
+      search_scope: sp.get('search_scope') || 'bidang',
+      instansi: sp.get('instansi') || '',
+      placement: sp.get('placement') || '',
+      jenjang: sp.get('jenjang') || '',
+      prodi: sp.get('prodi') || '',
+      provinsi: sp.get('provinsi') || '',
+      jenis_formasi: sp.get('jenis_formasi') || '',
+      str: sp.get('str') || '',
+      disabilitas: sp.get('disabilitas') || '',
+      gaji_min: sp.get('gaji_min') || '',
+      sort: sp.get('sort') || 'kuota_desc',
+      page: sp.get('page') || '1',
+      limit: sp.get('limit') || '20'
+    };
   }
 
   function computeConflictDiagnostics(snap, filters, total) {
@@ -439,6 +565,11 @@ window.CASNStaticApi = (() => {
     if (filters.str === '1' || filters.str === '0' || filters.disabilitas === '1') {
       candidates.push({ id: 'drop_syarat', label: 'Lepas filter Syarat & Akses', patch: { str: '', disabilitas: '', syaratFilter: '' } });
     }
+    const minSalary = Number.parseInt(filters.gaji_min, 10);
+    if (Number.isFinite(minSalary) && minSalary > 0) {
+      const jt = (minSalary / 1000000).toFixed(1).replace(/\.0$/, '');
+      candidates.push({ id: 'drop_gaji', label: `Lepas gaji minimal (Rp ${jt} jt)`, patch: { gaji_min: '' } });
+    }
     if (cleanQ) {
       candidates.push({ id: 'drop_q', label: `Hapus kata bidang "${cleanQ}"`, patch: { q: '' } });
       if (cleanScope !== 'all') {
@@ -464,68 +595,17 @@ window.CASNStaticApi = (() => {
   }
 
   function searchFormasi(snap, sp) {
-    const filters = {
-      event: sp.get('event') ?? snap.raw.activeEvent,
-      q: sp.get('q') || '',
-      search_scope: sp.get('search_scope') || 'bidang',
-      instansi: sp.get('instansi') || '',
-      placement: sp.get('placement') || '',
-      jenjang: sp.get('jenjang') || '',
-      prodi: sp.get('prodi') || '',
-      provinsi: sp.get('provinsi') || '',
-      jenis_formasi: sp.get('jenis_formasi') || '',
-      str: sp.get('str') || '',
-      disabilitas: sp.get('disabilitas') || '',
-      gaji_min: sp.get('gaji_min') || '',
-      sort: sp.get('sort') || 'kuota_desc',
-      page: sp.get('page') || '1',
-      limit: sp.get('limit') || '20'
-    };
-
+    const filters = extractFormasiFilters(sp, snap.raw.activeEvent);
     const safePage = Math.max(1, Number.parseInt(filters.page, 10) || 1);
     const safeLimit = Math.min(100, Math.max(5, Number.parseInt(filters.limit, 10) || 20));
-    const { matched, tokens } = filterRows(snap, filters);
+    const { matched, totalKebutuhan, tokens, facets } = filterAndFacetRows(snap, filters);
 
-    let totalKebutuhan = 0;
-    for (const r of matched) totalKebutuhan += r.jumlah;
     const total = matched.length;
     const totalPages = Math.max(1, Math.ceil(total / safeLimit));
-
-    const sort = String(filters.sort || 'kuota_desc');
-    matched.sort((a, b) => {
-      if (sort === 'relevance' && tokens.length > 0) {
-        let sa = 0;
-        let sb = 0;
-        for (const tok of tokens) {
-          if (a._sJabatan.includes(' ' + tok)) sa += 2;
-          if (b._sJabatan.includes(' ' + tok)) sb += 2;
-        }
-        if (sb !== sa) return sb - sa;
-      } else if (sort === 'gaji_desc') {
-        if (b.penghasilan_max !== a.penghasilan_max) return b.penghasilan_max - a.penghasilan_max;
-        if (b.penghasilan_min !== a.penghasilan_min) return b.penghasilan_min - a.penghasilan_min;
-      } else if (sort === 'gaji_asc') {
-        const va = a.penghasilan_max <= 0 ? 999999999 : a.penghasilan_min;
-        const vb = b.penghasilan_max <= 0 ? 999999999 : b.penghasilan_min;
-        if (va !== vb) return va - vb;
-      } else if (sort === 'prodi_asc') {
-        const pa = a.prodi_count <= 0 ? 9999 : a.prodi_count;
-        const pb = b.prodi_count <= 0 ? 9999 : b.prodi_count;
-        if (pa !== pb) return pa - pb;
-      } else if (sort === 'instansi_asc') {
-        const c1 = a.instansi.localeCompare(b.instansi);
-        if (c1 !== 0) return c1;
-        const c2 = a.nama_jabatan.localeCompare(b.nama_jabatan);
-        if (c2 !== 0) return c2;
-      }
-      if (b.jumlah !== a.jumlah) return b.jumlah - a.jumlah;
-      if (b.penghasilan_max !== a.penghasilan_max) return b.penghasilan_max - a.penghasilan_max;
-      return a.instansi.localeCompare(b.instansi);
-    });
+    sortMatchedRows(matched, filters.sort, tokens);
 
     const offset = (safePage - 1) * safeLimit;
     const paged = matched.slice(offset, offset + safeLimit).map(toSummaryDto);
-    const facets = computeFacets(snap, filters);
     const diagnostics = computeConflictDiagnostics(snap, filters, total);
 
     return {
@@ -945,21 +1025,32 @@ window.CASNStaticApi = (() => {
   }
 
   function searchProdiOptions(snap, sp) {
-    const cleanEvent = normalizeWs(sp.get('event') ?? snap.raw.activeEvent);
-    const isAll = !cleanEvent || cleanEvent.toUpperCase() === 'ALL';
-    const cleanInstansi = normalizeWs(sp.get('instansi') || '');
-    const insMeta = cleanInstansi ? snap.getInstansiMeta(cleanInstansi) : null;
-    const targetSlug = insMeta ? insMeta.slug : cleanInstansi.toLowerCase();
-    const cleanQ = normalizeWs(sp.get('q') || '').toUpperCase();
+    const filters = extractFormasiFilters(sp, snap.raw.activeEvent);
+    filters.q = sp.get('bidang_q') || '';
+    filters.prodi = '';
+    const cleanJenjang = normalizeWs(filters.jenjang);
+    const parsedProdi = parseProdiQuery(sp.get('q') || '');
     const safeLimit = Math.min(100, Math.max(10, Number.parseInt(sp.get('limit') || '50', 10) || 50));
 
+    const { matched } = filterRows(snap, filters);
     const agg = new Map();
-    for (const r of snap.rows) {
-      if (!isAll && r.nama_event !== cleanEvent) continue;
-      if (cleanInstansi && r.instansi_slug !== targetSlug) continue;
+    for (const r of matched) {
       for (const pIdx of r.pi) {
         const pTuple = snap.raw.prodis[pIdx];
-        if (cleanQ && !pTuple[0].includes(cleanQ)) continue;
+        if (cleanJenjang && pTuple[2] !== cleanJenjang && pTuple[2] !== '') continue;
+        if (parsedProdi) {
+          const pNorm = pTuple[0];
+          const pJenjang = pTuple[2];
+          let ok = false;
+          if (parsedProdi.targetJenjang && parsedProdi.rest) {
+            ok = pNorm.includes(parsedProdi.canonUpper) || (pJenjang === parsedProdi.targetJenjang && (pNorm.includes(parsedProdi.rest) || pNorm.includes('SEMUA JURUSAN')));
+          } else if (parsedProdi.targetJenjang && !parsedProdi.rest) {
+            ok = pJenjang === parsedProdi.targetJenjang;
+          } else {
+            ok = pNorm.includes(parsedProdi.canonUpper);
+          }
+          if (!ok) continue;
+        }
         let cur = agg.get(pTuple[0]);
         if (!cur) {
           cur = { prodi_norm: pTuple[0], prodi_nama: pTuple[1], jenjang: pTuple[2], formasi_count: 0, total_kuota: 0 };
@@ -986,22 +1077,9 @@ window.CASNStaticApi = (() => {
   async function exportCsv(queryString) {
     const snap = await loadSnapshot();
     const sp = new URLSearchParams(queryString || '');
-    const filters = {
-      event: sp.get('event') ?? snap.raw.activeEvent,
-      q: sp.get('q') || '',
-      search_scope: sp.get('search_scope') || 'bidang',
-      instansi: sp.get('instansi') || '',
-      placement: sp.get('placement') || '',
-      jenjang: sp.get('jenjang') || '',
-      prodi: sp.get('prodi') || '',
-      provinsi: sp.get('provinsi') || '',
-      jenis_formasi: sp.get('jenis_formasi') || '',
-      str: sp.get('str') || '',
-      disabilitas: sp.get('disabilitas') || '',
-      gaji_min: sp.get('gaji_min') || ''
-    };
-    const { matched } = filterRows(snap, filters);
-    matched.sort((a, b) => b.jumlah - a.jumlah || a.instansi.localeCompare(b.instansi) || a.nama_jabatan.localeCompare(b.nama_jabatan));
+    const filters = extractFormasiFilters(sp, snap.raw.activeEvent);
+    const { matched, tokens } = filterRows(snap, filters);
+    sortMatchedRows(matched, filters.sort, tokens);
 
     const header = [
       'Instansi', 'Jabatan', 'Kuota', 'Jenis Formasi', 'Sistem Penempatan',

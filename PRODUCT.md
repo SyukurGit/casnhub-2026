@@ -12,7 +12,7 @@ Pelamar CASN / CPNS Nasional 2026 di Indonesia (lulusan SLTA/SMK, D-III, D-IV, S
 
 ## Product Purpose
 
-Katalog formasi dan auditor penempatan CASN 2026 berbasis data resmi BKN yang akurat tanpa duplikasi kuota (`12.088` formasi, `2.614` program studi ternormalisasi), sekaligus menghubungkan pelamar langsung ke portal dan dokumen pengumuman PDF resmi pada instansi berpola penempatan tertutup atau berkode kluster. Berjalan ganda sebagai server lokal Node.js/SQLite FTS5 dengan jalur sinkronisasi BKN serta arsip statis 24/7 untuk GitHub Pages.
+Katalog formasi dan auditor penempatan CASN 2026 berbasis data resmi BKN yang akurat tanpa duplikasi kuota (`28.683` formasi CASN Nasional + `2.012` Sekolah Rakyat, `4.472` program studi ternormalisasi), sekaligus menghubungkan pelamar langsung ke portal dan dokumen pengumuman PDF resmi pada instansi berpola penempatan tertutup atau berkode kluster. Berjalan ganda sebagai server lokal Node.js/SQLite FTS5 dengan jalur sinkronisasi BKN serta arsip statis 24/7 untuk GitHub Pages.
 
 ## Positioning
 
@@ -30,8 +30,8 @@ Berbeda dari pencarian standar SSCASN atau agregator lowongan biasa:
 
 ## Capabilities and Constraints
 
-- Mempertahankan penuh struktur & tata letak utama model awal CASNHub (susunan navbar, ringkasan KPI & rekonsiliasi, filter cepat jenjang & sistem penempatan, panel filter terstruktur, tabel/kartu, modal instansi, serta 4 halaman `index.html`, `instansi.html`, `detail.html`, `instansi-detail.html`), seluruh `12.088` baris formasi, pencocokan 2.614 program studi, audit rekonsiliasi 24 instansi terhadap target `154.052` kursi, ekspor CSV, sinkronisasi URL query, serta dukungan mode Terang (Light) dan Gelap (Dark).
-- Perombakan berfokus pada palet warna & gradasi yang lebih adem (`Nordic Slate & Azure`: kanvas terang sejuk `#F5F7FA` / mode gelap Deep Navy bersih `#0B1120`, header slate tenang, aksen biru-toska & Amber/Rose terkendali), bundling font lokal **Plus Jakarta Sans** + **JetBrains Mono**, pengurangan kebisingan warna chip, penghapusan border bertumpuk/putus-putus, serta penataan bingkai logo aman di Dark Mode.
+- Mempertahankan penuh struktur & tata letak utama model awal CASNHub (susunan navbar, ringkasan KPI & rekonsiliasi, filter cepat jenjang & sistem penempatan, panel 9 filter terstruktur termasuk Gaji Minimum & Autocomplete Prodi sinkron filter aktif, tabel/kartu, modal instansi, serta 4 halaman `index.html`, `instansi.html`, `detail.html`, `instansi-detail.html`), seluruh baris formasi, pencocokan program studi, audit rekonsiliasi 24 instansi terhadap target `154.052` kursi, ekspor CSV, sinkronisasi URL query, serta dukungan mode Terang (Light) dan Gelap (Dark).
+- Palet warna **Executive Carbon & Ocean-Teal** (kanvas terang sejuk `#F5F7FA` / mode gelap Deep Carbon bersih `#0B0F17`, header ocean-navy tenang, aksen biru-laut & teal-emerald serta Amber terkendali khusus Kluster), bundling font lokal **Plus Jakarta Sans** + **JetBrains Mono**, pengurangan kebisingan warna chip, penghapusan border bertumpuk/putus-putus, serta penataan bingkai logo aman di Dark Mode.
 - Harus tetap kompatibel dengan arsitektur ganda: backend Node.js + SQLite FTS5 (`server.js`, `db.js`) dan generator snapshot statis tanpa server (`export-static.js`, `static-api.js` untuk `dist/` / GitHub Pages).
 - Menghindari ketergantungan aset berat eksternal; font lokal woff2 tetap bekerja offline/mandiri di bundle statis.
 
@@ -42,7 +42,7 @@ Berbeda dari pencarian standar SSCASN atau agregator lowongan biasa:
 
 ## Evidence on Hand
 
-- `data/casnhub.db`: `12.088` total baris formasi (`10.076` baris / `116.399` kursi untuk event `Seleksi CASN Nasional 2026`), `2.614` program studi unik ternormalisasi, `19/24` instansi target sudah memiliki data live di snapshot.
+- `data/casnhub.db`: `30.695` total baris formasi (`28.683` baris / `142.954` kursi untuk event `Seleksi CASN Nasional 2026`), `4.472` program studi unik ternormalisasi, `23/24` instansi target sudah memiliki data live di snapshot.
 - `data/instansi-2026.json`: Registry resmi 24 instansi pusat target `154.052` kursi (`118.208` PHTC + `35.844` prioritas lainnya), termasuk ringkasan sistem penempatan, catatan kritis, logo resmi, dan URL portal/pengumuman.
 - `dist/data/snapshot.json`: Bundel data terkompresi/interned untuk tayangan statis 24/7 di GitHub Pages (`SyukurGit/casnhub-2026`).
 

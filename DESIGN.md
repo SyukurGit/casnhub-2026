@@ -1,38 +1,39 @@
 ---
 name: CASNHub 2026
-description: Nordic Slate & Azure archival intelligence system for Indonesian CASN 2026 vacancies and quota audits
+description: Executive Carbon & Ocean-Teal archival intelligence system for Indonesian CASN 2026 vacancies and quota audits
 colors:
-  primary-cobalt: "#2563EB"
-  primary-cobalt-hover: "#1D4ED8"
+  primary-ocean: "#0369A1"
+  primary-ocean-hover: "#075985"
+  primary-teal: "#0F766E"
   accent-sky: "#0EA5E9"
-  accent-ocean: "#0369A1"
-  shell-obsidian: "#0F172A"
-  shell-slate-mid: "#17253B"
-  shell-slate: "#1C2F4C"
-  porcelain-canvas: "#F4F6FA"
+  accent-teal: "#14B8A6"
+  shell-obsidian: "#070B12"
+  shell-navy-mid: "#0E1726"
+  shell-navy: "#112236"
+  porcelain-canvas: "#F5F7FA"
   pure-paper: "#FFFFFF"
-  surface-mist: "#EEF2F7"
+  surface-mist: "#EDF2F7"
   surface-tint: "#F8FAFC"
-  hairline-border: "#E2E8F0"
+  hairline-border: "#DCE4EE"
   ink-slate: "#0F172A"
   ink-secondary: "#475569"
   quota-emerald: "#047857"
   cluster-amber: "#B45309"
   cluster-amber-hover: "#92400E"
   str-crimson: "#BE123C"
-  dark-canvas: "#0A0F1C"
-  dark-card: "#121A2A"
-  dark-surface-tint: "#172135"
-  dark-surface-2: "#1C263B"
-  dark-border: "#26334B"
-  dark-border-strong: "#384966"
-  dark-ink-muted: "#B0C0D6"
-  dark-chip-text: "#CBD5E1"
-  dark-primary: "#60A5FA"
-  dark-primary-hover: "#93C5FD"
-  dark-success: "#4ADE80"
-  dark-warning: "#FCD34D"
-  dark-danger: "#FDA4AF"
+  dark-canvas: "#0B0F17"
+  dark-card: "#111824"
+  dark-surface-tint: "#151E2E"
+  dark-surface-2: "#1B2639"
+  dark-border: "#233046"
+  dark-border-strong: "#334563"
+  dark-ink-muted: "#9FB1C8"
+  dark-chip-text: "#D0DCEB"
+  dark-primary: "#38BDF8"
+  dark-primary-hover: "#7DD3FC"
+  dark-success: "#34D399"
+  dark-warning: "#FBBF24"
+  dark-danger: "#FB7185"
   dark-placeholder: "#9FB0C8"
 typography:
   display:
@@ -128,12 +129,12 @@ spacing:
   lg: "20px"
 components:
   button-primary:
-    backgroundColor: "{colors.primary-cobalt}"
+    backgroundColor: "{colors.primary-ocean}"
     textColor: "{colors.pure-paper}"
     rounded: "{rounded.md}"
     padding: "7px 14px"
   button-primary-hover:
-    backgroundColor: "{colors.primary-cobalt-hover}"
+    backgroundColor: "{colors.primary-ocean-hover}"
   button-warning:
     backgroundColor: "{colors.cluster-amber}"
     textColor: "{colors.pure-paper}"
@@ -150,31 +151,31 @@ components:
 
 ## Overview
 
-**Creative North Star: "Nordic Slate & Azure Registry"**
+**Creative North Star: "Executive Carbon & Ocean-Teal Registry"**
 
-CASNHub 2026 retains its familiar high-clarity operational catalog layout while replacing muddy forest-brass colors and cramped typography with a serene mineral-daylight and obsidian-navy visual grammar built for long research sessions across desktop and mobile. Soft cool surfaces reduce eye glare while crisp blue, emerald, amber, and crimson semantic roles separate ordinary metadata from genuine placement risks.
+CASNHub 2026 pairs calm deep-carbon dark surfaces and crisp mineral-daylight paper grounds with an authoritative Ocean-Blue (`#0369A1`) and Deep-Teal (`#0F766E`) accent hierarchy built for long research sessions across desktop and mobile. High-legibility slate ink (`#F3F6FA` / `#9FB1C8` in dark; `#0F172A` / `#475569` in light) reduces glare while emerald, sky-teal, amber, and rose semantic roles separate ordinary metadata from genuine placement risks.
 
 **Key Characteristics:**
-- **Restful cool contrast**: Mineral daylight canvas and neutral deep obsidian dark surfaces with zero green cast.
-- **Disciplined accent budget**: Cobalt carries navigation and primary actions; emerald highlights verified quota seats; warm amber stays reserved strictly for closed-cluster PDF advisories and Kode Kluster action links.
+- **Restful cool contrast**: Executive carbon dark surfaces (`#0B0F17` / `#111824`) and mineral daylight porcelain canvas (`#F5F7FA`) with crisp AA+ readability.
+- **Disciplined accent budget**: Ocean-Teal gradients carry navigation and primary actions; emerald highlights verified quota seats; warm amber stays reserved strictly for closed-cluster PDF advisories and Kode Kluster action links.
 - **Self-hosted variable typography**: Plus Jakarta Sans paired with JetBrains Mono tabular figures, strictly keeping every visible text element at or above `12px`.
 
 ## Colors
 
-Cool mineral porcelain and deep slate anchors provide calm daylight and night readability while preserving sharp hierarchy for risk signals.
+Deep carbon slate anchors and cool porcelain grounds provide calm daylight and night readability while preserving sharp hierarchy for risk signals.
 
 ### Primary
-- **Cobalt Royal** (`colors.primary-cobalt`): Primary buttons, active navigation pill gradients, Aceh quick filter emphasis, and focus rings.
-- **Obsidian Slate Shell** (`colors.shell-obsidian` to `colors.shell-slate`): Top bar gradient anchored by a 2px blue-cyan-emerald top accent strip.
+- **Ocean & Teal Gradient** (`colors.primary-ocean` → `colors.primary-teal`, `#38BDF8` sky accent in Dark Mode): Primary buttons, active navigation pill gradients, and focus rings.
+- **Executive Carbon Shell** (`colors.shell-obsidian` to `colors.shell-navy`): Top bar gradient anchored by a 2px Sky-Teal-Emerald top accent strip.
 
 ### Semantic Status
-- **Quota Emerald** (`colors.quota-emerald`): Seat count pills, live reconciliation status dot, and matched agency target badges.
-- **Cluster Amber** (`colors.cluster-amber`): Exclusively guards `Kode Kluster` placement badges, closed-cluster cards, and direct Web/PDF announcement link pills.
-- **STR Crimson** (`colors.str-crimson`): Compulsory healthcare STR flags and zero-result conflict alerts.
+- **Quota Emerald** (`colors.quota-emerald` / `colors.dark-success`): Seat count pills, live reconciliation status dot, and matched agency target badges.
+- **Cluster Amber** (`colors.cluster-amber` / `colors.dark-warning`): Exclusively guards `Kode Kluster` placement badges, closed-cluster cards, and direct Web/PDF announcement link pills.
+- **STR Crimson** (`colors.str-crimson` / `colors.dark-danger`): Compulsory healthcare STR flags and zero-result conflict alerts.
 
 ### Neutral
 - **Porcelain Canvas & Paper** (`colors.porcelain-canvas`, `colors.pure-paper`, `colors.hairline-border`): Softly separated light grounds and subtle 1px hairline dividers (no dashed dividers).
-- **Obsidian Night Grounds** (`colors.dark-canvas`, `colors.dark-card`, `colors.dark-border`): High-comfort slate-obsidian surfaces with muted agency-logo matting.
+- **Executive Carbon Grounds** (`colors.dark-canvas`, `colors.dark-card`, `colors.dark-border`): High-comfort carbon-navy surfaces with muted agency-logo matting.
 
 **The Single-Signal Amber Rule.** Warm amber (`cluster-amber`) appears only for closed-cluster PDF verification warnings (`CLUSTER_CODE`) and prerequisite flags so urgent verification links stand out immediately.
 
@@ -197,7 +198,7 @@ Cool mineral porcelain and deep slate anchors provide calm daylight and night re
 
 ## Layout
 
-Max container width `1400px` with `22px` desktop horizontal gutters (`14px` + safe-area insets on mobile `<= 720px`). Above the fold preserves the 4-part flow: sticky gradient top bar (`69px` desktop; non-sticky grid `<= 900px`), slim explainer strip, 4-cell KPI telemetry strip with smooth gradient reconciliation track, interactive quick-pill + 4-column filter deck (collapsing behind a toggle button at `<= 720px`), and results table transforming cleanly into 2-column portrait cards (`620px`–`860px`) or 1-column thumb-ergonomic cards (`<= 619px`).
+Max container width `1400px` with `22px` desktop horizontal gutters (`14px` + safe-area insets on mobile `<= 720px`). Above the fold preserves the 4-part flow: sticky gradient top bar (`69px` desktop; non-sticky grid `<= 900px`), slim explainer strip (compact horizontal swipe strip on mobile `<= 720px`), 4-cell KPI telemetry strip with smooth gradient reconciliation track, interactive quick-pill + symmetric 3×3 filter deck (`9` filter controls collapsing behind a toggle button at `<= 720px`), and results table transforming cleanly into 2-column portrait cards (`620px`–`860px`) or 1-column thumb-ergonomic cards (`<= 619px`).
 
 ## Elevation & Depth
 
@@ -213,7 +214,7 @@ Cards use rounded corners (`14px`, `13px` on mobile vacancy cards); buttons and 
 
 ### Buttons
 - **Shape:** Rounded rectangle (`9px`, mobile coarse targets minimum `44px`).
-- **Primary:** Blue cobalt linear gradient with white bold text and subtle elevation.
+- **Primary:** Ocean-Teal linear gradient (`#0369A1` → `#0F766E`) with white bold text and subtle elevation.
 - **Warning (`btn-warning`):** High-contrast warm amber reserved for primary Kode Kluster PDF links on Detail pages.
 - **Secondary / Ghost:** Clean white or subtle dark-slate outline shifting to soft blue border on hover.
 
@@ -236,11 +237,11 @@ Cards use rounded corners (`14px`, `13px` on mobile vacancy cards); buttons and 
 
 ### Do:
 - **Do** self-host `Plus Jakarta Sans` and `JetBrains Mono` `.woff2` files under `public/fonts/` and all 24 agency logos under `public/logos/` with automatic monogram fallback.
-- **Do** default to Dark Mode (`data-theme="dark"`) with high-contrast slate typography (`#F8FAFC` / `#B0C0D6` / `#CBD5E1`) and `color-scheme: dark`, while keeping Light Mode toggleable.
+- **Do** default to Dark Mode (`data-theme="dark"`) with high-contrast slate typography (`#F3F6FA` / `#9FB1C8` / `#D0DCEB`) and `color-scheme: dark`, while keeping Light Mode toggleable.
 - **Do** keep `Aceh` sorted first inside the province dropdown options while keeping `Semua Wilayah` active by default on initial load.
 - **Do** surface clickable Web/PDF announcement links on every `CLUSTER_CODE` vacancy card, placement explainer, detail header, and agency audit card.
 
 ### Don't:
 - **Don't** introduce dark swampy green tones, mustard nav accents, dashed borders, or sub-`12px` typography.
 - **Don't** render bright un-matted white logo boxes directly onto Dark Mode surfaces without neutral light padding or broken-image monogram fallback.
-- **Don't** re-enable sticky navbar locking below `900px` or re-expand all 8 filter dropdowns by default on mobile phones.
+- **Don't** re-enable sticky navbar locking below `900px` or re-expand all 9 filter controls by default on mobile phones.

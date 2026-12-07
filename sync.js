@@ -14,7 +14,11 @@ const SSCASN_LIST_URL = 'https://sscasn.bkn.go.id/daftar-formasi/';
 const RELAY_PORT = Number.parseInt(process.env.RELAY_PORT || '9225', 10) || 9225;
 const RELAY_HTTP = `http://127.0.0.1:${RELAY_PORT}`;
 const RELAY_WS = `ws://127.0.0.1:${RELAY_PORT}/cdp`;
-const ENSURE_RELAY_SCRIPT = path.resolve(__dirname, '..', 'scripts', 'ensure-relay.ps1');
+const ENSURE_RELAY_SCRIPT = [
+  process.env.ENSURE_RELAY_SCRIPT,
+  path.resolve(__dirname, '..', 'scripts', 'ensure-relay.ps1'),
+  'C:\\laragon\\www\\agy-cli\\scripts\\ensure-relay.ps1'
+].find((p) => p && fs.existsSync(p)) || 'C:\\laragon\\www\\agy-cli\\scripts\\ensure-relay.ps1';
 
 const syncState = {
   running: false,

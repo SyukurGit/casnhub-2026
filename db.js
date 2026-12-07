@@ -351,6 +351,66 @@ function reclassifyAllInPlace() {
   };
 }
 
+function parseProdiQuery(rawProdi) {
+  const clean = normalizeWhitespace(rawProdi);
+  if (!clean) return null;
+  const upper = clean.toUpperCase();
+  const m = upper.match(/^(SLTA\/SMK|SLTA|SMA|SMK|DIPLOMA\s*(?:III|3|IV|4)|D-?(?:III|3|IV|4)|S-?[123]|PROFESI)\b(.*)$/);
+  if (!m) {
+    return { canonUpper: upper, targetJenjang: '', rest: upper, hasPrefix: false };
+  }
+
+  const rawPrefix = m[1].replace(/\s+/g, ' ');
+  const rest = normalizeWhitespace(m[2] || '');
+  let canonPrefix = rawPrefix;
+  let targetJenjang = '';
+
+  if (/^S-?1$/.test(rawPrefix)) {
+    canonPrefix = 'S-1';
+    targetJenjang = 'S-1';
+  } else if (/^S-?2$/.test(rawPrefix)) {
+    canonPrefix = 'S-2';
+    targetJenjang = 'S-2';
+  } else if (/^S-?3$/.test(rawPrefix)) {
+    canonPrefix = 'S-3';
+    targetJenjang = 'S-3';
+  } else if (/^(D-?III|D-?3|DIPLOMA\s*(?:III|3))$/.test(rawPrefix)) {
+    canonPrefix = 'D-III';
+    targetJenjang = 'D-III';
+  } else if (/^(D-?IV|D-?4|DIPLOMA\s*(?:IV|4))$/.test(rawPrefix)) {
+    canonPrefix = 'D-IV';
+    targetJenjang = 'D-IV';
+  } else if (rawPrefix === 'PROFESI') {
+    canonPrefix = 'PROFESI';
+    targetJenjang = 'Profesi';
+  } else {
+    targetJenjang = 'SLTA/SMK';
+  }
+
+  const canonUpper = rest ? `${canonPrefix} ${rest}` : canonPrefix;
+  return { canonUpper, targetJenjang, rest, hasPrefix: true };
+}
+
+function buildOrderClause(sort, hasFts) {
+  const s = String(sort || 'kuota_desc');
+  if (s === 'relevance' && hasFts) {
+    return 'ORDER BY bm25(formasi_fts) ASC, v.jumlah DESC, v.penghasilan_max DESC';
+  }
+  if (s === 'gaji_desc') {
+    return 'ORDER BY v.penghasilan_max DESC, v.penghasilan_min DESC, v.jumlah DESC';
+  }
+  if (s === 'gaji_asc') {
+    return 'ORDER BY (CASE WHEN v.penghasilan_max <= 0 THEN 999999999 ELSE v.penghasilan_min END) ASC, v.jumlah DESC';
+  }
+  if (s === 'prodi_asc') {
+    return 'ORDER BY (CASE WHEN v.prodi_count <= 0 THEN 9999 ELSE v.prodi_count END) ASC, v.jumlah DESC';
+  }
+  if (s === 'instansi_asc') {
+    return 'ORDER BY v.instansi ASC, v.nama_jabatan ASC, v.jumlah DESC';
+  }
+  return 'ORDER BY v.jumlah DESC, v.penghasilan_max DESC, v.instansi ASC';
+}
+
 function buildWhereClause({
   event = ACTIVE_EVENT,
   q = '',
@@ -413,38 +473,35 @@ function buildWhereClause({
     params.push(`%"${cleanJenjang}"%`);
   }
 
-  const cleanProdi = normalizeWhitespace(prodi);
-  if (cleanProdi) {
-    const upperProdi = cleanProdi.toUpperCase();
-    const spaceIdx = upperProdi.indexOf(' ');
-    const prefix = spaceIdx > 0 ? upperProdi.slice(0, spaceIdx) : '';
-    const hasJenjangPrefix = /^(SLTA|SMA|SMK|D-?III|D-?IV|S-?1|S-?2|S-?3|PROFESI|DIPLOMA)$/.test(prefix);
+  const parsedProdi = parseProdiQuery(prodi);
+  if (parsedProdi) {
+    if (parsedProdi.hasPrefix && parsedProdi.targetJenjang) {
+      const db = getDb();
+      const exactHit = db
+        .prepare('SELECT 1 FROM formasi_pendidikan WHERE prodi_norm = ? LIMIT 1')
+        .get(parsedProdi.canonUpper);
 
-    if (hasJenjangPrefix) {
-      const targetJenjang =
-        prefix === 'D-III' || prefix === 'DIII' ? 'D-III'
-          : prefix === 'D-IV' || prefix === 'DIV' ? 'D-IV'
-            : prefix === 'S-1' || prefix === 'S1' ? 'S-1'
-              : prefix === 'S-2' || prefix === 'S2' ? 'S-2'
-                : prefix === 'S-3' || prefix === 'S3' ? 'S-3'
-                  : prefix === 'PROFESI' ? 'Profesi'
-                    : '';
-      if (targetJenjang) {
+      if (exactHit) {
         conditions.push(
           'EXISTS (SELECT 1 FROM formasi_pendidikan fp WHERE fp.formasi_id = v.id AND (fp.prodi_norm = ? OR (fp.prodi_norm LIKE ? AND fp.jenjang = ?)))'
         );
-        params.push(upperProdi, '%SEMUA JURUSAN%', targetJenjang);
+        params.push(parsedProdi.canonUpper, '%SEMUA JURUSAN%', parsedProdi.targetJenjang);
+      } else if (parsedProdi.rest) {
+        conditions.push(
+          'EXISTS (SELECT 1 FROM formasi_pendidikan fp WHERE fp.formasi_id = v.id AND fp.jenjang = ? AND (fp.prodi_norm LIKE ? OR fp.prodi_norm LIKE ?))'
+        );
+        params.push(parsedProdi.targetJenjang, `%${parsedProdi.rest}%`, '%SEMUA JURUSAN%');
       } else {
         conditions.push(
-          'EXISTS (SELECT 1 FROM formasi_pendidikan fp WHERE fp.formasi_id = v.id AND (fp.prodi_norm = ? OR fp.prodi_norm LIKE ?))'
+          'EXISTS (SELECT 1 FROM formasi_pendidikan fp WHERE fp.formasi_id = v.id AND fp.jenjang = ?)'
         );
-        params.push(upperProdi, `%${upperProdi}%`);
+        params.push(parsedProdi.targetJenjang);
       }
     } else {
       conditions.push(
         'EXISTS (SELECT 1 FROM formasi_pendidikan fp WHERE fp.formasi_id = v.id AND fp.prodi_norm LIKE ?)'
       );
-      params.push(`%${upperProdi}%`);
+      params.push(`%${parsedProdi.canonUpper}%`);
     }
   }
 
@@ -708,6 +765,11 @@ function computeConflictDiagnostics(db, filters = {}, total = 0) {
   if (filters.str === '1' || filters.str === '0' || filters.disabilitas === '1') {
     candidates.push({ id: 'drop_syarat', label: 'Lepas filter Syarat & Akses', patch: { str: '', disabilitas: '', syaratFilter: '' } });
   }
+  const minSalary = Number.parseInt(filters.gaji_min, 10);
+  if (Number.isFinite(minSalary) && minSalary > 0) {
+    const jt = (minSalary / 1000000).toFixed(1).replace(/\.0$/, '');
+    candidates.push({ id: 'drop_gaji', label: `Lepas gaji minimal (Rp ${jt} jt)`, patch: { gaji_min: '' } });
+  }
   if (cleanQ) {
     candidates.push({ id: 'drop_q', label: `Hapus kata bidang "${cleanQ}"`, patch: { q: '' } });
     if (cleanScope !== 'all') {
@@ -753,24 +815,8 @@ function searchFormasi(filters = {}) {
   const safePage = Math.max(1, Number.parseInt(filters.page, 10) || 1);
   const safeLimit = Math.min(100, Math.max(5, Number.parseInt(filters.limit, 10) || 20));
   const offset = (safePage - 1) * safeLimit;
-  const sort = String(filters.sort || 'kuota_desc');
-
   const { fromClause, whereClause, params, ftsQuery } = buildWhereClause(filters);
-
-  let orderClause;
-  if (sort === 'relevance' && ftsQuery) {
-    orderClause = 'ORDER BY bm25(formasi_fts) ASC, v.jumlah DESC, v.penghasilan_max DESC';
-  } else if (sort === 'gaji_desc') {
-    orderClause = 'ORDER BY v.penghasilan_max DESC, v.penghasilan_min DESC, v.jumlah DESC';
-  } else if (sort === 'gaji_asc') {
-    orderClause = 'ORDER BY (CASE WHEN v.penghasilan_max <= 0 THEN 999999999 ELSE v.penghasilan_min END) ASC, v.jumlah DESC';
-  } else if (sort === 'prodi_asc') {
-    orderClause = 'ORDER BY (CASE WHEN v.prodi_count <= 0 THEN 9999 ELSE v.prodi_count END) ASC, v.jumlah DESC';
-  } else if (sort === 'instansi_asc') {
-    orderClause = 'ORDER BY v.instansi ASC, v.nama_jabatan ASC, v.jumlah DESC';
-  } else {
-    orderClause = 'ORDER BY v.jumlah DESC, v.penghasilan_max DESC, v.instansi ASC';
-  }
+  const orderClause = buildOrderClause(filters.sort, Boolean(ftsQuery));
 
   const aggRow = db
     .prepare(`SELECT COUNT(*) AS total, COALESCE(SUM(v.jumlah), 0) AS totalKebutuhan ${fromClause} ${whereClause}`)
@@ -1223,45 +1269,53 @@ function getFilterOptions(event = ACTIVE_EVENT) {
   };
 }
 
-function searchProdiOptions({ event = ACTIVE_EVENT, q = '', instansi = '', limit = 50 } = {}) {
+function searchProdiOptions(filters = {}) {
   const db = getDb();
-  const safeLimit = Math.min(100, Math.max(10, Number.parseInt(limit, 10) || 50));
-  const conds = [];
-  const args = [];
+  const safeLimit = Math.min(100, Math.max(10, Number.parseInt(filters.limit, 10) || 50));
+  const parsedProdi = parseProdiQuery(filters.q || '');
 
-  const cleanEvent = normalizeWhitespace(event);
-  if (cleanEvent && cleanEvent.toUpperCase() !== 'ALL') {
-    conds.push('f.nama_event = ?');
-    args.push(cleanEvent);
+  const { fromClause, whereClause, params } = buildWhereClause({
+    ...filters,
+    q: filters.bidang_q || '',
+    prodi: ''
+  });
+
+  const fpConds = [];
+  const fpParams = [];
+  const cleanJenjang = normalizeWhitespace(filters.jenjang);
+  if (cleanJenjang) {
+    fpConds.push("(fp.jenjang = ? OR fp.jenjang = '')");
+    fpParams.push(cleanJenjang);
+  }
+  if (parsedProdi) {
+    if (parsedProdi.targetJenjang && parsedProdi.rest) {
+      fpConds.push(
+        "(fp.prodi_norm LIKE ? OR (fp.jenjang = ? AND (fp.prodi_norm LIKE ? OR fp.prodi_norm LIKE '%SEMUA JURUSAN%')))"
+      );
+      fpParams.push(`%${parsedProdi.canonUpper}%`, parsedProdi.targetJenjang, `%${parsedProdi.rest}%`);
+    } else if (parsedProdi.targetJenjang && !parsedProdi.rest) {
+      fpConds.push('fp.jenjang = ?');
+      fpParams.push(parsedProdi.targetJenjang);
+    } else {
+      fpConds.push('fp.prodi_norm LIKE ?');
+      fpParams.push(`%${parsedProdi.canonUpper}%`);
+    }
   }
 
-  const cleanInstansi = normalizeWhitespace(instansi);
-  if (cleanInstansi) {
-    const meta = getInstansiMeta(cleanInstansi);
-    conds.push('f.instansi_slug = ?');
-    args.push(meta ? meta.slug : cleanInstansi.toLowerCase());
-  }
-
-  const cleanQ = normalizeWhitespace(q).toUpperCase();
-  if (cleanQ) {
-    conds.push('fp.prodi_norm LIKE ?');
-    args.push(`%${cleanQ}%`);
-  }
-
-  const whereClause = conds.length > 0 ? `WHERE ${conds.join(' AND ')}` : '';
+  const fpWhere = fpConds.length > 0 ? `WHERE ${fpConds.join(' AND ')}` : '';
   const rows = db
     .prepare(`
       SELECT fp.prodi_norm, MIN(fp.prodi_nama) AS prodi_nama, MIN(fp.jenjang) AS jenjang,
              COUNT(DISTINCT fp.formasi_id) AS formasi_count,
-             COALESCE(SUM(f.jumlah), 0) AS total_kuota
+             COALESCE(SUM(matched.jumlah), 0) AS total_kuota
       FROM formasi_pendidikan fp
-      JOIN formasi f ON f.id = fp.formasi_id
-      ${whereClause}
+      JOIN (SELECT v.id, v.jumlah ${fromClause} ${whereClause}) matched ON matched.id = fp.formasi_id
+      ${fpWhere}
       GROUP BY fp.prodi_norm
       ORDER BY total_kuota DESC, formasi_count DESC, fp.prodi_norm ASC
       LIMIT ?
     `)
-    .all(...args, safeLimit);
+    .all(...params, ...fpParams, safeLimit);
 
   return rows;
 }
@@ -1343,11 +1397,7 @@ function csvCell(val) {
 function exportFormasiCsv(filters = {}) {
   const db = getDb();
   const { fromClause, whereClause, params, ftsQuery } = buildWhereClause(filters);
-  const sort = String(filters.sort || 'kuota_desc');
-  const orderClause =
-    sort === 'relevance' && ftsQuery
-      ? 'ORDER BY bm25(formasi_fts) ASC, v.jumlah DESC'
-      : 'ORDER BY v.jumlah DESC, v.instansi ASC, v.nama_jabatan ASC';
+  const orderClause = buildOrderClause(filters.sort, Boolean(ftsQuery));
 
   const rows = db
     .prepare(`

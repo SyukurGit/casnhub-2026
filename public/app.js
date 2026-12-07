@@ -15,6 +15,7 @@
     provinsi: '',
     jenis_formasi: '',
     syaratFilter: '',
+    gaji_min: '',
     sort: 'kuota_desc',
     page: 1,
     limit: 20
@@ -36,6 +37,8 @@
   let activeFetchController = null;
   let prodiOptions = [];
   let activeProdiIdx = -1;
+  let prodiReqSeq = 0;
+  let totalUniqueProdiCount = 0;
   let isReadOnlyMode = false;
 
   const els = {
@@ -79,10 +82,12 @@
     prodiInput: document.getElementById('prodiInput'),
     prodiClearBtn: document.getElementById('prodiClearBtn'),
     prodiDropdown: document.getElementById('prodiDropdown'),
+    prodiHint: document.getElementById('prodiHint'),
     provinsiSelect: document.getElementById('provinsiSelect'),
     provinsiHint: document.getElementById('provinsiHint'),
     jenisFormasiSelect: document.getElementById('jenisFormasiSelect'),
     syaratFilterSelect: document.getElementById('syaratFilterSelect'),
+    gajiMinSelect: document.getElementById('gajiMinSelect'),
     eventSelect: document.getElementById('eventSelect'),
     sortSelect: document.getElementById('sortSelect'),
     resetFilterBtn: document.getElementById('resetFilterBtn'),
@@ -134,6 +139,8 @@
     state.provinsi = p.get('provinsi') || '';
     state.jenis_formasi = p.get('jenis_formasi') || '';
     state.syaratFilter = p.get('syaratFilter') || '';
+    const rawGaji = p.get('gaji_min') || '';
+    state.gaji_min = /^\d+$/.test(rawGaji) ? rawGaji : '';
     state.sort = p.get('sort') || 'kuota_desc';
     state.page = Math.max(1, Number.parseInt(p.get('page') || '1', 10) || 1);
     const lim = Number.parseInt(p.get('limit') || '20', 10) || 20;
@@ -156,6 +163,7 @@
     if (state.syaratFilter === 'str') p.set('str', '1');
     else if (state.syaratFilter === 'no_str') p.set('str', '0');
     else if (state.syaratFilter === 'disabilitas') p.set('disabilitas', '1');
+    if (state.gaji_min) p.set('gaji_min', state.gaji_min);
     p.set('sort', state.sort);
     if (includePaging) {
       p.set('page', String(state.page));
@@ -176,6 +184,7 @@
     if (state.provinsi) p.set('provinsi', state.provinsi);
     if (state.jenis_formasi) p.set('jenis_formasi', state.jenis_formasi);
     if (state.syaratFilter) p.set('syaratFilter', state.syaratFilter);
+    if (state.gaji_min) p.set('gaji_min', state.gaji_min);
     if (state.sort !== 'kuota_desc') p.set('sort', state.sort);
     if (state.page > 1) p.set('page', String(state.page));
     if (state.limit !== 20) p.set('limit', String(state.limit));
@@ -225,6 +234,7 @@
     els.prodiInput.value = state.prodi;
     els.prodiClearBtn.classList.toggle('hidden', !state.prodi);
     els.syaratFilterSelect.value = state.syaratFilter;
+    if (els.gajiMinSelect) els.gajiMinSelect.value = state.gaji_min;
     els.sortSelect.value = state.sort;
     els.limitSelect.value = String(state.limit);
     els.eventSelect.value = state.event;
@@ -254,7 +264,7 @@
     els.advancedFiltersWrap.classList.toggle('is-collapsed', !isOpen);
     els.toggleAdvFiltersBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (els.toggleAdvFiltersLabel) {
-      els.toggleAdvFiltersLabel.textContent = isOpen ? 'Sembunyikan Filter Lanjutan' : 'Filter Lanjutan (8)';
+      els.toggleAdvFiltersLabel.textContent = isOpen ? 'Sembunyikan Filter Lanjutan' : 'Filter Lanjutan (9)';
     }
   }
 
@@ -267,10 +277,41 @@
     if (state.provinsi) activeCount += 1;
     if (state.jenis_formasi) activeCount += 1;
     if (state.syaratFilter) activeCount += 1;
+    if (state.gaji_min) activeCount += 1;
     if (state.event !== DEFAULT_EVENT) activeCount += 1;
     if (state.sort !== 'kuota_desc') activeCount += 1;
     els.advFilterActiveBadge.textContent = `${activeCount} aktif`;
     els.advFilterActiveBadge.classList.toggle('hidden', activeCount === 0);
+  }
+
+  function formatGajiLabel(val) {
+    const num = Number.parseInt(val, 10);
+    if (!Number.isFinite(num) || num <= 0) return '';
+    return `≥ Rp ${(num / 1000000).toFixed(1).replace(/\.0$/, '')} jt`;
+  }
+
+  function hasNonProdiScopeFilters() {
+    return Boolean(
+      state.q.trim() ||
+        state.instansi ||
+        state.placement ||
+        state.jenjang ||
+        state.provinsi ||
+        state.jenis_formasi ||
+        state.syaratFilter ||
+        state.gaji_min
+    );
+  }
+
+  function updateProdiHint() {
+    if (!els.prodiHint) return;
+    if (hasNonProdiScopeFilters()) {
+      els.prodiHint.textContent = 'Saran jurusan otomatis menyesuaikan filter aktif';
+    } else if (totalUniqueProdiCount > 0) {
+      els.prodiHint.textContent = `Auto-filter saat mengetik atau pilih dari ${S.formatNum(totalUniqueProdiCount)} prodi`;
+    } else {
+      els.prodiHint.textContent = 'Auto-filter saat mengetik; saran mengikuti filter aktif';
+    }
   }
 
   async function loadAuditAndStatus() {
@@ -300,7 +341,9 @@
 
         els.statInstansi.textContent = `${statusRes.casnLiveInstansi || 0} / ${statusRes.instansiTarget || 24}`;
         els.statMaxGaji.textContent = statusRes.maxGaji ? S.formatRpCompact(0, statusRes.maxGaji) : '-';
-        els.statProdiSub.textContent = `${S.formatNum(statusRes.uniqueProdiCount)} jurusan unik`;
+        totalUniqueProdiCount = Number(statusRes.uniqueProdiCount || 0);
+        els.statProdiSub.textContent = `${S.formatNum(totalUniqueProdiCount)} jurusan unik`;
+        updateProdiHint();
         if (!isReadOnlyMode) {
           updateSyncButtons(statusRes.sync);
         }
@@ -316,7 +359,7 @@
           const names = rec.pendingInstansi
             .map((p) => `<a href="${S.instansiDetailUrl(p.slug)}" class="chip chip-mini">${S.escapeHtml(p.singkatan || p.nama_display)}</a>`)
             .join('');
-          els.auditPending.innerHTML = `<span><strong>${rec.pendingInstansi.length} instansi belum tayang di API BKN (s.d. 9 Des):</strong></span> ${names}`;
+          els.auditPending.innerHTML = `<span><strong>${rec.pendingInstansi.length} instansi belum tayang di API BKN:</strong></span> ${names}`;
           els.auditPending.classList.remove('hidden');
         } else {
           els.auditPending.classList.add('hidden');
@@ -511,6 +554,9 @@
             : 'Ramah Disabilitas';
       chips.push({ key: 'syaratFilter', label: `Syarat: ${lbl}` });
     }
+    if (state.gaji_min) {
+      chips.push({ key: 'gaji_min', label: `Gaji: ${formatGajiLabel(state.gaji_min)}` });
+    }
 
     if (!chips.length) {
       els.activeChipsBar.classList.add('hidden');
@@ -546,6 +592,7 @@
             : 'Ramah Disabilitas'
       );
     }
+    if (state.gaji_min) parts.push(`Gaji: ${formatGajiLabel(state.gaji_min)}`);
     return parts;
   }
 
@@ -688,6 +735,7 @@
     writeStateToUrl();
     renderActiveChips();
     updateAdvFiltersBadge();
+    updateProdiHint();
 
     if (activeFetchController) {
       activeFetchController.abort();
@@ -715,7 +763,8 @@
           state.prodi.trim() ||
           state.provinsi ||
           state.jenis_formasi ||
-          state.syaratFilter
+          state.syaratFilter ||
+          state.gaji_min
       );
       els.statKuotaSub.textContent = hasAnyFilter
         ? 'Kursi cocok dengan filter aktif'
@@ -860,17 +909,28 @@
     els.paginationControls.innerHTML = pages.join('');
   }
 
-  // Prodi Autocomplete + Live Auto-Filter
+  // Prodi Autocomplete + Live Auto-Filter (Synced with Active Filters)
   async function loadProdiDropdown(queryText) {
+    const seq = ++prodiReqSeq;
     try {
       const p = new URLSearchParams({
         event: state.event,
         q: queryText || '',
-        instansi: state.instansi || '',
         limit: '40'
       });
+      if (state.q.trim()) p.set('bidang_q', state.q.trim());
+      if (state.instansi) p.set('instansi', state.instansi);
+      if (state.placement) p.set('placement', state.placement);
+      if (state.jenjang) p.set('jenjang', state.jenjang);
+      if (state.provinsi) p.set('provinsi', state.provinsi);
+      if (state.jenis_formasi) p.set('jenis_formasi', state.jenis_formasi);
+      if (state.syaratFilter === 'str') p.set('str', '1');
+      else if (state.syaratFilter === 'no_str') p.set('str', '0');
+      else if (state.syaratFilter === 'disabilitas') p.set('disabilitas', '1');
+      if (state.gaji_min) p.set('gaji_min', state.gaji_min);
+
       const res = await S.apiFetch(`/api/prodi?${p.toString()}`);
-      if (!res.success) return;
+      if (seq !== prodiReqSeq || !res.success) return;
       prodiOptions = res.data || [];
       activeProdiIdx = -1;
       renderProdiDropdown();
@@ -880,15 +940,26 @@
   }
 
   function renderProdiDropdown() {
+    const scoped = hasNonProdiScopeFilters();
     if (!prodiOptions.length) {
-      els.prodiDropdown.innerHTML = '<div class="field-micro-hint" style="padding:10px;text-align:center;">Tidak ada jurusan cocok</div>';
+      els.prodiDropdown.innerHTML = `<div class="field-micro-hint" style="padding:10px;text-align:center;">${
+        scoped
+          ? 'Tidak ada jurusan cocok pada filter aktif — coba longgarkan filter'
+          : 'Tidak ada jurusan cocok'
+      }</div>`;
       els.prodiDropdown.classList.remove('hidden');
       return;
     }
 
-    els.prodiDropdown.innerHTML = prodiOptions
-      .map(
-        (opt, i) => `
+    const headText = scoped
+      ? `Jurusan tersedia untuk filter aktif (${prodiOptions.length}${prodiOptions.length === 40 ? '+' : ''})`
+      : `Jurusan terpopuler (${prodiOptions.length}${prodiOptions.length === 40 ? '+' : ''})`;
+
+    els.prodiDropdown.innerHTML =
+      `<div class="combobox-meta-head">${S.escapeHtml(headText)}</div>` +
+      prodiOptions
+        .map(
+          (opt, i) => `
           <button type="button" class="combobox-option ${i === activeProdiIdx ? 'active' : ''}" data-prodi="${S.escapeHtml(opt.prodi_nama)}">
             <span class="combobox-city-main">
               <span>${S.escapeHtml(opt.prodi_nama)}</span>
@@ -897,8 +968,8 @@
             <span class="combobox-count">${S.formatNum(opt.total_kuota)}</span>
           </button>
         `
-      )
-      .join('');
+        )
+        .join('');
     els.prodiDropdown.classList.remove('hidden');
   }
 
@@ -922,6 +993,7 @@
     state.provinsi = '';
     state.jenis_formasi = '';
     state.syaratFilter = '';
+    state.gaji_min = '';
     state.sort = 'kuota_desc';
     state.page = 1;
     syncControlsFromState();
@@ -1122,6 +1194,15 @@
       state.page = 1;
       fetchFormasi();
     });
+
+    if (els.gajiMinSelect) {
+      els.gajiMinSelect.addEventListener('change', () => {
+        state.gaji_min = els.gajiMinSelect.value;
+        state.page = 1;
+        syncControlsFromState();
+        fetchFormasi();
+      });
+    }
 
     els.eventSelect.addEventListener('change', async () => {
       state.event = els.eventSelect.value || DEFAULT_EVENT;

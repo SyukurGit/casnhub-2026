@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>CASNHub 2026 — Katalog Formasi, Kuota &amp; Penempatan</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='white'%3ECN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230369A1'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='white'%3ECN%3C/text%3E%3C/svg%3E" />
   <script>(function(){try{var t=localStorage.getItem('casn_theme');document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:'dark');}catch(e){}})();</script>
   <link rel="stylesheet" href="/styles.css" />
 </head>
@@ -21,7 +21,7 @@
         </a>
         <nav class="nav-tabs" aria-label="Navigasi Utama">
           <a href="/" class="nav-tab active" title="Cari bidang jabatan, filter lokasi kerja &amp; bandingkan kuota">Formasi</a>
-          <a href="/instansi" class="nav-tab" title="Rekonsiliasi target 154.052 kursi &amp; pantau 5 instansi yang belum tayang">Audit 24 Instansi</a>
+          <a href="/instansi" class="nav-tab" title="Rekonsiliasi target 154.052 kursi &amp; pantau instansi yang belum tayang">Audit 24 Instansi</a>
         </nav>
       </div>
 
@@ -170,14 +170,14 @@
       <div class="mobile-filter-bar">
         <button id="toggleAdvFiltersBtn" class="btn mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="advancedFiltersWrap">
           <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-          <span id="toggleAdvFiltersLabel">Filter Lanjutan (8)</span>
+          <span id="toggleAdvFiltersLabel">Filter Lanjutan (9)</span>
           <span id="advFilterActiveBadge" class="popup-count-badge hidden">0</span>
         </button>
         <button id="mobileResetFilterBtn" class="btn btn-ghost mobile-reset-btn" type="button" title="Bersihkan seluruh filter ke kondisi awal">Reset</button>
       </div>
 
       <div id="advancedFiltersWrap" class="advanced-filters-wrap is-collapsed">
-        <div class="filter-controls-casn">
+        <div class="filter-controls-casn filter-controls-3col">
         <div class="field-group">
           <label class="field-label" for="instansiSelect">Instansi Pusat</label>
           <select id="instansiSelect" class="select-input">
@@ -207,7 +207,7 @@
             <button id="prodiClearBtn" class="clear-input-btn hidden" type="button" title="Reset jurusan">×</button>
             <div id="prodiDropdown" class="combobox-dropdown hidden" role="listbox"></div>
           </div>
-          <div class="field-micro-hint">Auto-filter saat mengetik atau pilih dari 2.607 prodi</div>
+          <div id="prodiHint" class="field-micro-hint">Auto-filter saat mengetik; saran mengikuti filter aktif</div>
         </div>
 
         <div class="field-group">
@@ -235,6 +235,19 @@
             <option value="disabilitas">Ramah / Formasi Disabilitas</option>
           </select>
           <div class="field-micro-hint">Pisahkan jabatan wajib STR dari jabatan umum</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="gajiMinSelect">Gaji Minimum</label>
+          <select id="gajiMinSelect" class="select-input">
+            <option value="">Semua Kisaran Gaji</option>
+            <option value="5000000">≥ Rp 5 juta</option>
+            <option value="7000000">≥ Rp 7 juta</option>
+            <option value="10000000">≥ Rp 10 juta</option>
+            <option value="12000000">≥ Rp 12 juta</option>
+            <option value="15000000">≥ Rp 15 juta</option>
+          </select>
+          <div class="field-micro-hint">Saring berdasarkan estimasi gaji tertinggi BKN</div>
         </div>
 
         <div class="field-group">

@@ -234,7 +234,15 @@ async function handleRequest(req, res) {
     const data = searchProdiOptions({
       event: sp.get('event') ?? ACTIVE_EVENT,
       q: sp.get('q') || '',
+      bidang_q: sp.get('bidang_q') || '',
       instansi: sp.get('instansi') || '',
+      placement: sp.get('placement') || '',
+      jenjang: sp.get('jenjang') || '',
+      provinsi: sp.get('provinsi') || '',
+      jenis_formasi: sp.get('jenis_formasi') || '',
+      str: sp.get('str') || '',
+      disabilitas: sp.get('disabilitas') || '',
+      gaji_min: sp.get('gaji_min') || '',
       limit: sp.get('limit') || '50'
     });
     sendJson(res, 200, { success: true, data });

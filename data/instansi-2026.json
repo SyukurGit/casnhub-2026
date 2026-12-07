@@ -332,10 +332,10 @@
       "singkatan": "Kemdiktisaintek",
       "kategori": "kementerian",
       "klaster_prioritas": "Tenaga Dosen (PHTC)",
-      "kuota_target_resmi": null,
+      "kuota_target_resmi": 10456,
       "default_placement_scope": "UNIT_LOCKED",
-      "placement_summary": "Kunci spesifik per PTN/Politeknik Negeri/LLDikti/Unit Kerja. (Menunggu sinkronisasi penuh ke API SSCASN — bagian terbesar klaster 26.614 Dosen nasional).",
-      "catatan_kritis": "Belum tayang di API SSCASN per 1 Des 2026. Jalankan Sync ulang secara berkala s.d. 9 Desember 2026.",
+      "placement_summary": "Kunci langsung per PTN / Politeknik / ISI / Akademi Komunitas Negeri (hingga Fakultas & Prodi), SMA Unggul Garuda, 13 LLDikti Wilayah, dan Unit Pusat Jakarta.",
+      "catatan_kritis": "Live di API SSCASN (10.456 kursi / 7.254 formasi): mencakup Dosen & Tendik PTN/Politeknik seluruh Indonesia, Guru & Tendik SMA Unggul Garuda (166 baris Guru tanpa field prodi di data BKN), LLDikti Wilayah, serta Setjen/Itjen/Ditjen Pusat.",
       "logo_url": "https://sscasn.bkn.go.id/assets/logo/casn_phtc_2026/logo_kementerian_pendidikan_tinggi_sains_dan_teknologi_kemdiktisaintek.webp",
       "portal_url": "https://casn.kemdiktisaintek.go.id"
     },

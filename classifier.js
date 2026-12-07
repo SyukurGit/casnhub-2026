@@ -112,8 +112,8 @@ function detectJenjangToken(token) {
   if (/^(PROFESI|DOKTER|NERS|APOTEKER|BIDAN|PSIKOLOG|MEDIK VETERINER)\b/.test(upper)) return 'Profesi';
   if (/^(D-?IV|D-?4|DIPLOMA\s*(IV|4)|SARJANA TERAPAN)\b|\bD-?IV\b|\bD-?4\b/.test(upper)) return 'D-IV';
   if (/^(S-?1|S1|SARJANA)\b|\bS-?1\b/.test(upper)) return 'S-1';
-  if (/^(D-?III|D-?3|DIPLOMA\s*(III|3)|AHLI MADYA)\b|\bD-?III\b|\bD-?3\b/.test(upper)) return 'D-III';
-  if (/^(SLTA|SMA|SMK|MA|MADRASAH ALIYAH|PAKET C|PERSAMAAN SLTA|SEKOLAH MENENGAH)\b/.test(upper)) {
+  if (/^(D-?III|D-?3|DIPLOMA\s*(III|3)|AHLI MADYA|AKADEMI)\b|\bD-?III\b|\bD-?3\b/.test(upper)) return 'D-III';
+  if (/^(SLTA|SMA|SMU|SMK|MA|SPP|SUPM|MADRASAH ALIYAH|PAKET C|PERSAMAAN SLTA|SEKOLAH MENENGAH)\b/.test(upper)) {
     return 'SLTA/SMK';
   }
   return '';
@@ -384,6 +384,28 @@ const ROMAN_WILAYAH_TABLES = [
       II: { prov: 'Sulawesi Selatan', city: 'Kota Makassar' },
       III: { prov: 'Daerah Istimewa Yogyakarta', city: 'Kab. Sleman' }
     }
+  },
+  {
+    re: new RegExp(`(?:Lembaga\\s+Layanan\\s+Pendidikan\\s+Tinggi|LLDikti)\\s+Wilayah\\s+${ROMAN_WILAYAH_TOKEN}\\b`, 'i'),
+    map: {
+      I: { prov: 'Sumatera Utara', city: 'Kota Medan' },
+      II: { prov: 'Sumatera Selatan', city: 'Kota Palembang' },
+      III: { prov: 'DKI Jakarta', city: 'Kota Adm. Jakarta Timur' },
+      IV: { prov: 'Jawa Barat', city: 'Kota Bandung' },
+      V: { prov: 'Daerah Istimewa Yogyakarta', city: 'Kota Yogyakarta' },
+      VI: { prov: 'Jawa Tengah', city: 'Kota Semarang' },
+      VII: { prov: 'Jawa Timur', city: 'Kota Surabaya' },
+      VIII: { prov: 'Bali', city: 'Kota Denpasar' },
+      IX: { prov: 'Sulawesi Selatan', city: 'Kota Makassar' },
+      X: { prov: 'Sumatera Barat', city: 'Kota Padang' },
+      XI: { prov: 'Kalimantan Selatan', city: 'Kota Banjarmasin' },
+      XII: { prov: 'Maluku', city: 'Kota Ambon' },
+      XIII: { prov: 'Aceh', city: 'Kota Banda Aceh' },
+      XIV: { prov: 'Papua', city: 'Kab. Biak Numfor' },
+      XV: { prov: 'Nusa Tenggara Timur', city: 'Kota Kupang' },
+      XVI: { prov: 'Gorontalo', city: 'Kota Gorontalo' },
+      XVII: { prov: 'Riau', city: 'Kota Pekanbaru' }
+    }
   }
 ];
 
@@ -562,13 +584,61 @@ const UNIT_GEO_RULES = [
   { re: /VOKASI\s+BISNIS\s+DAN\s+PARIWISATA/i, prov: 'Jawa Barat', city: 'Kota Depok' },
   { re: /VOKASI\s+BIDANG\s+SENI\s+DAN\s+BUDAYA/i, prov: 'Daerah Istimewa Yogyakarta', city: 'Kab. Sleman' },
   { re: /VOKASI\s+BIDANG\s+KELAUTAN,\s*PERIKANAN,\s*DAN\s+TEKNOLOGI\s+INFORMASI/i, prov: 'Sulawesi Selatan', city: 'Kab. Gowa' },
-  { re: /\bBALAI\s+PENGELOLAAN\s+PENGUJIAN\s+PENDIDIKAN\b/i, prov: 'DKI Jakarta', city: 'Kota Adm. Jakarta Selatan' }
+  { re: /\bBALAI\s+PENGELOLAAN\s+PENGUJIAN\s+PENDIDIKAN\b/i, prov: 'DKI Jakarta', city: 'Kota Adm. Jakarta Selatan' },
+
+  // I. Kemdiktisaintek — 44 Kampus Utama PTN / Politeknik / ISI (PSDKU yang menyebut nama kota tetap diprioritaskan di tahap 2-4)
+  { re: /\bUNIVERSITAS\s+HASANUDDIN\b/i, prov: 'Sulawesi Selatan', city: 'Kota Makassar' },
+  { re: /\bUNIVERSITAS\s+GADJAH\s+MADA\b/i, prov: 'Daerah Istimewa Yogyakarta', city: 'Kab. Sleman' },
+  { re: /\bUNIVERSITAS\s+DIPONEGORO\b/i, prov: 'Jawa Tengah', city: 'Kota Semarang' },
+  { re: /\bUNIVERSITAS\s+BRAWIJAYA\b/i, prov: 'Jawa Timur', city: 'Kota Malang' },
+  { re: /\bUNIVERSITAS\s+AIRLANGGA\b/i, prov: 'Jawa Timur', city: 'Kota Surabaya' },
+  { re: /\bUNIVERSITAS\s+UDAYANA\b/i, prov: 'Bali', city: 'Kab. Badung' },
+  { re: /\bUNIVERSITAS\s+SEBELAS\s+MARET\b/i, prov: 'Jawa Tengah', city: 'Kota Surakarta' },
+  { re: /\bUNIVERSITAS\s+SULTAN\s+AGENG\s+TIRTAYASA\b/i, prov: 'Banten', city: 'Kota Serang' },
+  { re: /\bUNIVERSITAS\s+ANDALAS\b/i, prov: 'Sumatera Barat', city: 'Kota Padang' },
+  { re: /\bUNIVERSITAS\s+INDONESIA\b/i, prov: 'Jawa Barat', city: 'Kota Depok' },
+  { re: /\bINSTITUT\s+TEKNOLOGI\s+SUMATERA\b/i, prov: 'Lampung', city: 'Kab. Lampung Selatan' },
+  { re: /\bUNIVERSITAS\s+NUSA\s+CENDANA\b/i, prov: 'Nusa Tenggara Timur', city: 'Kota Kupang' },
+  { re: /\bUNIVERSITAS\s+PENDIDIKAN\s+GANESHA\b/i, prov: 'Bali', city: 'Kab. Buleleng' },
+  { re: /\bUNIVERSITAS\s+TADULAKO\b/i, prov: 'Sulawesi Tengah', city: 'Kota Palu' },
+  { re: /\bUNIVERSITAS\s+TEUKU\s+UMAR\b/i, prov: 'Aceh', city: 'Kab. Aceh Barat' },
+  { re: /\bINSTITUT\s+TEKNOLOGI\s+KALIMANTAN\b/i, prov: 'Kalimantan Timur', city: 'Kota Balikpapan' },
+  { re: /\bUNIVERSITAS\s+TANJUNGPURA\b/i, prov: 'Kalimantan Barat', city: 'Kota Pontianak' },
+  { re: /\bUNIVERSITAS\s+MULAWARMAN\b/i, prov: 'Kalimantan Timur', city: 'Kota Samarinda' },
+  { re: /\bUNIVERSITAS\s+SRIWIJAYA\b/i, prov: 'Sumatera Selatan', city: 'Kab. Ogan Ilir' },
+  { re: /\bUNIVERSITAS\s+TIDAR\b/i, prov: 'Jawa Tengah', city: 'Kota Magelang' },
+  { re: /\bINSTITUT\s+TEKNOLOGI\s+SEPULUH\s+NOPEMBER\b/i, prov: 'Jawa Timur', city: 'Kota Surabaya' },
+  { re: /\bUNIVERSITAS\s+PATTIMURA\b/i, prov: 'Maluku', city: 'Kota Ambon' },
+  { re: /\bUNIVERSITAS\s+JENDERAL\s+SOEDIRMAN\b/i, prov: 'Jawa Tengah', city: 'Kab. Banyumas' },
+  { re: /\bINSTITUT\s+SENI\s+INDONESIA\s+PADANGPANJANG\b/i, prov: 'Sumatera Barat', city: 'Kota Padang Panjang' },
+  { re: /\bUNIVERSITAS\s+SYIAH\s+KUALA\b/i, prov: 'Aceh', city: 'Kota Banda Aceh' },
+  { re: /\bPOLITEKNIK\s+NEGERI\s+SRIWIJAYA\b/i, prov: 'Sumatera Selatan', city: 'Kota Palembang' },
+  { re: /\bUNIVERSITAS\s+TERBUKA\b/i, prov: 'Banten', city: 'Kota Tangerang Selatan' },
+  { re: /\bUNIVERSITAS\s+PADJADJARAN\b/i, prov: 'Jawa Barat', city: 'Kab. Sumedang' },
+  { re: /\bUNIVERSITAS\s+PENDIDIKAN\s+INDONESIA\b/i, prov: 'Jawa Barat', city: 'Kota Bandung' },
+  { re: /\bUNIVERSITAS\s+SILIWANGI\b/i, prov: 'Jawa Barat', city: 'Kota Tasikmalaya' },
+  { re: /\bUNIVERSITAS\s+SAM\s+RATULANGI\b/i, prov: 'Sulawesi Utara', city: 'Kota Manado' },
+  { re: /\bPOLITEKNIK\s+NEGERI\s+UJUNG\s+PANDANG\b/i, prov: 'Sulawesi Selatan', city: 'Kota Makassar' },
+  { re: /\bINSTITUT\s+TEKNOLOGI\s+BACHARUDDIN\s+JUSUF\s+HABIBIE\b/i, prov: 'Sulawesi Selatan', city: 'Kota Parepare' },
+  { re: /\bUNIVERSITAS\s+HALU\s+OLEO\b/i, prov: 'Sulawesi Tenggara', city: 'Kota Kendari' },
+  { re: /\bUNIVERSITAS\s+MUSAMUS\b/i, prov: 'Papua Selatan', city: 'Kab. Merauke' },
+  { re: /\bPOLITEKNIK\s+NEGERI\s+MEDIA\s+KREATIF\b/i, prov: 'DKI Jakarta', city: 'Kota Adm. Jakarta Selatan' },
+  { re: /\bUNIVERSITAS\s+MALIKUSSALEH\b/i, prov: 'Aceh', city: 'Kab. Aceh Utara' },
+  { re: /\bUNIVERSITAS\s+CENDERAWASIH\b/i, prov: 'Papua', city: 'Kota Jayapura' },
+  { re: /\bUNIVERSITAS\s+LAMBUNG\s+MANGKURAT\b/i, prov: 'Kalimantan Selatan', city: 'Kota Banjarmasin' },
+  { re: /\bUNIVERSITAS\s+KHAIRUN\b/i, prov: 'Maluku Utara', city: 'Kota Ternate' },
+  { re: /\bUNIVERSITAS\s+TIMOR\b/i, prov: 'Nusa Tenggara Timur', city: 'Kab. Timor Tengah Utara' },
+  { re: /\bUNIVERSITAS\s+MARITIM\s+RAJA\s+ALI\s+HAJI\b/i, prov: 'Kepulauan Riau', city: 'Kota Tanjung Pinang' },
+  { re: /\bUNIVERSITAS\s+SAMUDRA\b/i, prov: 'Aceh', city: 'Kota Langsa' },
+  { re: /\bPOLITEKNIK\s+MARITIM\s+NEGERI\s+INDONESIA\b/i, prov: 'Jawa Tengah', city: 'Kota Semarang' }
 ];
 
-// Jebakan nama pahlawan/kelurahan pada RSUD Kemenkes yang beririsan dengan nama kota/provinsi lain
+// Jebakan nama pahlawan/kelurahan pada RSUD Kemenkes & PTN yang beririsan dengan nama kota/provinsi lain
 const EXPLICIT_GEO_OVERRIDES = [
   { re: /\bNYI\s+AGENG\s+SERANG\b/i, prov: 'Daerah Istimewa Yogyakarta', city: 'Kab. Kulon Progo' },
-  { re: /\bSUMBERSARI\s+BANTUL\b/i, prov: 'Lampung', city: 'Kota Metro' }
+  { re: /\bSUMBERSARI\s+BANTUL\b/i, prov: 'Lampung', city: 'Kota Metro' },
+  { re: /\bUNIVERSITAS\s+PAPUA\b/i, prov: 'Papua Barat', city: 'Kab. Manokwari' },
+  { re: /\bUNIVERSITAS\s+BANGKA\s+BELITUNG\b/i, prov: 'Kepulauan Bangka Belitung', city: 'Kab. Bangka' }
 ];
 
 function extractUnitGeo(text) {
@@ -688,10 +758,13 @@ function extractGeo(lokasiFormasi) {
 // ======================= PLACEMENT CLASSIFIER =======================
 
 function parseHierarchy(lokasiFormasi) {
-  const parts = String(lokasiFormasi || '')
+  let parts = String(lokasiFormasi || '')
     .split('|')
     .map((p) => normalizeWhitespace(p))
     .filter(Boolean);
+  if (parts.length > 1 && /^\d+$/.test(parts[0])) {
+    parts = parts.slice(1);
+  }
   if (parts.length <= 1) {
     return {
       unit_eselon1: parts[0] || '',
@@ -994,11 +1067,29 @@ function classifyPlacement(instansi, lokasiFormasi, geo) {
     );
   }
 
-  // 18. Kementerian Agama & Kemdiktisaintek -> Campus/Prodi Locked
-  if (insLower === 'kementerian agama' || insLower.includes('pendidikan tinggi')) {
+  // 18. Kementerian Agama -> Campus/Prodi Locked
+  if (insLower === 'kementerian agama') {
     if (/uin|iain|iahn|stain|stahn|iakn|stakn|stakpn|stkh|universitas|institut|politeknik|akademi|lldikti/i.test(lok)) {
-      return makePlacement('UNIT_LOCKED', 'Kunci langsung hingga kampus PTN/PTKN, fakultas, dan program studi yang dilamar.', null);
+      return makePlacement('UNIT_LOCKED', 'Kunci langsung hingga kampus PTKN, fakultas, dan program studi yang dilamar.', null);
     }
+  }
+
+  // 18b. Kemdiktisaintek -> Kampus PTN/Politeknik/ISI, SMA Unggul Garuda, LLDikti I-XVII, atau Unit Pusat Jakarta
+  if (insLower.includes('pendidikan tinggi')) {
+    if (/lembaga\s+layanan\s+pendidikan\s+tinggi|\blldikti\b/i.test(lok)) {
+      return makePlacement('UNIT_LOCKED', `Kunci langsung ke kantor LLDikti wilayah tujuan (${lok}).`, null);
+    }
+    if (/sma\s+unggul\s+garuda/i.test(lok)) {
+      return makePlacement('UNIT_LOCKED', `Kunci langsung ke unit SMA Unggul Garuda tujuan (${lok}).`, null);
+    }
+    if (/\b(universitas|institut|politeknik|akademi)\b/i.test(lok)) {
+      return makePlacement('UNIT_LOCKED', 'Kunci langsung hingga kampus PTN/Politeknik, fakultas, dan program studi yang dilamar.', null);
+    }
+    return makePlacement(
+      'HQ_ONLY',
+      `Kunci unit Kantor Pusat Kemdiktisaintek Jakarta (${lok}).`,
+      { lokasi_kabupaten: 'Kota Adm. Jakarta Pusat', city_key: 'kota adm jakarta pusat', lokasi_provinsi: 'DKI Jakarta', regional_label: '' }
+    );
   }
 
   // 19. Polri PNS -> Polda / Rumkit / Satker
@@ -1288,7 +1379,7 @@ function normalizeBknRecord(raw, syncedAt = new Date().toISOString()) {
     persyaratan_json: JSON.stringify(persyaratan),
     persyaratan_text,
     dealbreakers_json: JSON.stringify(dealbreakers),
-    dealbreakers_text: dealbreakers.join(' '),
+    dealbreakers_text: dealbreakers.join(' | '),
     synced_at: syncedAt
   };
 }

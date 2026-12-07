@@ -4,8 +4,8 @@ Aplikasi lokal super ringan (Node.js v24 + SQLite FTS5 + Vanilla HTML/CSS/JS, **
 
 ## Fitur Utama
 
-- **100% Akurat Tanpa Double-Counting:** Mengambil payload tunggal resmi BKN 2026 (`https://api-rekrutmen.bkn.go.id/portal/api/spf`) di mana 1 baris = 1 `id` UUID unik, dan menormalisasi ribuan program studi (`nama_pendidikan`) ke tabel relasi `formasi_pendidikan` sehingga `SUM(jumlah)` persis cocok dengan data resmi.
-- **Pencarian Instan SQLite FTS5:** Cari lintas jabatan, instansi, program studi, unit penempatan, kabupaten/provinsi, estimasi gaji, hingga syarat khusus (`TOEFL`, `BMI`, `Bela Diri`, `STR`, `SKCK`).
+- **100% Akurat Tanpa Double-Counting:** Mengambil payload resmi per-event BKN 2026 (`https://api-rekrutmen.bkn.go.id/portal/api/event` dan `/portal/api/spf/{event_id}`) di mana 1 baris = 1 `id` UUID unik, dan menormalisasi ribuan program studi (`nama_pendidikan`) ke tabel relasi `formasi_pendidikan` sehingga `SUM(jumlah)` persis cocok dengan data resmi.
+- **Pencarian Instan & Filter Gaji / Prodi Sinkron:** Cari lintas jabatan, instansi, program studi (autocomplete otomatis mengikuti filter jenjang/wilayah/instansi/gaji aktif), filter gaji minimum, unit penempatan, kabupaten/provinsi, estimasi gaji, hingga syarat khusus (`TOEFL`, `BMI`, `Bela Diri`, `STR`, `SKCK`).
 - **Klasifikasi Sistem Penempatan Nyata (6 Model):**
   - `📍 Kunci Kantor / UPT`: Lokasi kerja spesifik hingga satker/balai/PTKN/KPPG/Polda.
   - `🗺️ Provinsi / Regional`: Kunci tingkat Provinsi (BPS, BKKBN) atau Regional Pulau (BPK) / Wilayah Gakkum (Kemenhut).
@@ -23,8 +23,8 @@ Aplikasi lokal super ringan (Node.js v24 + SQLite FTS5 + Vanilla HTML/CSS/JS, **
 ## Cara Menjalankan
 
 ```bash
-cd C:\laragon\www\agy-cli\casnhub
-npm run sync:cache   # Tarik snapshot lengkap dari tab SSCASN di Chrome
+cd C:\laragon\www\ai-project\casnhub
+npm run sync         # Tarik data terbaru BKN (Direct API → fallback Chrome Relay)
 npm start            # Jalankan web server di http://127.0.0.1:3002
 ```
 

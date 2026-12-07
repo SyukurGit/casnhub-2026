@@ -123,7 +123,7 @@
           els.auditPending.innerHTML =
             `<span><strong>${rec.pendingInstansi.length} Instansi Belum Tayang:</strong></span> ` +
             rec.pendingInstansi
-              .map((p) => `<span class="chip chip-mini">${S.escapeHtml(p.singkatan || p.nama_display)}</span>`)
+              .map((p) => `<a href="${S.instansiDetailUrl(p.slug)}" class="chip chip-mini">${S.escapeHtml(p.singkatan || p.nama_display)}</a>`)
               .join('');
           els.auditPending.classList.remove('hidden');
         }
