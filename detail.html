@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Detail Formasi — CASNHub 2026 Lokal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C81E1E'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='white'%3ECN%3C/text%3E%3C/svg%3E" />
+  <script>(function(){try{var t=localStorage.getItem('casn_theme');document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:'dark');}catch(e){}})();</script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand-row">
+        <a href="./" class="brand">
+          <div class="brand-mark">CN</div>
+          <div>
+            <div class="brand-title">CASNHub 2026</div>
+            <div class="brand-sub">Arsip &amp; Audit Penempatan CASN Nasional</div>
+          </div>
+        </a>
+        <nav class="nav-tabs" aria-label="Navigasi Utama">
+          <a href="./" class="nav-tab active">Formasi</a>
+          <a href="./instansi.html" class="nav-tab">Audit 24 Instansi</a>
+        </nav>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="btn btn-sm" type="button" title="Ubah tema terang atau gelap"></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-explainer">
+    <div class="container menu-explainer-inner">
+      <span class="menu-explainer-item"><strong>Detail Formasi:</strong> Bedah mekanisme penempatan unit, hierarki lokasi BKN, jurusan yang diterima, serta syarat dokumen SSCASN.</span>
+      <span class="menu-explainer-item"><strong>Optimalisasi (Pasal 40):</strong> Menampilkan unit lain berjabatan sama sebagai cadangan pengisian formasi kosong pasca-SKB.</span>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <div class="detail-topbar">
+      <button id="backBtn" class="btn" type="button">← Kembali ke Daftar</button>
+      <a id="instansiLinkBtn" class="btn hidden" href="./instansi.html">Lihat Profil Instansi →</a>
+    </div>
+
+    <div id="detailContainer">
+      <div class="card detail-section">Memuat detail formasi...</div>
+    </div>
+  </main>
+
+  <script src="./static-api.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./detail.js"></script>
+</body>
+</html>
